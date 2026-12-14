@@ -213,3 +213,4 @@
 | 2026-12-14 | PR #008 merged: Zod validators and API response envelope helpers. |
 | 2026-12-14 | PR #009 merged: app shell with Navbar (+LOG trigger) and Footer. |
 | 2026-12-14 | PR #010 merged: Cmd+K search command palette. **Phase 1 complete.** |
+| 2026-12-14 | Infrastructure merge: Vitest test runner (`npm test` → `vitest run`) with baseline `src/tests/health.test.ts`. Outside the 105-PR roadmap. |
