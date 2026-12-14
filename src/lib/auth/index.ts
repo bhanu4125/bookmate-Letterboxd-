@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 
 import { authConfig } from "./config";
-import { credentialsProvider } from "./providers/credentials";
+import { buildProviders } from "./providers";
 
 /**
  * The composed NextAuth instance.
@@ -12,10 +12,11 @@ import { credentialsProvider } from "./providers/credentials";
  */
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
-  providers: [credentialsProvider],
+  providers: buildProviders(),
 });
 
 /** Convenience re-exports so consumers need only import from `@/lib/auth`. */
 export { authConfig } from "./config";
+export { buildProviders } from "./providers";
 export { applyTokenToSession, enrichTokenFromUser, identityFromToken } from "./session";
 export type { TokenIdentity } from "./session";
