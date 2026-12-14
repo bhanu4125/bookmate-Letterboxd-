@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 
 import { authConfig } from "./config";
+import { credentialsProvider } from "./providers/credentials";
 
 /**
  * The composed NextAuth instance.
@@ -9,7 +10,10 @@ import { authConfig } from "./config";
  * entry point that layers runtime-dependent providers on top and exports the
  * helpers used across the app.
  */
-export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
+  providers: [credentialsProvider],
+});
 
 /** Convenience re-exports so consumers need only import from `@/lib/auth`. */
 export { authConfig } from "./config";
