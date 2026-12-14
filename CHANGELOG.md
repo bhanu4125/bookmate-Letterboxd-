@@ -25,5 +25,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 #### Phase 2 — Authentication & Onboarding (#011–#019)
 - **PR #011** — NextAuth v5 core configuration with JWT sessions (30-day max age), edge-safe config for middleware, type-augmented session/JWT identity (`id`, `username`), pure enrichment helpers with unit tests, and `/api/auth/[...nextauth]` route handler.
+- **PR #012** — Credentials provider with bcrypt (cost 12) password hashing, auth-core `User` Mongoose model, timing-safe `authenticateCredentials`/`createUserWithPassword` service with injectable store, and 17 unit tests covering hashing, verification, and enumeration resistance.
 
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
