@@ -57,7 +57,7 @@
 | #015 | Registration API route with Zod validation | `feat/pr-015-register-api` | ✅ Done |
 | #016 | Login page UI (Letterboxd auth layout) | `feat/pr-016-login-page` | ✅ Done |
 | #017 | Register page UI | `feat/pr-017-register-page` | ✅ Done |
-| #018 | Onboarding wizard (username, favorites, genres) | `feat/pr-018-onboarding` | ⬜ Pending |
+| #018 | Onboarding wizard (username, favorites, genres) | `feat/pr-018-onboarding` | ✅ Done |
 | #019 | Auth middleware, route protection, and session hooks | `feat/pr-019-auth-middleware` | ⬜ Pending |
 
 ## Phase 3 — Book Data Layer & External APIs (#020–#029)
@@ -221,3 +221,4 @@
 | 2026-12-14 | PR #015 merged: registration API with reserved-username rules and field-scoped 409 conflicts. |
 | 2026-12-14 | PR #016 merged: Letterboxd auth layout and login page with credentials + OAuth buttons. |
 | 2026-12-14 | PR #017 merged: register page, browser API client, and auto sign-in into onboarding. |
+| 2026-12-14 | PR #018 merged: three-step onboarding wizard (handle, genres, favourite books) with live username availability. |
