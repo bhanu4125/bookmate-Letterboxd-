@@ -1,6 +1,6 @@
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col items-center justify-center gap-6 px-4 text-center">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
       <p className="micro-label">Letterboxd for books</p>
       <h1 className="display text-5xl font-semibold">Bookmate</h1>
       <p className="prose-body max-w-md">

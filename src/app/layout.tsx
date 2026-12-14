@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { fontVariables } from "@/lib/theme/fonts";
 import { ToastProvider } from "@/components/ui/Toast";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: {
@@ -19,8 +21,12 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={fontVariables}>
-      <body className="min-h-screen bg-canvas antialiased">
-        <ToastProvider>{children}</ToastProvider>
+      <body className="flex min-h-screen flex-col bg-canvas antialiased">
+        <ToastProvider>
+          <Navbar />
+          <div className="flex flex-1 flex-col">{children}</div>
+          <Footer />
+        </ToastProvider>
       </body>
     </html>
   );
