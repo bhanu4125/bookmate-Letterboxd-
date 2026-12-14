@@ -65,7 +65,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #020 | Open Library API adapter (works, editions, covers) | `feat/pr-020-open-library-adapter` | ✅ Done |
-| #021 | Google Books API adapter | `feat/pr-021-google-books-adapter` | ⬜ Pending |
+| #021 | Google Books API adapter | `feat/pr-021-google-books-adapter` | ✅ Done |
 | #022 | Book aggregator with metadata normalization | `feat/pr-022-book-aggregator` | ⬜ Pending |
 | #023 | Cover URL resolver and fallback cover generator | `feat/pr-023-cover-resolver` | ⬜ Pending |
 | #024 | Redis/in-memory cache layer for external API responses | `feat/pr-024-cache-layer` | ⬜ Pending |
@@ -224,3 +224,4 @@
 | 2026-12-14 | PR #018 merged: three-step onboarding wizard (handle, genres, favourite books) with live username availability. |
 | 2026-12-14 | PR #019 merged: edge middleware, pure route rules, server guards, session hooks, and navbar account menu. |
 | 2026-12-14 | PR #020 merged: Open Library adapter (works, editions, covers) with injectable fetch and typed failures. |
+| 2026-12-14 | PR #021 merged: Google Books adapter with volume search, ISBN lookup, HTML stripping, and typed failures. |
