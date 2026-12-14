@@ -71,7 +71,7 @@
 | #024 | Redis/in-memory cache layer for external API responses | `feat/pr-024-cache-layer` | ✅ Done |
 | #025 | Rate limiter for external API and search endpoints | `feat/pr-025-rate-limiter` | ✅ Done |
 | #026 | Book and Edition Mongoose models | `feat/pr-026-book-models` | ✅ Done |
-| #027 | Book search service with debounced query pipeline | `feat/pr-027-search-service` | ⬜ Pending |
+| #027 | Book search service with debounced query pipeline | `feat/pr-027-search-service` | ✅ Done |
 | #028 | Books API routes (search, work detail, editions) | `feat/pr-028-books-api` | ⬜ Pending |
 | #029 | Database seed script with curated starter catalog | `feat/pr-029-seed-script` | ⬜ Pending |
 
@@ -230,3 +230,4 @@
 | 2026-12-14 | PR #024 merged: cache layer with in-memory LRU/TTL and Upstash Redis REST stores behind a fail-open read-through helper. |
 | 2026-12-14 | PR #025 merged: fixed-window rate limiter with caller-key derivation, 429 envelope helper, and shared search/books limiters. |
 | 2026-12-14 | PR #026 merged: Book and Edition Mongoose models mirroring the unified shapes, with stats subdocs, normalization hooks, catalog indexes, and public projections. |
+| 2026-12-14 | PR #027 merged: book search service (normalize → cache → rank → filter), promise-coalescing debounce executor, client search hook, and `getJson`. |
