@@ -1,0 +1,205 @@
+# PROGRESS.md — Bookmate (Letterboxd for Books)
+
+> Resumable execution tracker for the 105-PR build plan defined in `SPEC.md.txt`.
+> Read this file plus `AGENTS.md.txt` before starting any task.
+
+## Workflow Rules (from AGENTS.md)
+
+- One branch per PR: `feat/pr-XXX-<slug>`, branched from `main`.
+- 1–3 atomic Conventional Commits per PR.
+- `npx tsc --noEmit` and `npm run lint` must pass before every merge.
+- Merge with `git merge --no-ff feat/pr-XXX-<slug>`, then delete the feature branch.
+- Update this file after each completed PR; update `CHANGELOG.md` at the end of each phase.
+- Never commit feature work directly to `main`.
+
+## Phase Overview
+
+| Phase | PRs | Name | Status |
+| --- | --- | --- | --- |
+| 1 | #001–#010 | Foundation & Design System | 🔄 In progress |
+| 2 | #011–#019 | Authentication & Onboarding | ⬜ Not started |
+| 3 | #020–#029 | Book Data Layer & External APIs | ⬜ Not started |
+| 4 | #030–#039 | Book Catalog & Detail UI | ⬜ Not started |
+| 5 | #040–#049 | Logging, Reviews & Diary | ⬜ Not started |
+| 6 | #050–#057 | Lists | ⬜ Not started |
+| 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
+| 8 | #068–#075 | Profiles & Settings | ⬜ Not started |
+| 9 | #076–#083 | Stats & Analytics | ⬜ Not started |
+| 10 | #084–#091 | Import & Challenges | ⬜ Not started |
+| 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
+| 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
+
+---
+
+## Phase 1 — Foundation & Design System (#001–#010)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #001 | Next.js scaffold with strict TypeScript, Tailwind, and ESLint | `feat/pr-001-nextjs-scaffold` | ⬜ Pending |
+| #002 | Letterboxd design tokens and Tailwind theme | `feat/pr-002-design-tokens` | ⬜ Pending |
+| #003 | Typography system with Newsreader and Inter fonts | `feat/pr-003-typography` | ⬜ Pending |
+| #004 | Modal and Drawer UI primitives with Framer Motion | `feat/pr-004-modal-drawer` | ⬜ Pending |
+| #005 | Tabs, Tooltip, and Toast UI primitives | `feat/pr-005-tabs-tooltip-toast` | ⬜ Pending |
+| #006 | Button, Input, Avatar, Badge, and Skeleton primitives | `feat/pr-006-button-input-skeleton` | ⬜ Pending |
+| #007 | MongoDB connection singleton and Mongoose setup | `feat/pr-007-db-connection` | ⬜ Pending |
+| #008 | Zod validators and API response conventions | `feat/pr-008-validators-api` | ⬜ Pending |
+| #009 | App shell with Navbar (+LOG) and Footer | `feat/pr-009-navbar-footer` | ⬜ Pending |
+| #010 | Command palette (Cmd+K) search shell | `feat/pr-010-command-palette` | ⬜ Pending |
+
+## Phase 2 — Authentication & Onboarding (#011–#019)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #011 | NextAuth v5 core configuration with JWT sessions | `feat/pr-011-nextauth-core` | ⬜ Pending |
+| #012 | Credentials provider with bcrypt password hashing | `feat/pr-012-credentials-provider` | ⬜ Pending |
+| #013 | Google and GitHub OAuth providers | `feat/pr-013-oauth-providers` | ⬜ Pending |
+| #014 | User Mongoose model with strict schema and indexes | `feat/pr-014-user-model` | ⬜ Pending |
+| #015 | Registration API route with Zod validation | `feat/pr-015-register-api` | ⬜ Pending |
+| #016 | Login page UI (Letterboxd auth layout) | `feat/pr-016-login-page` | ⬜ Pending |
+| #017 | Register page UI | `feat/pr-017-register-page` | ⬜ Pending |
+| #018 | Onboarding wizard (username, favorites, genres) | `feat/pr-018-onboarding` | ⬜ Pending |
+| #019 | Auth middleware, route protection, and session hooks | `feat/pr-019-auth-middleware` | ⬜ Pending |
+
+## Phase 3 — Book Data Layer & External APIs (#020–#029)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #020 | Open Library API adapter (works, editions, covers) | `feat/pr-020-open-library-adapter` | ⬜ Pending |
+| #021 | Google Books API adapter | `feat/pr-021-google-books-adapter` | ⬜ Pending |
+| #022 | Book aggregator with metadata normalization | `feat/pr-022-book-aggregator` | ⬜ Pending |
+| #023 | Cover URL resolver and fallback cover generator | `feat/pr-023-cover-resolver` | ⬜ Pending |
+| #024 | Redis/in-memory cache layer for external API responses | `feat/pr-024-cache-layer` | ⬜ Pending |
+| #025 | Rate limiter for external API and search endpoints | `feat/pr-025-rate-limiter` | ⬜ Pending |
+| #026 | Book and Edition Mongoose models | `feat/pr-026-book-models` | ⬜ Pending |
+| #027 | Book search service with debounced query pipeline | `feat/pr-027-search-service` | ⬜ Pending |
+| #028 | Books API routes (search, work detail, editions) | `feat/pr-028-books-api` | ⬜ Pending |
+| #029 | Database seed script with curated starter catalog | `feat/pr-029-seed-script` | ⬜ Pending |
+
+## Phase 4 — Book Catalog & Detail UI (#030–#039)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #030 | BookPosterCard with 2:3 cover and hover overlay | `feat/pr-030-book-poster-card` | ⬜ Pending |
+| #031 | RatingStars component with half-star interaction | `feat/pr-031-rating-stars` | ⬜ Pending |
+| #032 | RatingHistogram bar chart (10 bars + weighted average) | `feat/pr-032-rating-histogram` | ⬜ Pending |
+| #033 | Book detail page layout with backdrop hero | `feat/pr-033-book-detail-page` | ⬜ Pending |
+| #034 | EditionSelector component | `feat/pr-034-edition-selector` | ⬜ Pending |
+| #035 | FriendsRatings and member ratings summary | `feat/pr-035-friends-ratings` | ⬜ Pending |
+| #036 | Browse catalog page with decade, genre, mood, rating filters | `feat/pr-036-browse-page` | ⬜ Pending |
+| #037 | Book card quick-action overlay (Mark Read, Like, TBR, More) | `feat/pr-037-quick-actions` | ⬜ Pending |
+| #038 | Skeleton shimmer states for book surfaces | `feat/pr-038-book-skeletons` | ⬜ Pending |
+| #039 | Book page OG/social metadata | `feat/pr-039-book-metadata` | ⬜ Pending |
+
+## Phase 5 — Logging, Reviews & Diary (#040–#049)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #040 | ReadingLog Mongoose model and log service | `feat/pr-040-reading-log-model` | ⬜ Pending |
+| #041 | LogBookModal (date, re-read, half-stars, heart, tags, spoiler) | `feat/pr-041-log-modal` | ⬜ Pending |
+| #042 | Log API route with validation and duplicate handling | `feat/pr-042-log-api` | ⬜ Pending |
+| #043 | Review model and review service (create/edit/delete) | `feat/pr-043-review-service` | ⬜ Pending |
+| #044 | Review editor with spoiler shield | `feat/pr-044-review-editor` | ⬜ Pending |
+| #045 | ReviewCard and SpoilerShield components | `feat/pr-045-review-card` | ⬜ Pending |
+| #046 | Comment thread on reviews | `feat/pr-046-comment-thread` | ⬜ Pending |
+| #047 | Likes on reviews and activity events | `feat/pr-047-review-likes` | ⬜ Pending |
+| #048 | Diary table with monthly/yearly grouping | `feat/pr-048-diary-table` | ⬜ Pending |
+| #049 | Profile diary page with chronological navigation | `feat/pr-049-diary-page` | ⬜ Pending |
+
+## Phase 6 — Lists (#050–#057)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #050 | List Mongoose model with ordered entries | `feat/pr-050-list-model` | ⬜ Pending |
+| #051 | ListCard and poster-stack previews | `feat/pr-051-list-card` | ⬜ Pending |
+| #052 | Lists browse page (popular & curated) | `feat/pr-052-lists-page` | ⬜ Pending |
+| #053 | List detail page with grid view | `feat/pr-053-list-detail` | ⬜ Pending |
+| #054 | Annotated editorial list view | `feat/pr-054-annotated-view` | ⬜ Pending |
+| #055 | ListBuilder with drag-and-drop reordering | `feat/pr-055-list-builder` | ⬜ Pending |
+| #056 | CloneListModal and list cloning | `feat/pr-056-clone-list` | ⬜ Pending |
+| #057 | User lists page (created & liked) | `feat/pr-057-user-lists` | ⬜ Pending |
+
+## Phase 7 — Social Graph & Activity (#058–#067)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #058 | Follow model, FollowButton, and follow API | `feat/pr-058-follow-system` | ⬜ Pending |
+| #059 | Activity feed model and aggregation service | `feat/pr-059-activity-feed` | ⬜ Pending |
+| #060 | ActivityFeedItem components | `feat/pr-060-activity-item` | ⬜ Pending |
+| #061 | Home feed page with personalized timeline | `feat/pr-061-home-feed` | ⬜ Pending |
+| #062 | Popular This Week carousel and activity ticker | `feat/pr-062-popular-carousel` | ⬜ Pending |
+| #063 | Notification model and NotificationDrawer | `feat/pr-063-notifications` | ⬜ Pending |
+| #064 | TasteMatchCalculator service | `feat/pr-064-taste-match` | ⬜ Pending |
+| #065 | Members page with featured reviewers leaderboard | `feat/pr-065-members-page` | ⬜ Pending |
+| #066 | Network page (followers, following, compatibility) | `feat/pr-066-network-page` | ⬜ Pending |
+| #067 | TasteMatchBadge and social proof components | `feat/pr-067-taste-badge` | ⬜ Pending |
+
+## Phase 8 — Profiles & Settings (#068–#075)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #068 | Profile page with stats bar and backdrop | `feat/pr-068-profile-page` | ⬜ Pending |
+| #069 | Four Favorites pinned grid | `feat/pr-069-four-favorites` | ⬜ Pending |
+| #070 | Profile books library page with sort/filter | `feat/pr-070-library-page` | ⬜ Pending |
+| #071 | Profile reviews page | `feat/pr-071-profile-reviews` | ⬜ Pending |
+| #072 | Watchlist (Want-to-Read) shelf | `feat/pr-072-watchlist` | ⬜ Pending |
+| #073 | Settings page: profile editing and Favorite 4 picker | `feat/pr-073-settings` | ⬜ Pending |
+| #074 | Privacy settings and CSV export | `feat/pr-074-privacy-export` | ⬜ Pending |
+| #075 | Avatar upload and profile media handling | `feat/pr-075-avatar-upload` | ⬜ Pending |
+
+## Phase 9 — Stats & Analytics (#076–#083)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #076 | Reading statistics service (aggregations) | `feat/pr-076-stats-service` | ⬜ Pending |
+| #077 | ReadingHeatmap component (calendar heatmap) | `feat/pr-077-heatmap` | ⬜ Pending |
+| #078 | GenreBreakdownChart component | `feat/pr-078-genre-chart` | ⬜ Pending |
+| #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ⬜ Pending |
+| #080 | YearInReviewCard component | `feat/pr-080-year-in-review` | ⬜ Pending |
+| #081 | Stats page: All-Time Reading Analytics | `feat/pr-081-stats-page` | ⬜ Pending |
+| #082 | Ratings distribution and author stats widgets | `feat/pr-082-author-stats` | ⬜ Pending |
+| #083 | Stats API routes and caching | `feat/pr-083-stats-api` | ⬜ Pending |
+
+## Phase 10 — Import & Challenges (#084–#091)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #084 | CsvDropzone upload component | `feat/pr-084-csv-dropzone` | ⬜ Pending |
+| #085 | CSV parser service and ColumnMapper | `feat/pr-085-csv-parser` | ⬜ Pending |
+| #086 | Goodreads CSV import mapping | `feat/pr-086-goodreads-import` | ⬜ Pending |
+| #087 | StoryGraph CSV import mapping | `feat/pr-087-storygraph-import` | ⬜ Pending |
+| #088 | Import wizard UI with progress tracker | `feat/pr-088-import-wizard` | ⬜ Pending |
+| #089 | Import API route with dry-run and commit | `feat/pr-089-import-api` | ⬜ Pending |
+| #090 | Reading challenges model and goals page | `feat/pr-090-challenges` | ⬜ Pending |
+| #091 | Bingo challenge builder and progress tracking | `feat/pr-091-bingo` | ⬜ Pending |
+
+## Phase 11 — Discovery, SEO & Polish (#092–#099)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #092 | RecommendationEngine service | `feat/pr-092-recommendations` | ⬜ Pending |
+| #093 | Personalized "Because you read" shelves | `feat/pr-093-because-you-read` | ⬜ Pending |
+| #094 | Dynamic OG image routes for books and lists | `feat/pr-094-og-images` | ⬜ Pending |
+| #095 | SEO: sitemap, robots, and structured data | `feat/pr-095-seo` | ⬜ Pending |
+| #096 | Infinite scroll and pagination hooks | `feat/pr-096-infinite-scroll` | ⬜ Pending |
+| #097 | Accessibility pass (focus, ARIA, keyboard) | `feat/pr-097-a11y` | ⬜ Pending |
+| #098 | Framer Motion micro-interaction polish (150ms) | `feat/pr-098-motion-polish` | ⬜ Pending |
+| #099 | Empty states, error boundaries, and toasts | `feat/pr-099-error-states` | ⬜ Pending |
+
+## Phase 12 — Testing, Performance & Release (#100–#105)
+
+| PR | Title | Branch | Status |
+| --- | --- | --- | --- |
+| #100 | Unit tests for utils and validators (Vitest) | `feat/pr-100-unit-tests` | ⬜ Pending |
+| #101 | Integration tests for services (BookAggregator, TasteMatch) | `feat/pr-101-service-tests` | ⬜ Pending |
+| #102 | API route tests with mocked Mongo | `feat/pr-102-api-tests` | ⬜ Pending |
+| #103 | Rate limiting, security headers, and env hardening | `feat/pr-103-security` | ⬜ Pending |
+| #104 | Performance: caching, bundle, and image optimization | `feat/pr-104-performance` | ⬜ Pending |
+| #105 | Final release hardening: CHANGELOG, docs, and build verification | `feat/pr-105-release` | ⬜ Pending |
+
+---
+
+## Completion Log
+
+| Date | Event |
+| --- | --- |
+| 2026-12-14 | `PROGRESS.md` created with the full 105-PR roadmap and committed to `main`. |
