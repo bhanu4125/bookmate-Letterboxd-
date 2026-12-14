@@ -347,4 +347,69 @@ describe("OpenLibraryClient", () => {
     );
     expect(client.cover(null)).toBeNull();
   });
+
+  it("searches works and normalizes hits, skipping unusable docs", async () => {
+    const { fetchImpl, urls } = stubFetch(() =>
+      jsonResponse({
+        numFound: 469,
+        start: 0,
+        docs: [
+          {
+            key: "/works/OL27482W",
+            title: "The Hobbit",
+            author_name: ["J.R.R. Tolkien"],
+            cover_i: 14627509,
+            first_publish_year: 1937,
+            edition_count: 483,
+            subject: ["Fantasy", "Hobbits"],
+          },
+          { title: "No key — skipped" },
+          { key: "/works/OL219602W", title: "The Hobbit (adaptation)" },
+        ],
+      }),
+    );
+    const client = new OpenLibraryClient({ fetchImpl });
+
+    const page = await client.searchWorks("the hobbit", { limit: 999 });
+
+    expect(page.total).toBe(469);
+    expect(page.hits).toHaveLength(2);
+    expect(page.hits[0]).toMatchObject({
+      workId: "OL27482W",
+      authors: ["J.R.R. Tolkien"],
+      coverId: 14627509,
+      firstPublishYear: 1937,
+      editionCount: 483,
+    });
+    expect(page.hits[1]?.coverId).toBeNull();
+    expect(urls[0]).toContain("/search.json?q=the+hobbit");
+    expect(urls[0]).toContain("limit=100"); // clamped to the OL cap
+    expect(urls[0]).toContain("fields=key%2Ctitle");
+  });
+
+  it("rejects an empty search query", async () => {
+    const client = new OpenLibraryClient({
+      fetchImpl: stubFetch(() => jsonResponse({})).fetchImpl,
+    });
+
+    await expect(client.searchWorks("   ")).rejects.toMatchObject({
+      failure: "invalid-response",
+    });
+  });
+
+  it("resolves author display names and rejects bad ids", async () => {
+    const { fetchImpl, urls } = stubFetch(() =>
+      jsonResponse({ key: "/authors/OL26320A", name: "J.R.R. Tolkien" }),
+    );
+    const client = new OpenLibraryClient({ fetchImpl });
+
+    const author = await client.getAuthor("OL26320A");
+
+    expect(author).toEqual({ authorId: "OL26320A", name: "J.R.R. Tolkien" });
+    expect(urls).toEqual(["https://openlibrary.org/authors/OL26320A.json"]);
+
+    await expect(client.getAuthor("OL27482W")).rejects.toMatchObject({
+      failure: "invalid-response",
+    });
+  });
 });
