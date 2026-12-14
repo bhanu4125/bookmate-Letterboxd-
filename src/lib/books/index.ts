@@ -25,3 +25,17 @@ export type {
   UnifiedSearchHit,
   UnifiedSearchPage,
 } from "./types";
+export { coverForBook, resolveCover } from "./coverResolver";
+export type {
+  CoverableBook,
+  CoverSourceKind,
+  CoverSources,
+  ResolvedCover,
+} from "./coverResolver";
+export {
+  FALLBACK_PALETTES,
+  fallbackCoverSpec,
+  hashString,
+  wrapTitle,
+} from "./fallbackCover";
+export type { FallbackCoverSpec, FallbackPalette } from "./fallbackCover";
