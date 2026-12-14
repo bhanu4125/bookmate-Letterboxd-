@@ -1,4 +1,5 @@
 import { bookAggregator } from "@/lib/books/aggregator";
+import type { EditionPage } from "@/lib/books/openlibrary/types";
 import type { UnifiedBook } from "@/lib/books/types";
 import {
   BOOK_TTL_MS,
@@ -66,12 +67,25 @@ export const mongoBookStatsProvider: BookStatsProvider = {
 export interface BookDetail {
   book: UnifiedBook;
   stats: BookStats;
+  /** First editions page when requested via `editionLimit`, else `null`. */
+  editions: EditionPage | null;
+}
+
+/** Aggregator slice the detail service needs (`getEditions` optional). */
+export interface BookDetailAggregator {
+  getBook(workId: string): Promise<UnifiedBook>;
+  getEditions?: (
+    workId: string,
+    options?: { limit?: number; offset?: number },
+  ) => Promise<EditionPage>;
 }
 
 export interface BookDetailDeps {
-  aggregator?: Pick<typeof bookAggregator, "getBook">;
+  aggregator?: BookDetailAggregator;
   cache?: CacheStore;
   statsProvider?: BookStatsProvider;
+  /** When set (> 0), also fetch this many editions for the selector. */
+  editionLimit?: number;
 }
 
 /**
@@ -94,5 +108,16 @@ export async function fetchBookDetail(
     statsProvider.getStats(workId),
   ]);
 
-  return { book, stats };
+  let editions: EditionPage | null = null;
+  if (
+    deps.editionLimit !== undefined &&
+    deps.editionLimit > 0 &&
+    typeof aggregator.getEditions === "function"
+  ) {
+    editions = await aggregator
+      .getEditions(workId, { limit: deps.editionLimit, offset: 0 })
+      .catch(() => null);
+  }
+
+  return { book, stats, editions };
 }

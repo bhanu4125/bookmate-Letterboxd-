@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { OpenLibraryError } from "@/lib/books/openlibrary/client";
 import type { UnifiedBook } from "@/lib/books/types";
 import { BookDetailHero } from "@/components/book/BookDetailHero";
+import { EditionSelector } from "@/components/book/EditionSelector";
 import { RatingHistogram } from "@/components/book/RatingHistogram";
 import { fetchBookDetail } from "@/lib/services/bookDetailService";
 
@@ -62,14 +63,14 @@ export default async function BookPage({ params }: BookPageProps) {
 
   let detail;
   try {
-    detail = await fetchBookDetail(params.workId);
+    detail = await fetchBookDetail(params.workId, { editionLimit: 20 });
   } catch (error) {
     if (error instanceof OpenLibraryError && error.failure === "not-found") {
       notFound();
     }
     throw error;
   }
-  const { book, stats } = detail;
+  const { book, stats, editions } = detail;
 
   const isbnList = [...book.isbn13, ...book.isbn10];
 
@@ -177,6 +178,16 @@ export default async function BookPage({ params }: BookPageProps) {
           </div>
         </aside>
       </div>
+
+      <section aria-labelledby="editions-heading" className="mt-10 flex flex-col gap-3">
+        <h2 id="editions-heading" className="micro-label text-accent-blue">
+          Editions
+        </h2>
+        <EditionSelector
+          editions={editions?.editions ?? []}
+          totalEditions={editions?.total ?? null}
+        />
+      </section>
     </main>
   );
 }
