@@ -46,6 +46,40 @@ export function isFailureBody(
 }
 
 /**
+ * GETs a JSON envelope and unwraps the `data` payload.
+ * Throws `ApiRequestError` for every non-success outcome.
+ */
+export async function getJson<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const response = await fetch(path, init);
+
+  const payload = (await response.json().catch(() => null)) as
+    | ApiEnvelope<T>
+    | null;
+
+  if (isFailureBody(payload)) {
+    throw new ApiRequestError(
+      payload.error.code,
+      payload.error.message,
+      payload.error.details,
+    );
+  }
+
+  if (payload === null || !response.ok) {
+    throw new ApiRequestError(
+      "INTERNAL",
+      response.ok
+        ? "The server returned an unreadable response"
+        : "Something went wrong. Try again.",
+    );
+  }
+
+  return payload.data;
+}
+
+/**
  * POSTs a JSON body and unwraps the `data` payload.
  * Throws `ApiRequestError` for every non-success outcome.
  */

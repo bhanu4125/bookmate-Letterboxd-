@@ -193,6 +193,10 @@ export function mergeSearchHit(
     firstPublishYear: hit.firstPublishYear ?? google?.publishYear ?? null,
     editionCount: hit.editionCount,
     description: google?.description ?? null,
+    categories: dedupeCaseInsensitive([
+      ...hit.subjects,
+      ...(google?.categories ?? []),
+    ]),
   };
 }
 
@@ -301,6 +305,7 @@ export class BookAggregator {
           firstPublishYear: book.publishYear,
           editionCount: null,
           description: book.description,
+          categories: book.categories,
         });
       }
     }

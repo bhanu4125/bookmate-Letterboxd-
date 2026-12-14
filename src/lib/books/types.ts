@@ -53,6 +53,8 @@ export interface UnifiedSearchHit {
   firstPublishYear: number | null;
   editionCount: number | null;
   description: string | null;
+  /** OL subjects unioned with Google categories (for genre filtering). */
+  categories: string[];
 }
 
 /** One page of merged search results. */
