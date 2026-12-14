@@ -16,7 +16,7 @@
 
 | Phase | PRs | Name | Status |
 | --- | --- | --- | --- |
-| 1 | #001–#010 | Foundation & Design System | 🔄 In progress |
+| 1 | #001–#010 | Foundation & Design System | ✅ Complete |
 | 2 | #011–#019 | Authentication & Onboarding | ⬜ Not started |
 | 3 | #020–#029 | Book Data Layer & External APIs | ⬜ Not started |
 | 4 | #030–#039 | Book Catalog & Detail UI | ⬜ Not started |
@@ -44,7 +44,7 @@
 | #007 | MongoDB connection singleton and Mongoose setup | `feat/pr-007-db-connection` | ✅ Done |
 | #008 | Zod validators and API response conventions | `feat/pr-008-validators-api` | ✅ Done |
 | #009 | App shell with Navbar (+LOG) and Footer | `feat/pr-009-navbar-footer` | ✅ Done |
-| #010 | Command palette (Cmd+K) search shell | `feat/pr-010-command-palette` | ⬜ Pending |
+| #010 | Command palette (Cmd+K) search shell | `feat/pr-010-command-palette` | ✅ Done |
 
 ## Phase 2 — Authentication & Onboarding (#011–#019)
 
@@ -212,3 +212,4 @@
 | 2026-12-14 | PR #007 merged: MongoDB connection singleton with global cache. |
 | 2026-12-14 | PR #008 merged: Zod validators and API response envelope helpers. |
 | 2026-12-14 | PR #009 merged: app shell with Navbar (+LOG trigger) and Footer. |
+| 2026-12-14 | PR #010 merged: Cmd+K search command palette. **Phase 1 complete.** |
