@@ -42,7 +42,7 @@
 | #005 | Tabs, Tooltip, and Toast UI primitives | `feat/pr-005-tabs-tooltip-toast` | ✅ Done |
 | #006 | Button, Input, Avatar, Badge, and Skeleton primitives | `feat/pr-006-button-input-skeleton` | ✅ Done |
 | #007 | MongoDB connection singleton and Mongoose setup | `feat/pr-007-db-connection` | ✅ Done |
-| #008 | Zod validators and API response conventions | `feat/pr-008-validators-api` | ⬜ Pending |
+| #008 | Zod validators and API response conventions | `feat/pr-008-validators-api` | ✅ Done |
 | #009 | App shell with Navbar (+LOG) and Footer | `feat/pr-009-navbar-footer` | ⬜ Pending |
 | #010 | Command palette (Cmd+K) search shell | `feat/pr-010-command-palette` | ⬜ Pending |
 
@@ -210,3 +210,4 @@
 | 2026-12-14 | PR #005 merged: Tabs, Tooltip, and Toast primitives. |
 | 2026-12-14 | PR #006 merged: Button, Input, Avatar, Badge, and Skeleton primitives. |
 | 2026-12-14 | PR #007 merged: MongoDB connection singleton with global cache. |
+| 2026-12-14 | PR #008 merged: Zod validators and API response envelope helpers. |
