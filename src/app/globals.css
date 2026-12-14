@@ -2,39 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/**
- * Letterboxd dark theme tokens.
- * Strict palette — never introduce colors outside this list.
- */
-:root {
-  /* Surfaces */
-  --bm-canvas: #14181c;
-  --bm-surface: #1f262e;
-  --bm-surface-raised: #2c3440;
-  --bm-surface-hover: #384250;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  /* Accents */
-  --bm-accent-green: #00e054;
-  --bm-accent-orange: #ff8000;
-  --bm-accent-blue: #40bcf4;
+  body {
+    @apply bg-canvas font-sans text-ink-body;
+    font-feature-settings: "cv11", "ss01";
+    font-variant-numeric: tabular-nums;
+  }
 
-  /* Typography */
-  --bm-ink: #ffffff;
-  --bm-ink-body: #99aabb;
-  --bm-ink-muted: #678899;
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-ink;
+  }
 
-  /* Borders */
-  --bm-hairline: #2c3440;
-  --bm-border: 1px solid #2c3440;
+  a {
+    @apply text-accent-blue transition-colors duration-fast ease-bm hover:text-white;
+  }
+}
 
-  /* Radii & shadows */
-  --bm-radius-sm: 3px;
-  --bm-radius-md: 4px;
-  --bm-radius-lg: 8px;
-  --bm-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45);
-  --bm-shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
+@layer components {
+  /** Uppercase tracked micro-label used for section headers and stats. */
+  .micro-label {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-widest text-ink-muted;
+  }
 
-  /* Motion (snappy micro-interactions) */
-  --bm-duration-fast: 150ms;
-  --bm-ease: cubic-bezier(0.2, 0, 0.13, 1);
+  /** Serif display text for book titles and pull quotes. */
+  .display {
+    @apply font-display text-ink;
+  }
+
+  /** Tabular numbers for ratings and statistics. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /** Body copy for reviews and descriptions. */
+  .prose-body {
+    @apply font-sans text-sm leading-relaxed text-ink-body;
+  }
 }
