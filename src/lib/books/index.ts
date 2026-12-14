@@ -39,3 +39,12 @@ export {
   wrapTitle,
 } from "./fallbackCover";
 export type { FallbackCoverSpec, FallbackPalette } from "./fallbackCover";
+export {
+  bookCoverImageUrl,
+  bookJsonLd,
+  bookMetaDescription,
+  buildBookMetadata,
+  serializeJsonLd,
+  truncateDescription,
+} from "./bookMetadata";
+export type { BookMetadataOptions } from "./bookMetadata";

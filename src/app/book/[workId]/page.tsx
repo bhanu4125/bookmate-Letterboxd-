@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import {
+  bookJsonLd,
+  buildBookMetadata,
+  serializeJsonLd,
+} from "@/lib/books/bookMetadata";
 import { OpenLibraryError } from "@/lib/books/openlibrary/client";
-import type { UnifiedBook } from "@/lib/books/types";
 import { getSessionOrNull } from "@/lib/auth/guards";
 import { BookDetailHero } from "@/components/book/BookDetailHero";
 import { EditionSelector } from "@/components/book/EditionSelector";
@@ -21,17 +25,6 @@ interface BookPageProps {
 
 const WORK_ID_RE = /^OL\d+W$/;
 
-/** One-line description for metadata, trimmed to a tweetable length. */
-function metaDescription(book: UnifiedBook): string {
-  const raw =
-    book.description ??
-    `${book.title}${book.authors[0] ? ` by ${book.authors[0]}` : ""}`;
-  const collapsed = raw.replace(/\s+/g, " ").trim();
-  return collapsed.length <= 160
-    ? collapsed
-    : `${collapsed.slice(0, 157).trimEnd()}…`;
-}
-
 export async function generateMetadata({
   params,
 }: BookPageProps): Promise<Metadata> {
@@ -39,11 +32,11 @@ export async function generateMetadata({
     return { title: "Book not found" };
   }
   try {
-    const { book } = await fetchBookDetail(params.workId);
-    return {
-      title: book.title,
-      description: metaDescription(book),
-    };
+    const { book, stats } = await fetchBookDetail(params.workId);
+    return buildBookMetadata(book, {
+      averageRating: stats.ratingsCount > 0 ? stats.averageRating : null,
+      ratingsCount: stats.ratingsCount > 0 ? stats.ratingsCount : null,
+    });
   } catch {
     return { title: "Book" };
   }
@@ -83,6 +76,19 @@ export default async function BookPage({ params }: BookPageProps) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            bookJsonLd(book, {
+              averageRating:
+                stats.ratingsCount > 0 ? stats.averageRating : null,
+              ratingsCount:
+                stats.ratingsCount > 0 ? stats.ratingsCount : null,
+            }),
+          ),
+        }}
+      />
       <BookDetailHero
         book={book}
         averageRating={stats.ratingsCount > 0 ? stats.averageRating : null}

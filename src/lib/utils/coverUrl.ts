@@ -64,7 +64,13 @@ export function normalizeGoogleThumbnail(
     if (parsed.protocol !== "https:") {
       return null;
     }
-    parsed.searchParams.set("zoom", String(Math.min(5, Math.max(1, Math.trunc(zoom)))));
+    // `zoom` is a Google Books parameter; leave other hosts' URLs untouched.
+    if (parsed.hostname.toLowerCase().includes("google")) {
+      parsed.searchParams.set(
+        "zoom",
+        String(Math.min(5, Math.max(1, Math.trunc(zoom)))),
+      );
+    }
     return parsed.toString();
   } catch {
     return null;
