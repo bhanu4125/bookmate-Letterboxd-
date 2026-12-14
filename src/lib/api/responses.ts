@@ -1,34 +1,19 @@
 import { NextResponse } from "next/server";
 import type { ZodSchema } from "zod";
 
+import { statusByCode } from "./codes";
+import type { ApiErrorCode } from "./codes";
 import { formatZodError } from "@/lib/validators/format";
 
 export { formatZodError };
+export type { ApiErrorCode } from "./codes";
+export { statusByCode } from "./codes";
 
 /**
  * Standardized JSON response helpers so every API route speaks the same
  * envelope: `{ data }` on success, `{ error: { code, message, details? } }`
  * on failure.
  */
-
-export type ApiErrorCode =
-  | "BAD_REQUEST"
-  | "UNAUTHORIZED"
-  | "FORBIDDEN"
-  | "NOT_FOUND"
-  | "CONFLICT"
-  | "RATE_LIMITED"
-  | "INTERNAL";
-
-const statusByCode: Record<ApiErrorCode, number> = {
-  BAD_REQUEST: 400,
-  UNAUTHORIZED: 401,
-  FORBIDDEN: 403,
-  NOT_FOUND: 404,
-  CONFLICT: 409,
-  RATE_LIMITED: 429,
-  INTERNAL: 500,
-};
 
 /** Application error carrying a stable machine-readable code. */
 export class ApiError extends Error {
