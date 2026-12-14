@@ -1,0 +1,86 @@
+# MASTER ENGINEERING SPECIFICATION: BOOKMATE (LETTERBOXD FOR BOOKS)
+
+You are an autonomous Principal Full-Stack Engineer. Build **Bookmate**, a production-grade, dark-mode social book cataloging, diary logging, and discovery web application modeled directly after **Letterboxd's exact UI/UX, typography, density, and visual hierarchy**, rebuilt from the ground up for books.
+
+## 1. STRICT EXECUTION & GIT WORKFLOW PROTOCOL (MANDATORY)
+You must execute this project using a disciplined, granular Git workflow totaling **105 Pull Requests** and **135+ atomic commits**, targeting **20,000+ lines of clean, modular, strongly-typed TypeScript/TSX code** (no bloated dummy data or dead files—reach 20k+ LOC through genuine architectural modularity, comprehensive UI components, custom hooks, validation schemas, server actions/API routes, services, utilities, and test suites).
+
+### Git Rules Per Feature:
+1. Never work directly on `main`. Always branch from `main`: `git checkout -b feat/pr-XXX-<slug>`.
+2. Make 1 to 3 small, single-responsibility atomic commits per PR using Conventional Commits (`feat(ui): ...`, `feat(db): ...`, `feat(api): ...`, `refactor: ...`, `test: ...`).
+3. Verify TypeScript compilation (`npx tsc --noEmit`) and linting (`npm run lint`) before merging.
+4. Merge into `main` using `--no-ff` with a descriptive PR merge commit (`Merge pull request #XXX from bhanu4125/feat/pr-XXX-<slug>`) and delete the feature branch.
+5. Maintain a `CHANGELOG.md` and `PROGRESS.md` updated at the end of every phase so progress is resumable across sessions.
+
+---
+
+## 2. EXACT LETTERBOXD UI/UX & DESIGN SYSTEM SPECIFICATION
+Replicate Letterboxd's unmistakable dark editorial aesthetic—not generic SaaS templates:
+- **Color Palette (Strict CSS Custom Properties):**
+  - Primary Canvas Background: `#14181C` (deep charcoal slate)
+  - Elevated Surface / Cards / Modals: `#1F262E` & `#2C3440`
+  - Hover / Active Surface: `#384250`
+  - Signature Letterboxd Accents: Emerald Green `#00E054` (watched/read status, primary CTAs, half-star rating highlights), Vibrant Orange `#FF8000` (likes, warm badges), Sky Blue `#40BCF4` (links, list highlights, active tabs)
+  - Typography Colors: Crisp Off-White `#FFFFFF` (headings), Cool Light Gray `#99AABB` (body/reviews), Muted Slate `#678` (metadata, timestamps, section headers)
+  - Borders & Hairlines: `1px solid #2C3440`
+- **Typography & Layout Density:**
+  - High-contrast serif display font (`Newsreader` or `Lora`) for book titles, editorial review headers, and pull quotes paired with clean geometric sans (`Inter` or `DM Sans`) for UI chrome, uppercase tracked micro-labels (`11px`, `tracking-widest`, `uppercase`), and tabular numbers for ratings/stats.
+  - **2:3 Aspect Ratio Book Covers** everywhere with crisp `1px solid rgba(255,255,255,0.1)` inner border, subtle drop shadow, hover ring (`#00E054`), and quick-action overlay bar on hover (`Mark Read`, `Like`, `Add to TBR`, `More`).
+  - **Signature Letterboxd Components:**
+    - Backdrop Hero Banner with linear gradient fade into `#14181C` on book detail and profile pages.
+    - **Rating Histogram Bar Chart:** 10 vertical bars (`0.5★` to `5.0★`) showing rating distribution on every book page, plus weighted average score (`4.3`).
+    - **Four Favorites Grid:** 4 prominent pinned 2:3 book posters at the top of every user profile.
+    - **Activity Ticker & Popular This Week:** Horizontal 4-to-6 poster carousels with member avatar badges, mini star ratings (`★★★★½`), heart icon, and review snippet icon.
+    - **Letterboxd Log Modal:** Iconic dark modal triggered from anywhere (`+ LOG` button in navbar or quick-hover) with date picker ("Read on..."), re-read checkbox, half-star interactive selector, heart toggle, review textarea, comma-separated tags, and spoiler checkbox.
+
+---
+
+## 3. TECH STACK & ARCHITECTURE (20,000+ LOC TARGET)
+- **Framework:** Next.js 14+ (App Router), TypeScript (strict mode)
+- **Styling & Motion:** Tailwind CSS + Framer Motion (snappy `150ms` micro-interactions, shared-element modal transitions, skeleton shimmers)
+- **Database & ODM:** MongoDB + Mongoose with strict schemas, virtuals, middleware hooks, and compound indexes
+- **Caching & Rate Limiting:** Upstash Redis (or in-memory LRU fallback when Redis env is absent) for external book API caching & search debouncing
+- **Auth:** NextAuth.js v5 (Credentials + Google/GitHub OAuth) with JWT session enrichment
+- **External Book APIs:** Dual-source adapter combining **Open Library API** (canonical `workId` grouping + cover IDs) and **Google Books API** (rich descriptions, ISBN-13, page counts, categories) with automatic metadata normalization and fallback cover generator
+- **Validation & Testing:** Zod schemas for every API route/form + Vitest unit/integration tests
+
+### Directory Structure (Modular Enterprise Scale):
+```text
+src/
+├── app/
+│   ├── (auth)/login, register, onboarding
+│   ├── (main)/
+│   │   ├── page.tsx                  # Personalized Letterboxd-style home feed + Popular This Week
+│   │   ├── books/page.tsx            # Browse catalog with decade, genre, mood, rating filters
+│   │   ├── book/[workId]/page.tsx    # Full Letterboxd-style book detail, histogram, friends' ratings, editions
+│   │   ├── lists/page.tsx            # Popular & curated community lists
+│   │   ├── list/[slug]/page.tsx      # List detail (grid vs. annotated editorial view, clone list)
+│   │   ├── members/page.tsx          # Featured reviewers, taste-match leaderboard
+│   │   ├── [username]/
+│   │   │   ├── page.tsx              # Profile: Bio, Stats bar, Four Favorites, Recent Activity
+│   │   │   ├── books/page.tsx        # Full read library with sort/filter
+│   │   │   ├── diary/page.tsx        # Chronological monthly/yearly reading diary table
+│   │   │   ├── reviews/page.tsx      # All written reviews
+│   │   │   ├── lists/page.tsx        # User's created & liked lists
+│   │   │   ├── watchlist/page.tsx    # Want-to-Read (TBR) shelf
+│   │   │   ├── stats/page.tsx        # Year-in-Review & All-Time Reading Analytics (Letterboxd Pro Stats)
+│   │   │   └── network/page.tsx      # Followers, Following & Taste Compatibility
+│   │   ├── import/page.tsx           # Goodreads & StoryGraph CSV importer wizard
+│   │   ├── challenges/page.tsx       # Annual reading goals & Bingo challenges
+│   │   └── settings/page.tsx         # Profile, Favorite 4 picker, privacy, export CSV
+│   └── api/                          # RESTful endpoints for all domains + Dynamic Next/OG social cards
+├── components/
+│   ├── layout/                       # Navbar (+LOG trigger), Footer, SearchCommandPalette (Cmd+K)
+│   ├── book/                         # BookPosterCard, RatingStars, RatingHistogram, EditionSelector, FriendsRatings
+│   ├── log/                          # LogBookModal, DiaryTableRow, ReviewCard, SpoilerShield, CommentThread
+│   ├── list/                         # ListCard, ListBuilderDragDrop, ListGridView, CloneListModal
+│   ├── social/                       # FollowButton, TasteMatchBadge, ActivityFeedItem, NotificationDrawer
+│   ├── stats/                        # ReadingHeatmap, GenreBreakdownChart, DecadeBarChart, YearInReviewCard
+│   ├── import/                       # CsvDropzone, ColumnMapper, ImportProgressTracker
+│   └── ui/                           # Reusable primitives (Modal, Drawer, Tabs, Tooltip, Toast, Skeleton)
+├── lib/
+│   ├── db/                           # MongoDB connection singleton, Mongoose models, seed scripts
+│   ├── services/                     # BookAggregator, RecommendationEngine, TasteMatchCalculator, CsvImporter
+│   ├── validators/                   # Zod schemas
+│   └── utils/                        # Date formatters, rating math, cover URL resolvers, slug generators
+└── tests/                            # Unit & integration tests for services, parsers, and APIs
