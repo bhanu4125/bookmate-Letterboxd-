@@ -58,7 +58,7 @@
 | #016 | Login page UI (Letterboxd auth layout) | `feat/pr-016-login-page` | ✅ Done |
 | #017 | Register page UI | `feat/pr-017-register-page` | ✅ Done |
 | #018 | Onboarding wizard (username, favorites, genres) | `feat/pr-018-onboarding` | ✅ Done |
-| #019 | Auth middleware, route protection, and session hooks | `feat/pr-019-auth-middleware` | ⬜ Pending |
+| #019 | Auth middleware, route protection, and session hooks | `feat/pr-019-auth-middleware` | ✅ Done |
 
 ## Phase 3 — Book Data Layer & External APIs (#020–#029)
 
@@ -222,3 +222,4 @@
 | 2026-12-14 | PR #016 merged: Letterboxd auth layout and login page with credentials + OAuth buttons. |
 | 2026-12-14 | PR #017 merged: register page, browser API client, and auto sign-in into onboarding. |
 | 2026-12-14 | PR #018 merged: three-step onboarding wizard (handle, genres, favourite books) with live username availability. |
+| 2026-12-14 | PR #019 merged: edge middleware, pure route rules, server guards, session hooks, and navbar account menu. |

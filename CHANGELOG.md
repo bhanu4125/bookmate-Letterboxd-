@@ -32,5 +32,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #016** — `(auth)` route group with centred Letterboxd shell, `AuthCard`, login page backed by `loginSchema`, credentials sign-in with NextAuth error copy, OAuth buttons driven by an env-conditional provider registry, and `safeCallbackUrl` open-redirect protection.
 - **PR #017** — Register page that validates with `registerSchema`, creates the account through a typed browser API client, signs the member in, and hands them to `/onboarding`; plus shared `ApiErrorCode`/status table and 10 client tests.
 - **PR #018** — Onboarding wizard with debounced username availability, a 36-genre vocabulary, and a curated starter shelf of 23 books with verified Open Library work ids; `POST /api/onboarding` completes the profile in one write, `handleApi` now rethrows Next's control-flow errors, and the auth shell sizes per page.
+- **PR #019** — Edge middleware built from the JWT-only config, route decisions extracted into one pure module (with a test that reads `src/middleware.ts` and fails if the literal matcher drifts), `requireSession`/`requireApiUser` guards, a typed `useSessionUser` hook behind a mounted `SessionProvider`, and a navbar account menu with sign-out.
 
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
