@@ -1,5 +1,5 @@
-import { auth } from "@/lib/auth";
 import { ApiError, formatZodError, handleApi, ok } from "@/lib/api";
+import { requireApiUser } from "@/lib/auth/guards";
 import {
   checkUsernameAvailability,
   mongoOnboardingStore,
@@ -21,10 +21,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export const GET = handleApi(async (request: Request) => {
-  const session = await auth();
-  if (session?.user?.id === undefined) {
-    throw new ApiError("UNAUTHORIZED", "Sign in to continue");
-  }
+  const user = await requireApiUser();
 
   const username = new URL(request.url).searchParams.get("username");
   const parsed = usernameQuerySchema.safeParse({ username });
@@ -39,7 +36,7 @@ export const GET = handleApi(async (request: Request) => {
   const availability = await checkUsernameAvailability(
     parsed.data.username,
     mongoOnboardingStore,
-    session.user.id,
+    user.id,
   );
 
   return ok(availability);
