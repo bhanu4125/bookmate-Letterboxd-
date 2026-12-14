@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { ApiRequestError, isFailureBody, postJson } from "@/lib/api/client";
+import {
+  ApiRequestError,
+  getJson,
+  isFailureBody,
+  postJson,
+} from "@/lib/api/client";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -122,6 +127,41 @@ describe("postJson", () => {
     );
 
     await expect(postJson("/api/things", {})).rejects.toThrow("offline");
+  });
+});
+
+describe("getJson", () => {
+  it("unwraps the data payload and forwards the init", async () => {
+    const mock = stubFetch(() =>
+      jsonResponse({ data: { hits: [], total: 0 } }),
+    );
+
+    const result = await getJson<{ hits: unknown[]; total: number }>(
+      "/api/books/search?q=dune",
+      { headers: { Accept: "application/json" } },
+    );
+
+    expect(result).toEqual({ hits: [], total: 0 });
+    const [, init] = mock.mock.calls[0] as [string, RequestInit];
+    expect((init.headers as Record<string, string>)["Accept"]).toBe(
+      "application/json",
+    );
+  });
+
+  it("surfaces error envelopes as coded ApiRequestErrors", async () => {
+    stubFetch(() =>
+      jsonResponse(
+        { error: { code: "RATE_LIMITED", message: "Slow down" } },
+        429,
+      ),
+    );
+
+    const error = (await getJson("/api/books/search").catch(
+      (caught: unknown) => caught,
+    )) as ApiRequestError;
+
+    expect(error).toBeInstanceOf(ApiRequestError);
+    expect(error.code).toBe("RATE_LIMITED");
   });
 });
 
