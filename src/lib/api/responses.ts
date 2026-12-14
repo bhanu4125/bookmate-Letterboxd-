@@ -20,13 +20,21 @@ export class ApiError extends Error {
   readonly code: ApiErrorCode;
   readonly status: number;
   readonly details?: unknown;
+  /** Extra response headers (e.g. `Retry-After` on 429s). */
+  readonly headers?: Record<string, string>;
 
-  constructor(code: ApiErrorCode, message: string, details?: unknown) {
+  constructor(
+    code: ApiErrorCode,
+    message: string,
+    details?: unknown,
+    headers?: Record<string, string>,
+  ) {
     super(message);
     this.name = "ApiError";
     this.code = code;
     this.status = statusByCode[code];
     this.details = details;
+    this.headers = headers;
   }
 }
 
@@ -50,10 +58,11 @@ export function fail(
   code: ApiErrorCode,
   message: string,
   details?: unknown,
+  headers?: Record<string, string>,
 ): NextResponse {
   return NextResponse.json(
     { error: { code, message, ...(details === undefined ? {} : { details }) } },
-    { status: statusByCode[code] },
+    { status: statusByCode[code], ...(headers !== undefined ? { headers } : {}) },
   );
 }
 
@@ -99,7 +108,7 @@ export function handleApi<T extends unknown[]>(
       return await handler(...args);
     } catch (error) {
       if (error instanceof ApiError) {
-        return fail(error.code, error.message, error.details);
+        return fail(error.code, error.message, error.details, error.headers);
       }
       if (isNextInternalError(error)) {
         throw error;

@@ -29,3 +29,6 @@ export {
   usernameQuerySchema,
 } from "./onboarding";
 export type { OnboardingPayload, UsernameQuery } from "./onboarding";
+
+export { bookSearchQuerySchema, editionsQuerySchema } from "./books";
+export type { BookSearchQuery, EditionsQuery } from "./books";
