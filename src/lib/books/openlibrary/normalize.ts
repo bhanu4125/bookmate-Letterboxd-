@@ -1,11 +1,16 @@
 import type {
   BookEdition,
   BookWork,
+  BookWorkHit,
   EditionPage,
+  RawAuthor,
   RawEdition,
   RawEditionPage,
+  RawSearchDoc,
+  RawSearchPage,
   RawText,
   RawWork,
+  WorkSearchPage,
 } from "./types";
 
 /**
@@ -232,4 +237,74 @@ export function normalizeEditionPage(
   const nextOffset = offset + fetched < total ? offset + fetched : null;
 
   return { workId, total, editions, nextOffset };
+}
+
+/** Normalizes one search doc; `null` when it has no usable id or title. */
+export function normalizeSearchHit(doc: RawSearchDoc): BookWorkHit | null {
+  const workId = idFromKey(doc?.key, WORK_ID_RE);
+  const title = typeof doc?.title === "string" ? doc.title.trim() : "";
+  if (workId === null || title === "") {
+    return null;
+  }
+
+  return {
+    workId,
+    title,
+    authors: collectStrings(doc.author_name),
+    coverId:
+      typeof doc.cover_i === "number" &&
+      Number.isInteger(doc.cover_i) &&
+      doc.cover_i > 0
+        ? doc.cover_i
+        : null,
+    firstPublishYear:
+      typeof doc.first_publish_year === "number" &&
+      Number.isFinite(doc.first_publish_year)
+        ? Math.trunc(doc.first_publish_year)
+        : null,
+    editionCount:
+      typeof doc.edition_count === "number" &&
+      Number.isFinite(doc.edition_count) &&
+      doc.edition_count >= 0
+        ? Math.trunc(doc.edition_count)
+        : null,
+    subjects: collectStrings(doc.subject),
+  };
+}
+
+/** Normalizes a search envelope, skipping unusable docs. */
+export function normalizeSearchPage(
+  raw: RawSearchPage,
+  offset: number,
+): WorkSearchPage {
+  const docs = Array.isArray(raw.docs) ? raw.docs : [];
+  const hits: BookWorkHit[] = [];
+  for (const doc of docs) {
+    const hit = normalizeSearchHit(doc);
+    if (hit !== null) {
+      hits.push(hit);
+    }
+  }
+
+  const totalCandidate = raw.numFound ?? raw.num_found;
+  const total =
+    typeof totalCandidate === "number" &&
+    Number.isFinite(totalCandidate) &&
+    totalCandidate >= 0
+      ? Math.trunc(totalCandidate)
+      : hits.length;
+
+  return { total, start: offset, hits };
+}
+
+/** Normalizes an author record to `{ authorId, name }`, or `null`. */
+export function normalizeAuthor(
+  raw: RawAuthor,
+  authorId: string,
+): { authorId: string; name: string } | null {
+  if (!AUTHOR_ID_RE.test(authorId)) {
+    return null;
+  }
+  const name = typeof raw.name === "string" ? raw.name.trim() : "";
+  return name === "" ? null : { authorId, name };
 }

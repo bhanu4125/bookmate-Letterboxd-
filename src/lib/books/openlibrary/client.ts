@@ -1,8 +1,10 @@
 import { coverUrl, type CoverSize } from "@/lib/utils/coverUrl";
 
 import {
+  normalizeAuthor,
   normalizeEdition,
   normalizeEditionPage,
+  normalizeSearchPage,
   normalizeWork,
 } from "./normalize";
 import type {
@@ -10,9 +12,13 @@ import type {
   BookWork,
   EditionPage,
   EditionPageOptions,
+  RawAuthor,
   RawEdition,
   RawEditionPage,
+  RawSearchPage,
   RawWork,
+  WorkSearchOptions,
+  WorkSearchPage,
 } from "./types";
 
 /**
@@ -66,6 +72,8 @@ const DEFAULT_TIMEOUT_MS = 10_000;
 
 const WORK_ID_RE = /^OL\d+W$/;
 const EDITION_ID_RE = /^OL\d+M$/;
+const AUTHOR_ID_RE = /^OL\d+A$/;
+const SEARCH_FIELDS = "key,title,author_name,cover_i,first_publish_year,edition_count,subject";
 
 export class OpenLibraryClient {
   private readonly baseUrl: string;
@@ -155,6 +163,58 @@ export class OpenLibraryClient {
         error instanceof Error ? error.message : "Unusable edition payload",
       );
     }
+  }
+
+  /**
+   * `GET /search.json?q=…` — free-text work search, one normalized page.
+   *
+   * Open Library caps `limit` at 100; the page size is clamped to match.
+   */
+  async searchWorks(
+    query: string,
+    options: WorkSearchOptions = {},
+  ): Promise<WorkSearchPage> {
+    const q = query.trim();
+    if (q === "") {
+      throw new OpenLibraryError(
+        "invalid-response",
+        "A search query is required",
+      );
+    }
+
+    const limit = clamp(options.limit ?? 20, 1, 100);
+    const offset = Math.max(0, Math.trunc(options.offset ?? 0));
+    const params = new URLSearchParams({
+      q,
+      fields: SEARCH_FIELDS,
+      limit: String(limit),
+      offset: String(offset),
+    });
+
+    const raw = await this.getJson<RawSearchPage>(
+      `/search.json?${params.toString()}`,
+      q,
+    );
+
+    return normalizeSearchPage(raw, offset);
+  }
+
+  /** `GET /authors/{authorId}.json` — display name for an author id. */
+  async getAuthor(
+    authorId: string,
+  ): Promise<{ authorId: string; name: string } | null> {
+    if (!AUTHOR_ID_RE.test(authorId)) {
+      throw new OpenLibraryError(
+        "invalid-response",
+        `Not an Open Library author id: ${authorId}`,
+      );
+    }
+
+    const raw = await this.getJson<RawAuthor>(
+      `/authors/${authorId}.json`,
+      authorId,
+    );
+    return normalizeAuthor(raw, authorId);
   }
 
   /**
