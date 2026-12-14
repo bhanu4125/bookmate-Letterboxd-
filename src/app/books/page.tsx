@@ -4,7 +4,7 @@ import Link from "next/link";
 import { resolveCover } from "@/lib/books/coverResolver";
 import { MOODS } from "@/lib/catalog/moods";
 import { GENRE_FILTER_OPTIONS, browseBooks, parseBrowseFilters } from "@/lib/services/browseService";
-import { BookPosterCard } from "@/components/book/BookPosterCard";
+import { BookPosterCardInteractive } from "@/components/book/BookPosterCardInteractive";
 
 export const runtime = "nodejs";
 
@@ -179,7 +179,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
             ).url;
             return (
               <li key={book.workId}>
-                <BookPosterCard
+                <BookPosterCardInteractive
                   workId={book.workId}
                   title={book.title}
                   author={book.authors[0] ?? null}

@@ -24,6 +24,10 @@ export interface BookPosterCardProps {
    * Mark Read / Like / Add to TBR / More buttons wired to it.
    */
   onQuickAction?: (action: BookQuickAction) => void;
+  /** Active-state flags reflected on the overlay buttons and corner chips. */
+  watched?: boolean;
+  liked?: boolean;
+  inWatchlist?: boolean;
   /** Optional badge rendered over the poster's top-left corner. */
   badge?: ReactNode;
   className?: string;
@@ -55,9 +59,20 @@ export function BookPosterCard({
   rating,
   href,
   onQuickAction,
+  watched = false,
+  liked = false,
+  inWatchlist = false,
   badge,
   className = "",
 }: BookPosterCardProps) {
+  const isActionActive = (action: BookQuickAction): boolean =>
+    action === "read"
+      ? watched
+      : action === "like"
+        ? liked
+        : action === "watchlist"
+          ? inWatchlist
+          : false;
   const targetHref = href ?? (workId ? posterHref(workId) : undefined);
   const cleanTitle = title.trim() === "" ? "Untitled" : title.trim();
 
@@ -83,26 +98,70 @@ export function BookPosterCard({
         <span className="absolute left-1.5 top-1.5 z-10">{badge}</span>
       ) : null}
 
+      {onQuickAction !== undefined &&
+      (watched || liked || inWatchlist) ? (
+        <span className="absolute right-1.5 top-1.5 z-10 flex flex-col gap-1">
+          {watched ? (
+            <span
+              aria-hidden="true"
+              title="Watched"
+              className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-green font-sans text-[11px] font-bold text-[#14181C]"
+            >
+              ✓
+            </span>
+          ) : null}
+          {liked ? (
+            <span
+              aria-hidden="true"
+              title="Liked"
+              className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-orange font-sans text-[11px] font-bold text-[#14181C]"
+            >
+              ♥
+            </span>
+          ) : null}
+          {inWatchlist ? (
+            <span
+              aria-hidden="true"
+              title="In watchlist"
+              className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-blue font-sans text-[11px] font-bold text-[#14181C]"
+            >
+              +
+            </span>
+          ) : null}
+        </span>
+      ) : null}
+
       {onQuickAction !== undefined ? (
         <span className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-canvas/90 px-2 py-1.5 opacity-0 backdrop-blur transition-opacity duration-fast ease-bm group-hover:opacity-100 group-focus-within:opacity-100">
-          {QUICK_ACTIONS.map((item) => (
-            <button
-              key={item.action}
-              type="button"
-              aria-label={`${item.label}: ${cleanTitle}`}
-              title={item.label}
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                onQuickAction(item.action);
-              }}
-              className="flex h-6 w-6 items-center justify-center rounded-sm font-sans text-sm leading-none transition-colors duration-fast ease-bm hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-blue"
-            >
-              <span aria-hidden="true" className={item.glyphClass}>
-                {item.glyph}
-              </span>
-            </button>
-          ))}
+          {QUICK_ACTIONS.map((item) => {
+            const active = isActionActive(item.action);
+            return (
+              <button
+                key={item.action}
+                type="button"
+                aria-label={`${item.label}: ${cleanTitle}`}
+                aria-pressed={
+                  item.action === "more" ? undefined : active
+                }
+                title={item.label}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onQuickAction(item.action);
+                }}
+                className={`flex h-6 w-6 items-center justify-center rounded-sm font-sans text-sm leading-none transition-colors duration-fast ease-bm hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-blue ${
+                  active ? "bg-surface-hover" : ""
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`${item.glyphClass} ${active ? "font-bold" : ""}`}
+                >
+                  {item.glyph}
+                </span>
+              </button>
+            );
+          })}
         </span>
       ) : null}
     </span>
