@@ -43,7 +43,7 @@
 | #006 | Button, Input, Avatar, Badge, and Skeleton primitives | `feat/pr-006-button-input-skeleton` | ✅ Done |
 | #007 | MongoDB connection singleton and Mongoose setup | `feat/pr-007-db-connection` | ✅ Done |
 | #008 | Zod validators and API response conventions | `feat/pr-008-validators-api` | ✅ Done |
-| #009 | App shell with Navbar (+LOG) and Footer | `feat/pr-009-navbar-footer` | ⬜ Pending |
+| #009 | App shell with Navbar (+LOG) and Footer | `feat/pr-009-navbar-footer` | ✅ Done |
 | #010 | Command palette (Cmd+K) search shell | `feat/pr-010-command-palette` | ⬜ Pending |
 
 ## Phase 2 — Authentication & Onboarding (#011–#019)
@@ -211,3 +211,4 @@
 | 2026-12-14 | PR #006 merged: Button, Input, Avatar, Badge, and Skeleton primitives. |
 | 2026-12-14 | PR #007 merged: MongoDB connection singleton with global cache. |
 | 2026-12-14 | PR #008 merged: Zod validators and API response envelope helpers. |
+| 2026-12-14 | PR #009 merged: app shell with Navbar (+LOG trigger) and Footer. |
