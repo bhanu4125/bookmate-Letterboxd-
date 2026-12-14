@@ -35,4 +35,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #019** — Edge middleware built from the JWT-only config, route decisions extracted into one pure module (with a test that reads `src/middleware.ts` and fails if the literal matcher drifts), `requireSession`/`requireApiUser` guards, a typed `useSessionUser` hook behind a mounted `SessionProvider`, and a navbar account menu with sign-out.
 - **PR #020** — Open Library adapter with an injectable `fetch`, a four-value failure taxonomy (`not-found`/`invalid-response`/`http`/`network`), defensive normalizers for works, editions, and paginated edition pages, and 26 tests — including a live-API verification pass (work, editions cursor, edition detail) before the suite was locked back to hermetic fixtures.
 
+#### Phase 3 — Book Data Layer & External APIs (#020–#029)
+- **PR #021** — Google Books adapter (`src/lib/books/googlebooks/`) mirroring the Open Library client contract: volume fetch, text search, and ISBN lookup with injectable `fetch`, optional `GOOGLE_BOOKS_API_KEY`, a five-value failure taxonomy (`not-found`/`invalid-response`/`http`/`rate-limited`/`network`), HTML-stripping description normalizers, and 15 hermetic tests.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
