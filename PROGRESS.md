@@ -52,7 +52,7 @@
 | --- | --- | --- | --- |
 | #011 | NextAuth v5 core configuration with JWT sessions | `feat/pr-011-nextauth-core` | ✅ Done |
 | #012 | Credentials provider with bcrypt password hashing | `feat/pr-012-credentials-provider` | ✅ Done |
-| #013 | Google and GitHub OAuth providers | `feat/pr-013-oauth-providers` | ⬜ Pending |
+| #013 | Google and GitHub OAuth providers | `feat/pr-013-oauth-providers` | ✅ Done |
 | #014 | User Mongoose model with strict schema and indexes | `feat/pr-014-user-model` | ⬜ Pending |
 | #015 | Registration API route with Zod validation | `feat/pr-015-register-api` | ⬜ Pending |
 | #016 | Login page UI (Letterboxd auth layout) | `feat/pr-016-login-page` | ⬜ Pending |
@@ -216,3 +216,4 @@
 | 2026-12-14 | Infrastructure merge: Vitest test runner (`npm test` → `vitest run`) with baseline `src/tests/health.test.ts`. Outside the 105-PR roadmap. |
 | 2026-12-14 | PR #011 merged: NextAuth v5 core config, JWT session enrichment, auth route handler. **Phase 2 started.** |
 | 2026-12-14 | PR #012 merged: credentials provider, bcrypt password utilities, timing-safe auth service. |
+| 2026-12-14 | PR #013 merged: Google/GitHub OAuth providers with env-conditional registry. |
