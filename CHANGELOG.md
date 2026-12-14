@@ -49,5 +49,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 #### Phase 4 — Book Catalog & Detail UI (#030–#039)
 - **PR #030** — `BookPosterCard`: 2:3 cover with hairline ring and emerald hover/focus ring, typographic `FallbackCover` when no artwork resolves, optional tabular average-rating score, author/year metadata line, badge slot, and a quick-action overlay bar (Mark Read ✓ green, Like ♥ orange, Watchlist + blue, More) wired to an optional handler.
 - **PR #031** — `RatingStars` with ten half-star radio controls (hover/focus preview in emerald, keyboardAccessible), a display-only mode, and shared rating math in `src/lib/utils/rating.ts` (clamp, half-star rounding, per-star fills, compact `★★★★½` strings, average formatting, step validation).
+- **PR #032** — `RatingHistogram`: ten vertical bars (0.5★–5.0★) with emerald fills, an orange peak bucket, per-bar tooltips, large tabular weighted average (stored average preferred, histogram-derived otherwise), compact counts, and a no-ratings empty state; backed by pure histogram math in `src/lib/utils/ratingHistogram.ts`.
 
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
