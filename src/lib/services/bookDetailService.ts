@@ -1,4 +1,5 @@
 import { bookAggregator } from "@/lib/books/aggregator";
+import type { FriendRating } from "@/lib/books/friendsRatings";
 import type { EditionPage } from "@/lib/books/openlibrary/types";
 import type { UnifiedBook } from "@/lib/books/types";
 import {
@@ -64,11 +65,30 @@ export const mongoBookStatsProvider: BookStatsProvider = {
   },
 };
 
+/** Source of social-graph ratings for a work (follow graph lands later). */
+export interface FriendsRatingsProvider {
+  getFriendRatings(
+    workId: string,
+    viewerUserId?: string | null,
+  ): Promise<FriendRating[]>;
+}
+
+/**
+ * Default provider until the follow graph ships: honestly empty. The
+ * detail page renders the panel's empty state rather than fake friends.
+ */
+export const emptyFriendsRatingsProvider: FriendsRatingsProvider = {
+  async getFriendRatings() {
+    return [];
+  },
+};
+
 export interface BookDetail {
   book: UnifiedBook;
   stats: BookStats;
   /** First editions page when requested via `editionLimit`, else `null`. */
   editions: EditionPage | null;
+  friendsRatings: FriendRating[];
 }
 
 /** Aggregator slice the detail service needs (`getEditions` optional). */
@@ -84,6 +104,9 @@ export interface BookDetailDeps {
   aggregator?: BookDetailAggregator;
   cache?: CacheStore;
   statsProvider?: BookStatsProvider;
+  friendsRatingsProvider?: FriendsRatingsProvider;
+  /** Signed-in viewer, forwarded to the friends-ratings provider. */
+  viewerUserId?: string | null;
   /** When set (> 0), also fetch this many editions for the selector. */
   editionLimit?: number;
 }
@@ -100,12 +123,17 @@ export async function fetchBookDetail(
   const aggregator = deps.aggregator ?? bookAggregator;
   const cache = deps.cache ?? bookCache;
   const statsProvider = deps.statsProvider ?? mongoBookStatsProvider;
+  const friendsRatingsProvider =
+    deps.friendsRatingsProvider ?? emptyFriendsRatingsProvider;
 
-  const [book, stats] = await Promise.all([
+  const [book, stats, friendsRatings] = await Promise.all([
     withCache(cache, bookDetailKey(workId), BOOK_TTL_MS, () =>
       aggregator.getBook(workId),
     ),
     statsProvider.getStats(workId),
+    friendsRatingsProvider
+      .getFriendRatings(workId, deps.viewerUserId ?? null)
+      .catch(() => [] as FriendRating[]),
   ]);
 
   let editions: EditionPage | null = null;
@@ -119,5 +147,5 @@ export async function fetchBookDetail(
       .catch(() => null);
   }
 
-  return { book, stats, editions };
+  return { book, stats, editions, friendsRatings };
 }

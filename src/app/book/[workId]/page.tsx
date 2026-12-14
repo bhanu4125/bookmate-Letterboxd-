@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 
 import { OpenLibraryError } from "@/lib/books/openlibrary/client";
 import type { UnifiedBook } from "@/lib/books/types";
+import { getSessionOrNull } from "@/lib/auth/guards";
 import { BookDetailHero } from "@/components/book/BookDetailHero";
 import { EditionSelector } from "@/components/book/EditionSelector";
+import { FriendsRatings } from "@/components/book/FriendsRatings";
 import { RatingHistogram } from "@/components/book/RatingHistogram";
 import { fetchBookDetail } from "@/lib/services/bookDetailService";
 
@@ -61,16 +63,21 @@ export default async function BookPage({ params }: BookPageProps) {
     notFound();
   }
 
+  const session = await getSessionOrNull();
+
   let detail;
   try {
-    detail = await fetchBookDetail(params.workId, { editionLimit: 20 });
+    detail = await fetchBookDetail(params.workId, {
+      editionLimit: 20,
+      viewerUserId: session?.user?.id ?? null,
+    });
   } catch (error) {
     if (error instanceof OpenLibraryError && error.failure === "not-found") {
       notFound();
     }
     throw error;
   }
-  const { book, stats, editions } = detail;
+  const { book, stats, editions, friendsRatings } = detail;
 
   const isbnList = [...book.isbn13, ...book.isbn10];
 
@@ -187,6 +194,10 @@ export default async function BookPage({ params }: BookPageProps) {
           editions={editions?.editions ?? []}
           totalEditions={editions?.total ?? null}
         />
+      </section>
+
+      <section aria-label="Friends ratings" className="mt-10">
+        <FriendsRatings ratings={friendsRatings} />
       </section>
     </main>
   );
