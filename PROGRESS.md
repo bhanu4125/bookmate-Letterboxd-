@@ -73,7 +73,7 @@
 | #026 | Book and Edition Mongoose models | `feat/pr-026-book-models` | ✅ Done |
 | #027 | Book search service with debounced query pipeline | `feat/pr-027-search-service` | ✅ Done |
 | #028 | Books API routes (search, work detail, editions) | `feat/pr-028-books-api` | ✅ Done |
-| #029 | Database seed script with curated starter catalog | `feat/pr-029-seed-script` | ⬜ Pending |
+| #029 | Database seed script with curated starter catalog | `feat/pr-029-seed-script` | ✅ Done |
 
 ## Phase 4 — Book Catalog & Detail UI (#030–#039)
 
@@ -232,3 +232,4 @@
 | 2026-12-14 | PR #026 merged: Book and Edition Mongoose models mirroring the unified shapes, with stats subdocs, normalization hooks, catalog indexes, and public projections. |
 | 2026-12-14 | PR #027 merged: book search service (normalize → cache → rank → filter), promise-coalescing debounce executor, client search hook, and `getJson`. |
 | 2026-12-14 | PR #028 merged: books API routes (search, work detail, editions) with Zod query validation, caching, rate limits, and upstream error mapping. |
+| 2026-12-14 | PR #029 merged: database seed script with the curated 23-book starter catalog (idempotent upserts preserving member stats). |
