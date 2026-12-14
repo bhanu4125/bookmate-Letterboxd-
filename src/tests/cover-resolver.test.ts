@@ -42,6 +42,14 @@ describe("normalizeGoogleThumbnail", () => {
     expect(url).toContain("id=abc");
   });
 
+  it("upgrades non-Google hosts without adding a zoom parameter", () => {
+    expect(
+      normalizeGoogleThumbnail(
+        "http://covers.openlibrary.org/b/id/14627509-L.jpg",
+      ),
+    ).toBe("https://covers.openlibrary.org/b/id/14627509-L.jpg");
+  });
+
   it("rejects malformed and non-http(s) input", () => {
     expect(normalizeGoogleThumbnail(null)).toBeNull();
     expect(normalizeGoogleThumbnail("")).toBeNull();
