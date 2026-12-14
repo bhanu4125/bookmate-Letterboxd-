@@ -56,7 +56,7 @@
 | #014 | User Mongoose model with strict schema and indexes | `feat/pr-014-user-model` | ✅ Done |
 | #015 | Registration API route with Zod validation | `feat/pr-015-register-api` | ✅ Done |
 | #016 | Login page UI (Letterboxd auth layout) | `feat/pr-016-login-page` | ✅ Done |
-| #017 | Register page UI | `feat/pr-017-register-page` | ⬜ Pending |
+| #017 | Register page UI | `feat/pr-017-register-page` | ✅ Done |
 | #018 | Onboarding wizard (username, favorites, genres) | `feat/pr-018-onboarding` | ⬜ Pending |
 | #019 | Auth middleware, route protection, and session hooks | `feat/pr-019-auth-middleware` | ⬜ Pending |
 
@@ -220,3 +220,4 @@
 | 2026-12-14 | PR #014 merged: full User model with profile/stats/privacy subdocs, virtuals, hooks, and compound indexes. |
 | 2026-12-14 | PR #015 merged: registration API with reserved-username rules and field-scoped 409 conflicts. |
 | 2026-12-14 | PR #016 merged: Letterboxd auth layout and login page with credentials + OAuth buttons. |
+| 2026-12-14 | PR #017 merged: register page, browser API client, and auto sign-in into onboarding. |
