@@ -46,4 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #028** — Books API routes: `GET /api/books/search` (Zod query validation incl. inverted-year rejection, 30/min limiter), `GET /api/books/[workId]` and `.../editions` (cached aggregator reads, `Cache-Control`, 120/min limiter). Upstream failures map through `toApiError` (404/429/500), and `ApiError` now carries response headers so `Retry-After` survives the envelope.
 - **PR #029** — Database seed script (`npm run seed`, via `tsx`): the curated 23-book starter catalog built from verified starter-shelf records plus editorial years/genres, upserted by `workId` through an injectable store so re-runs refresh metadata without touching member stats; clean exit-1 failure when `MONGODB_URI` is unset.
 
+#### Phase 4 — Book Catalog & Detail UI (#030–#039)
+- **PR #030** — `BookPosterCard`: 2:3 cover with hairline ring and emerald hover/focus ring, typographic `FallbackCover` when no artwork resolves, optional tabular average-rating score, author/year metadata line, badge slot, and a quick-action overlay bar (Mark Read ✓ green, Like ♥ orange, Watchlist + blue, More) wired to an optional handler.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

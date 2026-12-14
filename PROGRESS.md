@@ -18,8 +18,8 @@
 | --- | --- | --- | --- |
 | 1 | #001–#010 | Foundation & Design System | ✅ Complete |
 | 2 | #011–#019 | Authentication & Onboarding | ✅ Complete |
-| 3 | #020–#029 | Book Data Layer & External APIs | 🔄 In progress |
-| 4 | #030–#039 | Book Catalog & Detail UI | ⬜ Not started |
+| 3 | #020–#029 | Book Data Layer & External APIs | ✅ Complete |
+| 4 | #030–#039 | Book Catalog & Detail UI | 🔄 In progress |
 | 5 | #040–#049 | Logging, Reviews & Diary | ⬜ Not started |
 | 6 | #050–#057 | Lists | ⬜ Not started |
 | 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
@@ -79,7 +79,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #030 | BookPosterCard with 2:3 cover and hover overlay | `feat/pr-030-book-poster-card` | ⬜ Pending |
+| #030 | BookPosterCard with 2:3 cover and hover overlay | `feat/pr-030-book-poster-card` | ✅ Done |
 | #031 | RatingStars component with half-star interaction | `feat/pr-031-rating-stars` | ⬜ Pending |
 | #032 | RatingHistogram bar chart (10 bars + weighted average) | `feat/pr-032-rating-histogram` | ⬜ Pending |
 | #033 | Book detail page layout with backdrop hero | `feat/pr-033-book-detail-page` | ⬜ Pending |
@@ -232,4 +232,5 @@
 | 2026-12-14 | PR #026 merged: Book and Edition Mongoose models mirroring the unified shapes, with stats subdocs, normalization hooks, catalog indexes, and public projections. |
 | 2026-12-14 | PR #027 merged: book search service (normalize → cache → rank → filter), promise-coalescing debounce executor, client search hook, and `getJson`. |
 | 2026-12-14 | PR #028 merged: books API routes (search, work detail, editions) with Zod query validation, caching, rate limits, and upstream error mapping. |
-| 2026-12-14 | PR #029 merged: database seed script with the curated 23-book starter catalog (idempotent upserts preserving member stats). |
+| 2026-12-14 | PR #029 merged: database seed script with the curated 23-book starter catalog (idempotent upserts preserving member stats). **Phase 3 complete.** |
+| 2026-12-14 | PR #030 merged: BookPosterCard with 2:3 cover, fallback artwork, emerald hover ring, and quick-action overlay. |
