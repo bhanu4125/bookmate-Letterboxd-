@@ -27,5 +27,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #011** — NextAuth v5 core configuration with JWT sessions (30-day max age), edge-safe config for middleware, type-augmented session/JWT identity (`id`, `username`), pure enrichment helpers with unit tests, and `/api/auth/[...nextauth]` route handler.
 - **PR #012** — Credentials provider with bcrypt (cost 12) password hashing, auth-core `User` Mongoose model, timing-safe `authenticateCredentials`/`createUserWithPassword` service with injectable store, and 17 unit tests covering hashing, verification, and enumeration resistance.
 - **PR #013** — Google and GitHub OAuth providers with `slugifyHandle` username derivation, an env-conditional provider registry that hides unconfigured buttons, and tests for slug edge cases and provider composition.
+- **PR #014** — Full `User` Mongoose model: profile, taste (genres + 4 pinned books), privacy switches, aggregated counters, computed virtuals (`profileUrl`, `initials`, `isOnboarded`), normalisation/clamping middleware hooks, compound + partial indexes, and a `toPublicUser` projection that strips every secret.
 
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
