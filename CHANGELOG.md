@@ -1,0 +1,29 @@
+# CHANGELOG — Bookmate
+
+All notable changes to Bookmate are documented here.
+Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follows the 105-PR roadmap.
+
+## [Unreleased]
+
+### Added
+
+#### Phase 1 — Foundation & Design System (#001–#010)
+- **PR #001** — Next.js 14 scaffold with strict TypeScript (`noUncheckedIndexedAccess`), Tailwind CSS, and ESLint.
+- **PR #002** — Letterboxd design tokens (`#14181C`, `#1F262E`, `#2C3440`, `#00E054`, `#FF8000`, `#40BCF4`) as CSS custom properties, Tailwind theme mapping, and typed `themeColors` constants.
+- **PR #003** — Newsreader (serif display) + Inter (sans UI) font system with `micro-label`, `display`, `tabular`, and `prose-body` typography utilities.
+- **PR #004** — Modal and Drawer primitives with Framer Motion, focus trapping, Escape/backdrop dismissal, and body scroll lock.
+- **PR #005** — Tabs (WAI-ARIA pattern with arrow-key navigation), Tooltip, and Toast provider with `useToast` hook.
+- **PR #006** — Button, Input/TextArea, Avatar, Badge, and Skeleton primitives.
+- **PR #007** — MongoDB/Mongoose connection singleton with global cache and graceful no-env degradation.
+- **PR #008** — Shared Zod validators (workId, slug, half-star rating, tags, ISO date, username, pagination) and API response envelope helpers (`ok`, `created`, `fail`, `ApiError`, `handleApi`).
+- **PR #009** — App shell: sticky Navbar with signature `+ LOG` trigger, Logo, and Footer.
+- **PR #010** — Cmd+K search command palette with `useKeyboardShortcut` hook.
+
+#### Vitest (infrastructure, outside the 105-PR roadmap)
+- Vitest test runner with `@vitejs/plugin-react`, `@/` path alias, and `"test": "vitest run"` script.
+- Baseline sanity suite in `src/tests/health.test.ts`.
+
+#### Phase 2 — Authentication & Onboarding (#011–#019)
+- **PR #011** — NextAuth v5 core configuration with JWT sessions (30-day max age), edge-safe config for middleware, type-augmented session/JWT identity (`id`, `username`), pure enrichment helpers with unit tests, and `/api/auth/[...nextauth]` route handler.
+
+[Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
