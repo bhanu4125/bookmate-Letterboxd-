@@ -28,12 +28,30 @@ export interface CreateUserInput {
 
 export interface UserAuthStore {
   findByEmail(email: string): Promise<AuthUserRecord | null>;
+  usernameExists(username: string): Promise<boolean>;
   createUser(input: {
     email: string;
     username: string;
     passwordHash: string;
     name: string;
   }): Promise<AuthUserRecord>;
+}
+
+/** Which identity field a registration conflict belongs to. */
+export type RegistrationField = "email" | "username";
+
+/**
+ * Raised when a registration cannot proceed because the requested identity
+ * is already taken or otherwise unavailable. The route maps it to a 409.
+ */
+export class RegistrationError extends Error {
+  readonly field: RegistrationField;
+
+  constructor(field: RegistrationField, message: string) {
+    super(message);
+    this.name = "RegistrationError";
+    this.field = field;
+  }
 }
 
 /** Normalises an email for storage and lookup. */
@@ -63,6 +81,13 @@ export const mongoUserAuthStore: UserAuthStore = {
       image: doc.image ?? null,
       passwordHash: doc.passwordHash,
     };
+  },
+
+  async usernameExists(username) {
+    const count = await User.countDocuments({
+      username: normalizeUsername(username),
+    });
+    return count > 0;
   },
 
   async createUser({ email, username, passwordHash, name }) {
@@ -121,4 +146,61 @@ export async function createUserWithPassword(
     passwordHash,
     name: input.name?.trim() ?? "",
   });
+}
+
+/** MongoDB duplicate-key error code. */
+const DUPLICATE_KEY = 11000;
+
+/**
+ * Translates a unique-index collision into a field-scoped
+ * `RegistrationError`, rethrowing anything else untouched.
+ */
+function translateDuplicateKey(error: unknown): unknown {
+  const keyed = error as { code?: number; keyPattern?: Record<string, unknown> };
+  if (keyed?.code !== DUPLICATE_KEY) {
+    return error;
+  }
+
+  const field: RegistrationField =
+    keyed.keyPattern != null && "email" in keyed.keyPattern
+      ? "email"
+      : "username";
+
+  return new RegistrationError(
+    field,
+    field === "email"
+      ? "That email is already registered"
+      : "That username is taken",
+  );
+}
+
+/**
+ * Registers a new member.
+ *
+ * Checks both identities up front for a friendly, field-scoped error, then
+ * relies on the unique indexes as the race-safe backstop. The password is
+ * hashed exactly once inside `createUserWithPassword`.
+ */
+export async function registerMember(
+  input: CreateUserInput,
+  store: UserAuthStore = mongoUserAuthStore,
+): Promise<AuthUserRecord> {
+  const email = normalizeEmail(input.email);
+  const username = normalizeUsername(input.username);
+
+  if ((await store.findByEmail(email)) !== null) {
+    throw new RegistrationError("email", "That email is already registered");
+  }
+  if (await store.usernameExists(username)) {
+    throw new RegistrationError("username", "That username is taken");
+  }
+
+  try {
+    return await createUserWithPassword(
+      { ...input, email, username },
+      store,
+    );
+  } catch (error) {
+    throw translateDuplicateKey(error);
+  }
 }
