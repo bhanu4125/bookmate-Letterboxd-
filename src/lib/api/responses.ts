@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import type { ZodError, ZodSchema } from "zod";
+import type { ZodSchema } from "zod";
+
+import { formatZodError } from "@/lib/validators/format";
+
+export { formatZodError };
 
 /**
  * Standardized JSON response helpers so every API route speaks the same
@@ -66,18 +70,6 @@ export function fail(
     { error: { code, message, ...(details === undefined ? {} : { details }) } },
     { status: statusByCode[code] },
   );
-}
-
-/** Flattens a ZodError into a field → message map for form consumption. */
-export function formatZodError(error: ZodError): Record<string, string[]> {
-  const fields: Record<string, string[]> = {};
-  for (const issue of error.issues) {
-    const key = issue.path.join(".") || "_";
-    const list = fields[key] ?? [];
-    list.push(issue.message);
-    fields[key] = list;
-  }
-  return fields;
 }
 
 /** Returns validated data or throws an `ApiError` describing every issue. */
