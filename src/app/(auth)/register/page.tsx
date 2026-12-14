@@ -17,19 +17,21 @@ export default function RegisterPage() {
   );
 
   return (
-    <AuthCard
-      title="Join Bookmate"
-      subtitle="Free forever. Your reading life, beautifully organized."
-      footer={
-        <>
-          Already a member?{" "}
-          <Link href="/login" className="font-semibold text-accent-blue">
-            Sign in
-          </Link>
-        </>
-      }
-    >
-      <RegisterForm oauthProviders={oauthProviders} />
-    </AuthCard>
+    <div className="w-full max-w-md">
+      <AuthCard
+        title="Join Bookmate"
+        subtitle="Free forever. Your reading life, beautifully organized."
+        footer={
+          <>
+            Already a member?{" "}
+            <Link href="/login" className="font-semibold text-accent-blue">
+              Sign in
+            </Link>
+          </>
+        }
+      >
+        <RegisterForm oauthProviders={oauthProviders} />
+      </AuthCard>
+    </div>
   );
 }
