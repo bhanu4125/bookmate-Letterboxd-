@@ -17,8 +17,8 @@
 | Phase | PRs | Name | Status |
 | --- | --- | --- | --- |
 | 1 | #001–#010 | Foundation & Design System | ✅ Complete |
-| 2 | #011–#019 | Authentication & Onboarding | 🔄 In progress |
-| 3 | #020–#029 | Book Data Layer & External APIs | ⬜ Not started |
+| 2 | #011–#019 | Authentication & Onboarding | ✅ Complete |
+| 3 | #020–#029 | Book Data Layer & External APIs | 🔄 In progress |
 | 4 | #030–#039 | Book Catalog & Detail UI | ⬜ Not started |
 | 5 | #040–#049 | Logging, Reviews & Diary | ⬜ Not started |
 | 6 | #050–#057 | Lists | ⬜ Not started |
@@ -64,7 +64,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #020 | Open Library API adapter (works, editions, covers) | `feat/pr-020-open-library-adapter` | ⬜ Pending |
+| #020 | Open Library API adapter (works, editions, covers) | `feat/pr-020-open-library-adapter` | ✅ Done |
 | #021 | Google Books API adapter | `feat/pr-021-google-books-adapter` | ⬜ Pending |
 | #022 | Book aggregator with metadata normalization | `feat/pr-022-book-aggregator` | ⬜ Pending |
 | #023 | Cover URL resolver and fallback cover generator | `feat/pr-023-cover-resolver` | ⬜ Pending |
@@ -223,3 +223,4 @@
 | 2026-12-14 | PR #017 merged: register page, browser API client, and auto sign-in into onboarding. |
 | 2026-12-14 | PR #018 merged: three-step onboarding wizard (handle, genres, favourite books) with live username availability. |
 | 2026-12-14 | PR #019 merged: edge middleware, pure route rules, server guards, session hooks, and navbar account menu. |
+| 2026-12-14 | PR #020 merged: Open Library adapter (works, editions, covers) with injectable fetch and typed failures. |
