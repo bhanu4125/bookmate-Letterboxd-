@@ -6,6 +6,7 @@ import { fontVariables } from "@/lib/theme/fonts";
 import { ToastProvider } from "@/components/ui/Toast";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SearchShortcut } from "@/components/layout/SearchShortcut";
 
 export const metadata: Metadata = {
   title: {
@@ -26,6 +27,7 @@ export default function RootLayout({
           <Navbar />
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />
+          <SearchShortcut />
         </ToastProvider>
       </body>
     </html>

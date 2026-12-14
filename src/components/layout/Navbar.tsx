@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { Logo } from "./Logo";
+import { OPEN_SEARCH_EVENT } from "./SearchShortcut";
 import { Button } from "@/components/ui/Button";
 
 interface NavItem {
@@ -58,6 +59,18 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
+          <button
+            type="button"
+            aria-label="Open search command palette"
+            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_SEARCH_EVENT))}
+            className="hidden h-8 items-center gap-2 rounded border border-hairline bg-canvas px-3 text-ink-muted transition-colors duration-fast ease-bm hover:border-surface-hover hover:text-ink sm:flex"
+          >
+            <span aria-hidden="true">⌕</span>
+            <span className="micro-label">Search</span>
+            <kbd className="micro-label rounded-sm border border-hairline px-1 py-0.5 text-[9px]">
+              ⌘K
+            </kbd>
+          </button>
           <Button variant="primary" size="sm" onClick={openLog}>
             + Log
           </Button>
