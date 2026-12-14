@@ -87,7 +87,7 @@
 | #035 | FriendsRatings and member ratings summary | `feat/pr-035-friends-ratings` | ✅ Done |
 | #036 | Browse catalog page with decade, genre, mood, rating filters | `feat/pr-036-browse-page` | ✅ Done |
 | #037 | Book card quick-action overlay (Mark Read, Like, TBR, More) | `feat/pr-037-quick-actions` | ✅ Done |
-| #038 | Skeleton shimmer states for book surfaces | `feat/pr-038-book-skeletons` | ⬜ Pending |
+| #038 | Skeleton shimmer states for book surfaces | `feat/pr-038-book-skeletons` | ✅ Done |
 | #039 | Book page OG/social metadata | `feat/pr-039-book-metadata` | ⬜ Pending |
 
 ## Phase 5 — Logging, Reviews & Diary (#040–#049)
@@ -241,3 +241,4 @@
 | 2026-12-14 | PR #035 merged: FriendsRatings panel with social summary math, wired into the book page behind a provider seam. |
 | 2026-12-14 | PR #036 merged: browse catalog page with decade/genre/mood/rating/text filters over Mongo-or-seed catalog data. |
 | 2026-12-14 | PR #037 merged: wired quick-action overlay (watched/liked/watchlist state, corner chips, local persistence) on browse cards. |
+| 2026-12-14 | PR #038 merged: skeleton shimmer states for poster grid, book detail, histogram, and friends ratings, wired as route loading boundaries. |
