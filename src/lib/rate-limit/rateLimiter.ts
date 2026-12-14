@@ -144,6 +144,7 @@ export async function assertWithinLimit(
         retryAfterMs: decision.retryAfterMs,
         resetAt: new Date(decision.resetAt).toISOString(),
       },
+      rateLimitHeaders(decision),
     );
   }
   return decision;
