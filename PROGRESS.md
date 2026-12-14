@@ -67,7 +67,7 @@
 | #020 | Open Library API adapter (works, editions, covers) | `feat/pr-020-open-library-adapter` | ✅ Done |
 | #021 | Google Books API adapter | `feat/pr-021-google-books-adapter` | ✅ Done |
 | #022 | Book aggregator with metadata normalization | `feat/pr-022-book-aggregator` | ✅ Done |
-| #023 | Cover URL resolver and fallback cover generator | `feat/pr-023-cover-resolver` | ⬜ Pending |
+| #023 | Cover URL resolver and fallback cover generator | `feat/pr-023-cover-resolver` | ✅ Done |
 | #024 | Redis/in-memory cache layer for external API responses | `feat/pr-024-cache-layer` | ⬜ Pending |
 | #025 | Rate limiter for external API and search endpoints | `feat/pr-025-rate-limiter` | ⬜ Pending |
 | #026 | Book and Edition Mongoose models | `feat/pr-026-book-models` | ⬜ Pending |
@@ -226,3 +226,4 @@
 | 2026-12-14 | PR #020 merged: Open Library adapter (works, editions, covers) with injectable fetch and typed failures. |
 | 2026-12-14 | PR #021 merged: Google Books adapter with volume search, ISBN lookup, HTML stripping, and typed failures. |
 | 2026-12-14 | PR #022 merged: book aggregator merging Open Library identity with Google enrichment, plus OL work search and author lookup. |
+| 2026-12-14 | PR #023 merged: cover resolver (Google → ISBN → cover-id priority) and deterministic typographic fallback covers. |
