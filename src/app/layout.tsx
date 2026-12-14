@@ -17,7 +17,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#14181C] antialiased">{children}</body>
+      <body className="min-h-screen bg-canvas antialiased">{children}</body>
     </html>
   );
 }
