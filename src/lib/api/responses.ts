@@ -67,6 +67,27 @@ export function parseOrThrow<T>(schema: ZodSchema<T>, value: unknown): T {
 }
 
 /**
+ * Next.js signals redirects, not-found, and "this must be dynamic" through
+ * thrown errors carrying a `digest`. Those are control flow, not failures —
+ * rethrowing keeps the router's behaviour intact.
+ */
+function isNextInternalError(error: unknown): boolean {
+  if (!(error instanceof Error)) {
+    return false;
+  }
+  const digest = (error as { digest?: unknown }).digest;
+  if (typeof digest !== "string") {
+    return false;
+  }
+  return (
+    digest === "DYNAMIC_SERVER_USAGE" ||
+    digest.startsWith("NEXT_REDIRECT;") ||
+    digest.startsWith("NEXT_NOT_FOUND;") ||
+    digest.startsWith("NEXT_TOO_MANY_REDIRECTS;")
+  );
+}
+
+/**
  * Wraps a route handler so thrown `ApiError`s and unexpected exceptions
  * become standard error envelopes instead of stack traces.
  */
@@ -79,6 +100,9 @@ export function handleApi<T extends unknown[]>(
     } catch (error) {
       if (error instanceof ApiError) {
         return fail(error.code, error.message, error.details);
+      }
+      if (isNextInternalError(error)) {
+        throw error;
       }
       console.error("[api] Unhandled error:", error);
       return fail("INTERNAL", "An unexpected error occurred");
