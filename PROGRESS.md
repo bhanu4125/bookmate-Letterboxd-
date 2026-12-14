@@ -36,7 +36,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #001 | Next.js scaffold with strict TypeScript, Tailwind, and ESLint | `feat/pr-001-nextjs-scaffold` | ✅ Done |
-| #002 | Letterboxd design tokens and Tailwind theme | `feat/pr-002-design-tokens` | ⬜ Pending |
+| #002 | Letterboxd design tokens and Tailwind theme | `feat/pr-002-design-tokens` | ✅ Done |
 | #003 | Typography system with Newsreader and Inter fonts | `feat/pr-003-typography` | ⬜ Pending |
 | #004 | Modal and Drawer UI primitives with Framer Motion | `feat/pr-004-modal-drawer` | ⬜ Pending |
 | #005 | Tabs, Tooltip, and Toast UI primitives | `feat/pr-005-tabs-tooltip-toast` | ⬜ Pending |
@@ -204,3 +204,4 @@
 | --- | --- |
 | 2026-12-14 | `PROGRESS.md` created with the full 105-PR roadmap and committed to `main`. |
 | 2026-12-14 | PR #001 merged: Next.js scaffold with strict TypeScript, Tailwind, ESLint. |
+| 2026-12-14 | PR #002 merged: Letterboxd design tokens and Tailwind theme mapping. |
