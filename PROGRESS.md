@@ -19,7 +19,7 @@
 | 1 | #001–#010 | Foundation & Design System | ✅ Complete |
 | 2 | #011–#019 | Authentication & Onboarding | ✅ Complete |
 | 3 | #020–#029 | Book Data Layer & External APIs | ✅ Complete |
-| 4 | #030–#039 | Book Catalog & Detail UI | 🔄 In progress |
+| 4 | #030–#039 | Book Catalog & Detail UI | ✅ Complete |
 | 5 | #040–#049 | Logging, Reviews & Diary | ⬜ Not started |
 | 6 | #050–#057 | Lists | ⬜ Not started |
 | 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
@@ -88,7 +88,7 @@
 | #036 | Browse catalog page with decade, genre, mood, rating filters | `feat/pr-036-browse-page` | ✅ Done |
 | #037 | Book card quick-action overlay (Mark Read, Like, TBR, More) | `feat/pr-037-quick-actions` | ✅ Done |
 | #038 | Skeleton shimmer states for book surfaces | `feat/pr-038-book-skeletons` | ✅ Done |
-| #039 | Book page OG/social metadata | `feat/pr-039-book-metadata` | ⬜ Pending |
+| #039 | Book page OG/social metadata | `feat/pr-039-book-metadata` | ✅ Done |
 
 ## Phase 5 — Logging, Reviews & Diary (#040–#049)
 
@@ -242,3 +242,4 @@
 | 2026-12-14 | PR #036 merged: browse catalog page with decade/genre/mood/rating/text filters over Mongo-or-seed catalog data. |
 | 2026-12-14 | PR #037 merged: wired quick-action overlay (watched/liked/watchlist state, corner chips, local persistence) on browse cards. |
 | 2026-12-14 | PR #038 merged: skeleton shimmer states for poster grid, book detail, histogram, and friends ratings, wired as route loading boundaries. |
+| 2026-12-14 | PR #039 merged: book OG/social metadata and schema.org JSON-LD for every book page. **Phase 4 complete.** |
