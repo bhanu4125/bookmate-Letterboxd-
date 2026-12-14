@@ -54,7 +54,7 @@
 | #012 | Credentials provider with bcrypt password hashing | `feat/pr-012-credentials-provider` | ✅ Done |
 | #013 | Google and GitHub OAuth providers | `feat/pr-013-oauth-providers` | ✅ Done |
 | #014 | User Mongoose model with strict schema and indexes | `feat/pr-014-user-model` | ✅ Done |
-| #015 | Registration API route with Zod validation | `feat/pr-015-register-api` | ⬜ Pending |
+| #015 | Registration API route with Zod validation | `feat/pr-015-register-api` | ✅ Done |
 | #016 | Login page UI (Letterboxd auth layout) | `feat/pr-016-login-page` | ⬜ Pending |
 | #017 | Register page UI | `feat/pr-017-register-page` | ⬜ Pending |
 | #018 | Onboarding wizard (username, favorites, genres) | `feat/pr-018-onboarding` | ⬜ Pending |
@@ -218,3 +218,4 @@
 | 2026-12-14 | PR #012 merged: credentials provider, bcrypt password utilities, timing-safe auth service. |
 | 2026-12-14 | PR #013 merged: Google/GitHub OAuth providers with env-conditional registry. |
 | 2026-12-14 | PR #014 merged: full User model with profile/stats/privacy subdocs, virtuals, hooks, and compound indexes. |
+| 2026-12-14 | PR #015 merged: registration API with reserved-username rules and field-scoped 409 conflicts. |

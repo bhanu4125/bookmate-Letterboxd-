@@ -28,5 +28,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #012** — Credentials provider with bcrypt (cost 12) password hashing, auth-core `User` Mongoose model, timing-safe `authenticateCredentials`/`createUserWithPassword` service with injectable store, and 17 unit tests covering hashing, verification, and enumeration resistance.
 - **PR #013** — Google and GitHub OAuth providers with `slugifyHandle` username derivation, an env-conditional provider registry that hides unconfigured buttons, and tests for slug edge cases and provider composition.
 - **PR #014** — Full `User` Mongoose model: profile, taste (genres + 4 pinned books), privacy switches, aggregated counters, computed virtuals (`profileUrl`, `initials`, `isOnboarded`), normalisation/clamping middleware hooks, compound + partial indexes, and a `toPublicUser` projection that strips every secret.
+- **PR #015** — `POST /api/auth/register` with shared auth form validators (reserved usernames, 8–128 char passwords), a conflict-aware `registerMember` service that maps duplicate identities to field-scoped 409s, and 19 tests covering schema rules and collision handling.
 
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
