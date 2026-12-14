@@ -6,34 +6,12 @@ import {
   createUserWithPassword,
   normalizeEmail,
   normalizeUsername,
-  type AuthUserRecord,
   type UserAuthStore,
 } from "@/lib/services/authService";
+import { makeInMemoryAuthStore } from "./helpers/inMemoryAuthStore";
 
 /** In-memory store so the service can be tested without MongoDB. */
-function makeStore(): UserAuthStore & { records: AuthUserRecord[] } {
-  const records: AuthUserRecord[] = [];
-  let nextId = 1;
-
-  return {
-    records,
-    async findByEmail(email) {
-      return records.find((record) => record.email === email) ?? null;
-    },
-    async createUser({ email, username, passwordHash, name }) {
-      const record: AuthUserRecord = {
-        id: `id-${nextId++}`,
-        email,
-        username,
-        name: name === "" ? null : name,
-        image: null,
-        passwordHash,
-      };
-      records.push(record);
-      return record;
-    },
-  };
-}
+const makeStore = makeInMemoryAuthStore;
 
 describe("normalizers", () => {
   it("lowercases and trims emails", () => {
