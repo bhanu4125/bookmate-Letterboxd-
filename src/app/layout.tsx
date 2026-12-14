@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { fontVariables } from "@/lib/theme/fonts";
 import { ToastProvider } from "@/components/ui/Toast";
+import { AppProviders } from "@/components/layout/AppProviders";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SearchShortcut } from "@/components/layout/SearchShortcut";
@@ -24,10 +25,12 @@ export default function RootLayout({
     <html lang="en" className={fontVariables}>
       <body className="flex min-h-screen flex-col bg-canvas antialiased">
         <ToastProvider>
-          <Navbar />
-          <div className="flex flex-1 flex-col">{children}</div>
-          <Footer />
-          <SearchShortcut />
+          <AppProviders>
+            <Navbar />
+            <div className="flex flex-1 flex-col">{children}</div>
+            <Footer />
+            <SearchShortcut />
+          </AppProviders>
         </ToastProvider>
       </body>
     </html>

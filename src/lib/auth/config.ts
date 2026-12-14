@@ -1,5 +1,6 @@
 import type { NextAuthConfig } from "next-auth";
 
+import { decideRoute } from "./routes";
 import { applyTokenToSession, enrichTokenFromUser } from "./session";
 
 /**
@@ -48,30 +49,24 @@ export const authConfig: NextAuthConfig = {
 
     /**
      * Authorizes protected routes at the middleware layer.
-     * Unauthenticated users are redirected to the sign-in page with a
-     * callback URL so they land where they intended.
+     *
+     * The decision itself lives in `./routes` so middleware, server guards,
+     * and tests all agree on what is protected.
      */
     authorized({ auth, request }) {
-      const isLoggedIn = auth?.user != null;
-      const { pathname } = request.nextUrl;
+      const decision = decideRoute(
+        request.nextUrl.pathname,
+        auth?.user != null,
+      );
 
-      const isProtected =
-        pathname.startsWith("/settings") ||
-        pathname.startsWith("/import") ||
-        pathname.startsWith("/challenges") ||
-        pathname.startsWith("/onboarding");
-
-      const isAuthPage =
-        pathname === "/login" || pathname === "/register";
-
-      if (isAuthPage) {
-        return isLoggedIn
-          ? Response.redirect(new URL("/", request.nextUrl))
-          : true;
+      if (decision === "sign-in") {
+        // `false` makes NextAuth bounce to the sign-in page carrying the
+        // original URL as `callbackUrl`, so members land where they meant to.
+        return false;
       }
 
-      if (isProtected && !isLoggedIn) {
-        return false;
+      if (decision === "home") {
+        return Response.redirect(new URL("/", request.nextUrl));
       }
 
       return true;

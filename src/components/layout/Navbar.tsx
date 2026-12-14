@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { Logo } from "./Logo";
 import { OPEN_SEARCH_EVENT } from "./SearchShortcut";
+import { AccountMenu } from "./AccountMenu";
 import { Button } from "@/components/ui/Button";
 
 interface NavItem {
@@ -74,12 +75,7 @@ export function Navbar() {
           <Button variant="primary" size="sm" onClick={openLog}>
             + Log
           </Button>
-          <Link
-            href="/login"
-            className="micro-label text-ink-muted transition-colors duration-fast ease-bm hover:text-ink"
-          >
-            Sign in
-          </Link>
+          <AccountMenu />
           <button
             type="button"
             aria-label="Toggle navigation menu"

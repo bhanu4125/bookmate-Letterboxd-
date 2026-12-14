@@ -1,5 +1,5 @@
-import { auth } from "@/lib/auth";
 import { ApiError, handleApi, ok, parseOrThrow } from "@/lib/api";
+import { requireApiUser } from "@/lib/auth/guards";
 import {
   mongoOnboardingStore,
   completeOnboarding,
@@ -20,10 +20,7 @@ import { onboardingSchema } from "@/lib/validators";
 export const runtime = "nodejs";
 
 export const POST = handleApi(async (request: Request) => {
-  const session = await auth();
-  if (session?.user?.id === undefined) {
-    throw new ApiError("UNAUTHORIZED", "Sign in to continue");
-  }
+  const user = await requireApiUser();
 
   const payload: unknown = await request.json().catch(() => null);
   if (payload === null || typeof payload !== "object") {
@@ -34,7 +31,7 @@ export const POST = handleApi(async (request: Request) => {
 
   try {
     const result = await completeOnboarding(
-      session.user.id,
+      user.id,
       { ...input, name: input.name ?? "" },
       mongoOnboardingStore,
     );
