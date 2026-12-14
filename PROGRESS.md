@@ -83,7 +83,7 @@
 | #031 | RatingStars component with half-star interaction | `feat/pr-031-rating-stars` | ✅ Done |
 | #032 | RatingHistogram bar chart (10 bars + weighted average) | `feat/pr-032-rating-histogram` | ✅ Done |
 | #033 | Book detail page layout with backdrop hero | `feat/pr-033-book-detail-page` | ✅ Done |
-| #034 | EditionSelector component | `feat/pr-034-edition-selector` | ⬜ Pending |
+| #034 | EditionSelector component | `feat/pr-034-edition-selector` | ✅ Done |
 | #035 | FriendsRatings and member ratings summary | `feat/pr-035-friends-ratings` | ⬜ Pending |
 | #036 | Browse catalog page with decade, genre, mood, rating filters | `feat/pr-036-browse-page` | ⬜ Pending |
 | #037 | Book card quick-action overlay (Mark Read, Like, TBR, More) | `feat/pr-037-quick-actions` | ⬜ Pending |
@@ -237,3 +237,4 @@
 | 2026-12-14 | PR #031 merged: interactive half-star RatingStars with rating math utilities (clamp, round, fills, star strings). |
 | 2026-12-14 | PR #032 merged: RatingHistogram with ten bars, orange peak bucket, weighted average, and empty state. |
 | 2026-12-14 | PR #033 merged: book detail page with blurred backdrop hero, cached aggregator fetch, member-stats panel, and details rail. |
+| 2026-12-14 | PR #034 merged: EditionSelector (newest-first ordering, controlled/uncontrolled selection) wired into the book page. |
