@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Provider } from "next-auth/providers/index";
 
-import { buildProviders } from "@/lib/auth/providers";
+import { buildProviders, enabledProviderIds } from "@/lib/auth/providers";
 
 const ORIGINAL_ENV = { ...process.env };
 
@@ -60,5 +60,34 @@ describe("buildProviders", () => {
       "google",
       "github",
     ]);
+  });
+});
+
+describe("enabledProviderIds", () => {
+  it("always offers credentials", () => {
+    delete process.env.GOOGLE_CLIENT_ID;
+    delete process.env.GOOGLE_CLIENT_SECRET;
+    delete process.env.GITHUB_CLIENT_ID;
+    delete process.env.GITHUB_CLIENT_SECRET;
+
+    expect(enabledProviderIds()).toEqual(["credentials"]);
+  });
+
+  it("advertises only fully configured OAuth providers", () => {
+    process.env.GOOGLE_CLIENT_ID = "id";
+    delete process.env.GOOGLE_CLIENT_SECRET;
+    process.env.GITHUB_CLIENT_ID = "id";
+    process.env.GITHUB_CLIENT_SECRET = "secret";
+
+    expect(enabledProviderIds()).toEqual(["credentials", "github"]);
+  });
+
+  it("stays in step with the registered provider list", () => {
+    process.env.GOOGLE_CLIENT_ID = "id";
+    process.env.GOOGLE_CLIENT_SECRET = "secret";
+    process.env.GITHUB_CLIENT_ID = "id";
+    process.env.GITHUB_CLIENT_SECRET = "secret";
+
+    expect(enabledProviderIds()).toEqual(buildProviders().map(providerId));
   });
 });

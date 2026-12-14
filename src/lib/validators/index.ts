@@ -19,3 +19,5 @@ export {
   loginSchema,
 } from "./auth";
 export type { RegisterInput, LoginInput } from "./auth";
+
+export { formatZodError } from "./format";
