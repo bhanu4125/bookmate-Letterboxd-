@@ -7,8 +7,11 @@ export { OpenLibraryClient, OpenLibraryError, openLibrary } from "./client";
 export type { OpenLibraryClientOptions, OpenLibraryFailure } from "./client";
 export {
   NormalizeError,
+  normalizeAuthor,
   normalizeEdition,
   normalizeEditionPage,
+  normalizeSearchHit,
+  normalizeSearchPage,
   normalizeWork,
   parseText,
   parseYear,
@@ -16,10 +19,16 @@ export {
 export type {
   BookEdition,
   BookWork,
+  BookWorkHit,
   EditionPage,
   EditionPageOptions,
+  RawAuthor,
   RawEdition,
   RawEditionPage,
+  RawSearchDoc,
+  RawSearchPage,
   RawText,
   RawWork,
+  WorkSearchOptions,
+  WorkSearchPage,
 } from "./types";

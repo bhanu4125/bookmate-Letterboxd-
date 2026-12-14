@@ -112,6 +112,56 @@ export interface EditionPage {
   nextOffset: number | null;
 }
 
+/** One `docs[]` entry of `GET /search.json`. */
+export interface RawSearchDoc {
+  key?: string;
+  title?: string;
+  author_name?: string[];
+  cover_i?: number;
+  first_publish_year?: number;
+  edition_count?: number;
+  subject?: string[];
+}
+
+/** `GET /search.json` envelope. */
+export interface RawSearchPage {
+  numFound?: number;
+  num_found?: number;
+  start?: number;
+  docs?: RawSearchDoc[];
+}
+
+/** `GET /authors/{id}.json` */
+export interface RawAuthor {
+  key?: string;
+  name?: string;
+}
+
+/** A normalized search hit — the lightweight shape search surfaces need. */
+export interface BookWorkHit {
+  workId: string;
+  title: string;
+  authors: string[];
+  coverId: number | null;
+  firstPublishYear: number | null;
+  editionCount: number | null;
+  subjects: string[];
+}
+
+/** One normalized page of search hits. */
+export interface WorkSearchPage {
+  total: number;
+  /** Offset the page starts at, as reported by Open Library. */
+  start: number;
+  hits: BookWorkHit[];
+}
+
+/** Query options for `searchWorks`. */
+export interface WorkSearchOptions {
+  limit?: number;
+  offset?: number;
+}
+
 /** Query options for `getEditions`. */
 export interface EditionPageOptions {
   /** Page size; Open Library caps this server-side (500). */
