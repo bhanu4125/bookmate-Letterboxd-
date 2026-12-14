@@ -39,7 +39,7 @@
 | #002 | Letterboxd design tokens and Tailwind theme | `feat/pr-002-design-tokens` | ✅ Done |
 | #003 | Typography system with Newsreader and Inter fonts | `feat/pr-003-typography` | ✅ Done |
 | #004 | Modal and Drawer UI primitives with Framer Motion | `feat/pr-004-modal-drawer` | ✅ Done |
-| #005 | Tabs, Tooltip, and Toast UI primitives | `feat/pr-005-tabs-tooltip-toast` | ⬜ Pending |
+| #005 | Tabs, Tooltip, and Toast UI primitives | `feat/pr-005-tabs-tooltip-toast` | ✅ Done |
 | #006 | Button, Input, Avatar, Badge, and Skeleton primitives | `feat/pr-006-button-input-skeleton` | ⬜ Pending |
 | #007 | MongoDB connection singleton and Mongoose setup | `feat/pr-007-db-connection` | ⬜ Pending |
 | #008 | Zod validators and API response conventions | `feat/pr-008-validators-api` | ⬜ Pending |
@@ -207,3 +207,4 @@
 | 2026-12-14 | PR #002 merged: Letterboxd design tokens and Tailwind theme mapping. |
 | 2026-12-14 | PR #003 merged: typography system with Newsreader and Inter fonts. |
 | 2026-12-14 | PR #004 merged: Modal and Drawer primitives (Framer Motion, focus trap, scroll lock). |
+| 2026-12-14 | PR #005 merged: Tabs, Tooltip, and Toast primitives. |
