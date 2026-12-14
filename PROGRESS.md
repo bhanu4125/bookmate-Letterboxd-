@@ -81,7 +81,7 @@
 | --- | --- | --- | --- |
 | #030 | BookPosterCard with 2:3 cover and hover overlay | `feat/pr-030-book-poster-card` | ✅ Done |
 | #031 | RatingStars component with half-star interaction | `feat/pr-031-rating-stars` | ✅ Done |
-| #032 | RatingHistogram bar chart (10 bars + weighted average) | `feat/pr-032-rating-histogram` | ⬜ Pending |
+| #032 | RatingHistogram bar chart (10 bars + weighted average) | `feat/pr-032-rating-histogram` | ✅ Done |
 | #033 | Book detail page layout with backdrop hero | `feat/pr-033-book-detail-page` | ⬜ Pending |
 | #034 | EditionSelector component | `feat/pr-034-edition-selector` | ⬜ Pending |
 | #035 | FriendsRatings and member ratings summary | `feat/pr-035-friends-ratings` | ⬜ Pending |
@@ -235,3 +235,4 @@
 | 2026-12-14 | PR #029 merged: database seed script with the curated 23-book starter catalog (idempotent upserts preserving member stats). **Phase 3 complete.** |
 | 2026-12-14 | PR #030 merged: BookPosterCard with 2:3 cover, fallback artwork, emerald hover ring, and quick-action overlay. |
 | 2026-12-14 | PR #031 merged: interactive half-star RatingStars with rating math utilities (clamp, round, fills, star strings). |
+| 2026-12-14 | PR #032 merged: RatingHistogram with ten bars, orange peak bucket, weighted average, and empty state. |
