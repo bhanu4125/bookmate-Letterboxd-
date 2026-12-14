@@ -22,21 +22,23 @@ export default function LoginPage() {
   );
 
   return (
-    <AuthCard
-      title="Sign in"
-      subtitle="Welcome back — your shelf missed you."
-      footer={
-        <>
-          Not a member yet?{" "}
-          <Link href="/register" className="font-semibold text-accent-blue">
-            Create an account
-          </Link>
-        </>
-      }
-    >
-      <Suspense fallback={<FormFallback />}>
-        <LoginForm oauthProviders={oauthProviders} />
-      </Suspense>
-    </AuthCard>
+    <div className="w-full max-w-md">
+      <AuthCard
+        title="Sign in"
+        subtitle="Welcome back — your shelf missed you."
+        footer={
+          <>
+            Not a member yet?{" "}
+            <Link href="/register" className="font-semibold text-accent-blue">
+              Create an account
+            </Link>
+          </>
+        }
+      >
+        <Suspense fallback={<FormFallback />}>
+          <LoginForm oauthProviders={oauthProviders} />
+        </Suspense>
+      </AuthCard>
+    </div>
   );
 }

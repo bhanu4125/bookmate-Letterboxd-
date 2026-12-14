@@ -21,3 +21,11 @@ export {
 export type { RegisterInput, LoginInput } from "./auth";
 
 export { formatZodError } from "./format";
+
+export {
+  genreSlugSchema,
+  favoriteBookSchema,
+  onboardingSchema,
+  usernameQuerySchema,
+} from "./onboarding";
+export type { OnboardingPayload, UsernameQuery } from "./onboarding";

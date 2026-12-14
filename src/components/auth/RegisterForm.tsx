@@ -111,7 +111,7 @@ export function RegisterForm({ oauthProviders }: RegisterFormProps) {
       {formError !== null ? (
         <p
           role="alert"
-          className="rounded border border-accent-orange/60 bg-accent-orange/10 px-3 py-2 font-sans text-sm text-accent-orange"
+          className="rounded border border-accent-orange bg-surface px-3 py-2 font-sans text-sm text-accent-orange"
         >
           {formError}
         </p>

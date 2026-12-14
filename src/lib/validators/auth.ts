@@ -20,7 +20,7 @@ export const passwordSchema = z
  * Handles that would collide with application routes or reserved
  * namespaces. Kept in lowercase to match `usernameSchema`'s normalisation.
  */
-const RESERVED_USERNAMES = new Set([
+export const RESERVED_USERNAMES: ReadonlySet<string> = new Set([
   "about",
   "admin",
   "api",
