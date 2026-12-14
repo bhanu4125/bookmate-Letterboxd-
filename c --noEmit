@@ -1,0 +1,37 @@
+* [33mbc51024[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m docs: mark Phase 1 complete in PROGRESS.md
+*   [33m0141b81[m Merge pull request #010 from bhanu4125/feat/pr-010-command-palette
+[32m|[m[33m\[m  
+[32m|[m * [33m792ccf3[m feat(ui): add Cmd+K search command palette wired into app shell
+[32m|[m * [33m12b2c5e[m feat(ui): add useKeyboardShortcut hook for global chords
+[32m|[m[32m/[m  
+* [33medbd709[m docs: mark PR #009 complete in PROGRESS.md
+*   [33m2c26bf0[m Merge pull request #009 from bhanu4125/feat/pr-009-navbar-footer
+[34m|[m[35m\[m  
+[34m|[m * [33m60cfb1c[m feat(ui): compose app shell with sticky navbar and footer
+[34m|[m * [33m5657c99[m feat(ui): add Logo, Navbar with +LOG trigger, and Footer
+[34m|[m[34m/[m  
+* [33m93dd597[m docs: mark PR #008 complete in PROGRESS.md
+*   [33m4111382[m Merge pull request #008 from bhanu4125/feat/pr-008-validators-api
+[36m|[m[1;31m\[m  
+[36m|[m * [33m6d1e7eb[m feat(api): add API response envelope and error handling helpers
+[36m|[m * [33m93b31e3[m feat(api): add shared Zod validator schemas
+[36m|[m * [33m9914c5f[m chore(deps): add zod for schema validation
+[36m|[m[36m/[m  
+* [33m9c19dc3[m docs: mark PR #007 complete in PROGRESS.md
+*   [33m5d7fabb[m Merge pull request #007 from bhanu4125/feat/pr-007-db-connection
+[1;32m|[m[1;33m\[m  
+[1;32m|[m * [33maeaf4d3[m feat(db): add MongoDB connection singleton with global cache
+[1;32m|[m * [33m6533bf1[m chore(deps): add mongoose ODM
+[1;32m|[m[1;32m/[m  
+* [33mf0d9518[m docs: mark PR #006 complete in PROGRESS.md
+*   [33m40c27e9[m Merge pull request #006 from bhanu4125/feat/pr-006-button-input-skeleton
+[1;34m|[m[1;35m\[m  
+[1;34m|[m * [33mcb620e6[m feat(ui): add Avatar, Badge, and Skeleton primitives
+[1;34m|[m * [33mc91130f[m feat(ui): add Button and Input/TextArea form primitives
+[1;34m|[m[1;34m/[m  
+* [33ma19243b[m docs: mark PR #005 complete in PROGRESS.md
+*   [33mf2a2e28[m Merge pull request #005 from bhanu4125/feat/pr-005-tabs-tooltip-toast
+[1;36m|[m[31m\[m  
+[1;36m|[m * [33m40f370c[m feat(ui): add Toast provider, useToast hook, and Toaster viewport
+[1;36m|[m * [33m7fb24b9[m feat(ui): add Tabs and Tooltip primitives with keyboard support
+[1;36m|[m[1;36m/[m  

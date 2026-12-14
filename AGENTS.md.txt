@@ -7,3 +7,14 @@
 - Merge every PR into `main` using `git merge --no-ff feat/pr-XXX-<slug>` and delete the feature branch.
 - Update `PROGRESS.md` after each completed PR.
 - Follow strict Letterboxd dark theme tokens (`#14181C`, `#1F262E`, `#00E054`, `#FF8000`, `#40BCF4`).
+## Real GitHub PR Workflow (Mandatory)
+For every PR in `SPEC.md`:
+1. Branch from `main`: `git checkout -b feat/pr-XXX-<slug>`
+2. Make 1–3 atomic Conventional Commits (`feat(db):`, `feat(api):`, `feat(ui):`, `test:`).
+3. Verify `npx tsc --noEmit && npm run lint && npm test` passes with zero errors.
+4. Push the branch to origin: `git push -u origin feat/pr-XXX-<slug>`
+5. Create a real GitHub Pull Request:
+   `gh pr create --base main --head feat/pr-XXX-<slug> --title "feat(pr-XXX): <title>" --body "Implements PR #XXX per SPEC.md"`
+6. Merge the PR on GitHub and delete the remote branch:
+   `gh pr merge --merge --delete-branch`
+7. Pull updated `main` locally (`git checkout main && git pull origin main`), update `PROGRESS.md`, and proceed to the next PR.
