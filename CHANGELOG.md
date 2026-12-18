@@ -125,4 +125,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #072** — Watchlist (Want-to-Read) shelf: `WatchlistItem` Mongoose model and store, Zod validators, `GET/POST/DELETE /api/watchlist` and `POST /api/watchlist/toggle`, and `/[username]/watchlist` sortable/searchable shelf with owner remove actions and privacy gating.
 
+- **PR #073** — Profile settings and Favorite 4 picker: `GET/PATCH /api/settings/profile`, Zod profile settings validator, `settingsService` with Favorite 4 slot normalization/reordering, and `/settings` UI with bio, genre chips, and live book-search Favorite 4 picker.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

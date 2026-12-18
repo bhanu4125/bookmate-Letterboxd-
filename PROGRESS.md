@@ -142,7 +142,7 @@
 | #070 | Profile books library page with sort/filter | `feat/pr-070-library-page` | ✅ Done |
 | #071 | Profile reviews page | `feat/pr-071-profile-reviews` | ✅ Done |
 | #072 | Watchlist (Want-to-Read) shelf | `feat/pr-072-watchlist` | ✅ Done |
-| #073 | Settings page: profile editing and Favorite 4 picker | `feat/pr-073-settings` | ⬜ Pending |
+| #073 | Settings page: profile editing and Favorite 4 picker | `feat/pr-073-settings` | ✅ Done |
 | #074 | Privacy settings and CSV export | `feat/pr-074-privacy-export` | ⬜ Pending |
 | #075 | Avatar upload and profile media handling | `feat/pr-075-avatar-upload` | ⬜ Pending |
 
@@ -262,3 +262,4 @@
 | 2026-12-18 | PR #056 merged: CloneListModal, clone service, and clone API wired into list detail. |
 | 2026-12-18 | PR #058 merged: Follow model/service, optimistic FollowButton, and follow toggle API. |
 | 2026-12-18 | PR #072 merged: Watchlist model, API (`/api/watchlist`, `/api/watchlist/toggle`), and `/[username]/watchlist` shelf. |
+| 2026-12-18 | PR #073 merged: Settings page (`/settings`), Favorite 4 picker, and `GET/PATCH /api/settings/profile`. |

@@ -92,3 +92,6 @@ export type {
   WatchlistToggleInput,
   WatchlistQuery,
 } from "./watchlist";
+
+export { settingsGenreSchema, updateProfileSettingsSchema } from "./settings";
+export type { UpdateProfileSettingsInput } from "./settings";
