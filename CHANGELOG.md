@@ -76,4 +76,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #048** — DiaryTable with monthly/yearly grouping: year sections with distinct-book/entry counts, month subheads, poster rows with stars/heart/re-read badge/review link/tags, diary summary strip (entries, years, best year), and date/grouping helpers built on groupLogsByMonth.
 
+- **PR #049** — Profile diary page (/[username]/diary) with chronological DiaryTable, profile sub-navigation, ?year= filtering and year pills, username validation with honest 404s (empty diary when no database), and a diary data service with year-param/link helpers.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

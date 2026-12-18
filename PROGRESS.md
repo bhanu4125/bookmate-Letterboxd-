@@ -20,7 +20,7 @@
 | 2 | #011–#019 | Authentication & Onboarding | ✅ Complete |
 | 3 | #020–#029 | Book Data Layer & External APIs | ✅ Complete |
 | 4 | #030–#039 | Book Catalog & Detail UI | ✅ Complete |
-| 5 | #040–#049 | Logging, Reviews & Diary | 🔄 In progress |
+| 5 | #040–#049 | Logging, Reviews & Diary | ✅ Complete |
 | 6 | #050–#057 | Lists | ⬜ Not started |
 | 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
 | 8 | #068–#075 | Profiles & Settings | ⬜ Not started |
@@ -103,7 +103,7 @@
 | #046 | Comment thread on reviews | `feat/pr-046-comment-thread` | ✅ Done |
 | #047 | Likes on reviews and activity events | `feat/pr-047-review-likes` | ✅ Done |
 | #048 | Diary table with monthly/yearly grouping | `feat/pr-048-diary-table` | ✅ Done |
-| #049 | Profile diary page with chronological navigation | `feat/pr-049-diary-page` | ⬜ Pending |
+| #049 | Profile diary page with chronological navigation | `feat/pr-049-diary-page` | ✅ Done |
 
 ## Phase 6 — Lists (#050–#057)
 
@@ -252,3 +252,4 @@
 | 2026-12-18 | PR #046 merged: Comment model, threaded service + UI, and comments API. |
 | 2026-12-18 | PR #047 merged: Polymorphic likes, activity-event recording, and review like toggle API. |
 | 2026-12-18 | PR #048 merged: DiaryTable with year/month grouping and diary summary stats. |
+| 2026-12-18 | PR #049 merged: Profile diary page with year navigation. **Phase 5 complete.** |
