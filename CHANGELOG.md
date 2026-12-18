@@ -64,4 +64,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #042** — Log API routes: POST/GET /api/logs and PATCH/DELETE /api/logs/[id] with requireApiUser guards, Zod validation, 60/min rate limiting, 409 duplicate mapping, year/month/workId filtering and cursor pagination.
 
+- **PR #043** — Review model and service: one review per ReadingLog (409), book-snapshot + rating inheritance, wordCount/reading-time helpers, owner-checked edit/delete, counter adjustment, and bidirectional log linking via ReadingLogStore.attachReview.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

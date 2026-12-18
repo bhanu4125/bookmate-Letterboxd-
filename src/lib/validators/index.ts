@@ -45,3 +45,14 @@ export type {
   UpdateLogInput,
   LogListQuery,
 } from "./logs";
+
+export {
+  createReviewSchema,
+  updateReviewSchema,
+  reviewListQuerySchema,
+} from "./reviews";
+export type {
+  CreateReviewInput,
+  UpdateReviewInput,
+  ReviewListQuery,
+} from "./reviews";
