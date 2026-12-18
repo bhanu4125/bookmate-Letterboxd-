@@ -278,6 +278,52 @@ export function listCompletion(
   return { read, total, percent };
 }
 
+/** Options for cloning a list into the cloner's library (PR #056). */
+export interface CloneListOptions {
+  title?: string;
+  visibility?: "public" | "private";
+}
+
+/**
+ * Clones a list: deep-copies entries (notes included), records the
+ * source lineage, and bumps the source's clone counter. Private
+ * sources are clonable only by their owner; public sources by
+ * anyone signed in. The clone gets a fresh de-collided slug.
+ */
+export async function cloneList(
+  user: { id: string; username: string },
+  sourceSlug: string,
+  options: CloneListOptions = {},
+  store: ReadingListStore = mongoReadingListStore,
+): Promise<PublicReadingList> {
+  const source = await store.findBySlug(sourceSlug);
+  if (source === null) throw new ApiError("NOT_FOUND", "List not found");
+  if (source.visibility === "private" && source.ownerId !== user.id) {
+    throw new ApiError("NOT_FOUND", "List not found");
+  }
+
+  const title = (options.title?.trim() || `Clone of ${source.title}`).slice(0, 200);
+  const slug = await uniqueSlug(slugifyTitle(title), store);
+  const clone = await store.insert({
+    ownerId: user.id,
+    ownerUsername: user.username,
+    title,
+    slug,
+    description: source.description,
+    visibility: options.visibility ?? source.visibility,
+    ranked: source.ranked,
+    tags: [...source.tags],
+    entries: source.entries.map((e) => ({
+      ...e,
+      authors: [...e.authors],
+      addedAt: new Date().toISOString(),
+    })),
+    sourceListId: source.id,
+  });
+  await store.adjustCounter(source.id, "clonesCount", 1);
+  return clone;
+}
+
 /** Public lists ranked by likes (browse page, PR #052). */
 export async function listPublicLists(
   limit = 50,

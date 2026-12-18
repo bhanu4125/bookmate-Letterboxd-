@@ -7,6 +7,7 @@ import {
   AnnotatedListView,
   annotationStatLine,
 } from "@/components/list/AnnotatedListView";
+import { CloneListButton } from "@/components/list/CloneListButton";
 import { Avatar } from "@/components/ui/Avatar";
 import { getSessionOrNull } from "@/lib/auth/guards";
 import { toSessionUser } from "@/lib/auth/sessionUser";
@@ -149,6 +150,7 @@ export default async function ListDetailPage({ params, searchParams }: ListDetai
               Edit list
             </Link>
           ) : null}
+          {viewer !== null ? <CloneListButton list={list} /> : null}
           {list.sourceListId !== null ? (
             <span className="text-xs text-ink-muted">
               Cloned from another list · {list.clonesCount} clones

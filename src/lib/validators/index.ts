@@ -68,6 +68,7 @@ export {
   addEntrySchema,
   reorderEntriesSchema,
   updateEntrySchema,
+  cloneListSchema,
 } from "./lists";
 export type {
   CreateListInput,
@@ -76,4 +77,5 @@ export type {
   AddEntryInput,
   ReorderEntriesInput,
   UpdateEntryInput,
+  CloneListInput,
 } from "./lists";

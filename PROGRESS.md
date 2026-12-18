@@ -115,7 +115,7 @@
 | #053 | List detail page with grid view | `feat/pr-053-list-detail` | ✅ Done |
 | #054 | Annotated editorial list view | `feat/pr-054-annotated-view` | ✅ Done |
 | #055 | ListBuilder with drag-and-drop reordering | `feat/pr-055-list-builder` | ✅ Done |
-| #056 | CloneListModal and list cloning | `feat/pr-056-clone-list` | ⬜ Pending |
+| #056 | CloneListModal and list cloning | `feat/pr-056-clone-list` | ✅ Done |
 | #057 | User lists page (created & liked) | `feat/pr-057-user-lists` | ⬜ Pending |
 
 ## Phase 7 — Social Graph & Activity (#058–#067)
@@ -259,3 +259,4 @@
 | 2026-12-18 | PR #053 merged: List detail page with ranked grid, completion bar, and detail service. |
 | 2026-12-18 | PR #054 merged: AnnotatedListView editorial rows with pull-quote notes, coverage stats, wired into list detail ?view=annotated. |
 | 2026-12-18 | PR #055 merged: ListBuilder drag-and-drop + keyboard reorder and lists API. |
+| 2026-12-18 | PR #056 merged: CloneListModal, clone service, and clone API wired into list detail. |
