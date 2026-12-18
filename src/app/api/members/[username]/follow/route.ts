@@ -8,6 +8,7 @@ import {
 } from "@/lib/rate-limit";
 import { mongoDiaryUserLookup } from "@/lib/services/diaryService";
 import { toggleFollow } from "@/lib/services/followService";
+import { mongoNotificationStore } from "@/lib/services/notificationService";
 import { usernameSchema } from "@/lib/validators/common";
 
 /**
@@ -40,6 +41,12 @@ export const POST = handleApi(async (_request: Request, { params }: RouteContext
     throw new ApiError("NOT_FOUND", "Member not found");
   }
 
-  const result = await toggleFollow(user, { id: targetId, username: parsed.data });
+  const result = await toggleFollow(
+    user,
+    { id: targetId, username: parsed.data },
+    undefined,
+    undefined,
+    mongoNotificationStore,
+  );
   return ok(result, { headers: rateLimitHeaders(decision) });
 });

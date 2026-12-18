@@ -10,6 +10,10 @@ import {
   recordActivity,
   type ActivityStore,
 } from "@/lib/services/activityService";
+import {
+  notifyFromActivityEvent,
+  type NotificationStore,
+} from "@/lib/services/notificationService";
 import type { CommentStore } from "@/lib/services/commentService";
 import type { ReviewStore } from "@/lib/services/reviewService";
 
@@ -91,6 +95,7 @@ export async function toggleReviewLike(
   likeStore: LikeStore = mongoLikeStore,
   reviewStore?: ReviewStore,
   activityStore: ActivityStore = mongoActivityStore,
+  notificationStore?: NotificationStore,
 ): Promise<ToggleResult<PublicReview>> {
   return toggleCore({
     user,
@@ -104,7 +109,7 @@ export async function toggleReviewLike(
         ? reviewStore.adjustCounter(review.id, "likesCount", delta)
         : null,
     onLiked: async (liker, target) => {
-      await recordActivity(
+      const event = await recordActivity(
         {
           type: "review-liked",
           actorId: liker.id,
@@ -117,6 +122,13 @@ export async function toggleReviewLike(
         },
         activityStore,
       );
+      if (notificationStore !== undefined) {
+        try {
+          await notifyFromActivityEvent(event, notificationStore);
+        } catch {
+          // Best-effort inbox fan-out.
+        }
+      }
       void target;
     },
   });

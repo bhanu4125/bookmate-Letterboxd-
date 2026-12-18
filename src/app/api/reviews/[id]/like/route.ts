@@ -7,6 +7,7 @@ import {
   rateLimitKey,
 } from "@/lib/rate-limit";
 import { toggleReviewLike } from "@/lib/services/likeService";
+import { mongoNotificationStore } from "@/lib/services/notificationService";
 import { getReview, mongoReviewStore } from "@/lib/services/reviewService";
 
 /**
@@ -29,7 +30,14 @@ export const POST = handleApi(async (_request: Request, { params }: RouteContext
     rateLimitKey("likes:write", user.id),
   );
   const review = await getReview(params.id, mongoReviewStore);
-  const result = await toggleReviewLike(user, review, undefined, mongoReviewStore);
+  const result = await toggleReviewLike(
+    user,
+    review,
+    undefined,
+    mongoReviewStore,
+    undefined,
+    mongoNotificationStore,
+  );
   return ok(
     { liked: result.liked, likesCount: result.likeCount },
     { headers: rateLimitHeaders(decision) },
