@@ -4,7 +4,10 @@ import { MAX_FAVORITE_BOOKS } from "@/lib/catalog/starterShelf";
 import { isDatabaseConfigured } from "@/lib/db/config";
 import { connectDatabase } from "@/lib/db/connection";
 import { User, toPublicUser, type PublicUser } from "@/lib/db/models/user";
-import type { UpdateProfileSettingsInput } from "@/lib/validators/settings";
+import type {
+  UpdatePrivacySettingsInput,
+  UpdateProfileSettingsInput,
+} from "@/lib/validators/settings";
 
 /**
  * Profile & account settings service.
@@ -234,6 +237,18 @@ export async function updateProfileSettings(
   store: SettingsStore = mongoSettingsStore,
 ): Promise<SettingsSnapshot> {
   const updated = await store.updateProfile(userId, input);
+  if (!updated) {
+    throw new ApiError("NOT_FOUND", "Member profile not found");
+  }
+  return updated;
+}
+
+export async function updatePrivacySettings(
+  userId: string,
+  input: UpdatePrivacySettingsInput,
+  store: SettingsStore = mongoSettingsStore,
+): Promise<SettingsSnapshot> {
+  const updated = await store.updatePrivacy(userId, input);
   if (!updated) {
     throw new ApiError("NOT_FOUND", "Member profile not found");
   }
