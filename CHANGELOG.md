@@ -103,4 +103,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #061** — Home feed page with personalized timeline: signed-in members see followed members' activity, anonymous visitors see the global stream, cursor-based Load more via ?cursor= (tuple cursor helpers), Bookmate hero without placeholder stats, and honest empty states; replaces the placeholder home page.
 
+- **PR #062** — Popular This Week carousel and activity ticker: popularity ranking service (ratings volume weighted by average, seed fallback), ranked snap-scrolling poster rail with position badges and rating counts, latest-activity ticker strip, both wired into the home page.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
