@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BookPosterCard } from "@/components/book/BookPosterCard";
+import {
+  AnnotatedListView,
+  annotationStatLine,
+} from "@/components/list/AnnotatedListView";
 import { Avatar } from "@/components/ui/Avatar";
 import { getSessionOrNull } from "@/lib/auth/guards";
 import { toSessionUser } from "@/lib/auth/sessionUser";
@@ -154,7 +158,12 @@ export default async function ListDetailPage({ params, searchParams }: ListDetai
       </header>
 
       {annotated ? (
-        <AnnotatedList list={list} ranked={list.ranked} />
+        <div className="mt-6">
+          <p className="mb-6 text-sm text-ink-muted" aria-label="Annotation coverage">
+            {annotationStatLine(list)}
+          </p>
+          <AnnotatedListView list={list} isOwner={isOwner} />
+        </div>
       ) : (
         <section aria-label="Books in this list" className="mt-6">
           {list.entries.length === 0 ? (
@@ -191,54 +200,5 @@ export default async function ListDetailPage({ params, searchParams }: ListDetai
         </section>
       )}
     </main>
-  );
-}
-
-/** Annotated editorial view (full treatment in PR #054). */
-function AnnotatedList({
-  list,
-  ranked,
-}: {
-  list: Awaited<ReturnType<typeof getListDetailData>>["list"];
-  ranked: boolean;
-}) {
-  if (list.entries.length === 0) {
-    return (
-      <p className="mt-8 text-sm text-ink-muted">This list has no books yet.</p>
-    );
-  }
-  return (
-    <ol className="mt-6 space-y-6">
-      {list.entries.map((entry, index) => (
-        <li key={entry.workId} className="flex gap-4 border-b border-hairline pb-6">
-          <span className="w-10 shrink-0 pt-1 text-right font-display text-xl tabular-nums text-ink-muted">
-            {ranked ? `${index + 1}.` : ""}
-          </span>
-          <div className="w-16 shrink-0">
-            <BookPosterCard
-              workId={entry.workId}
-              title={entry.title}
-              author={entry.authors[0] ?? null}
-              coverUrl={entry.coverImageUrl}
-              year={entry.firstPublishYear}
-            />
-          </div>
-          <div className="min-w-0">
-            <Link href={`/book/${entry.workId}`} className="font-serif text-xl text-ink hover:text-accent-blue">
-              {entry.title}
-            </Link>
-            <p className="text-sm text-ink-muted">
-              {entry.authors.join(", ")}
-              {entry.firstPublishYear !== null ? ` · ${entry.firstPublishYear}` : ""}
-            </p>
-            {entry.note ? (
-              <p className="mt-2 max-w-2xl font-serif text-[15px] italic leading-relaxed text-ink-body">
-                {entry.note}
-              </p>
-            ) : null}
-          </div>
-        </li>
-      ))}
-    </ol>
   );
 }
