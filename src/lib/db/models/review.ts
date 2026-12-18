@@ -1,6 +1,10 @@
 import { Schema, model, models } from "mongoose";
 import type { InferSchemaType, Model, Types } from "mongoose";
 
+import { countWords, readingTimeMinutes } from "@/lib/utils/text";
+
+export { countWords, readingTimeMinutes };
+
 /**
  * Review — the written companion to a ReadingLog.
  *
@@ -142,19 +146,6 @@ export interface PublicReview {
   profileUrl: string;
   createdAt: string;
   updatedAt: string;
-}
-
-/** Counts whitespace-separated words (0 for blank text). */
-export function countWords(text: string): number {
-  const trimmed = text.trim();
-  if (trimmed === "") return 0;
-  return trimmed.split(/\s+/).length;
-}
-
-/** Estimated reading time in minutes at ~200 wpm, minimum 1. */
-export function readingTimeMinutes(wordCount: number): number {
-  if (wordCount <= 0) return 0;
-  return Math.max(1, Math.ceil(wordCount / 200));
 }
 
 /** Projects a document onto its public shape. */
