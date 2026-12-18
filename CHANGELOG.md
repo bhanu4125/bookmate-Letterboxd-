@@ -58,4 +58,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #038** — Skeleton shimmer states matching real layouts: `PosterGridSkeleton` (browse columns), `BookDetailSkeleton` (hero + about/ratings columns), `HistogramSkeleton` (ten bars), and `FriendsRatingsSkeleton`, all `aria-busy` status regions built on the `Skeleton`/`SkeletonPoster` primitives; wired as `loading.tsx` boundaries for `/books` and `/book/[workId]` so navigation never flashes blank.
 - **PR #039** — Book page OG/social metadata: `generateMetadata` now emits Open Graph `book` cards (real cover share image, authors, canonical URL from site env) and Twitter cards, plus an inline schema.org `Book` JSON-LD block with aggregate rating when member ratings exist (script-safe serialization). Also fixes Google thumbnail normalization leaking `?zoom=1` onto non-Google cover URLs.
 
+- **PR #040** — \ReadingLog\ model and log service: diary entry with book snapshot, half-star rating validation, UTC-noon read dates, same-day duplicate guard (409), owner-checked update/delete, monthly grouping helpers, and injectable in-memory/Mongoose stores.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

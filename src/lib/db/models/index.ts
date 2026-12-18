@@ -7,3 +7,5 @@ export {
   unifiedEditionToData,
 } from "./edition";
 export type { EditionDocument } from "./edition";
+export { ReadingLog, readingLogSchema, toPublicReadingLog } from "./readingLog";
+export type { PublicReadingLog, ReadingLogDocument } from "./readingLog";

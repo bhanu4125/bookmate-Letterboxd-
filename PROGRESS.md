@@ -20,7 +20,7 @@
 | 2 | #011–#019 | Authentication & Onboarding | ✅ Complete |
 | 3 | #020–#029 | Book Data Layer & External APIs | ✅ Complete |
 | 4 | #030–#039 | Book Catalog & Detail UI | ✅ Complete |
-| 5 | #040–#049 | Logging, Reviews & Diary | ⬜ Not started |
+| 5 | #040–#049 | Logging, Reviews & Diary | 🔄 In progress |
 | 6 | #050–#057 | Lists | ⬜ Not started |
 | 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
 | 8 | #068–#075 | Profiles & Settings | ⬜ Not started |
@@ -243,3 +243,4 @@
 | 2026-12-14 | PR #037 merged: wired quick-action overlay (watched/liked/watchlist state, corner chips, local persistence) on browse cards. |
 | 2026-12-14 | PR #038 merged: skeleton shimmer states for poster grid, book detail, histogram, and friends ratings, wired as route loading boundaries. |
 | 2026-12-14 | PR #039 merged: book OG/social metadata and schema.org JSON-LD for every book page. **Phase 4 complete.** |
+| 2026-12-18 | PR #040 merged: ReadingLog model + log service (diary duplicate rule, monthly grouping, in-memory/Mongo stores). **Phase 5 started.** |

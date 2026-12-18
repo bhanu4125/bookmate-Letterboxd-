@@ -32,3 +32,16 @@ export type { OnboardingPayload, UsernameQuery } from "./onboarding";
 
 export { bookSearchQuerySchema, editionsQuerySchema } from "./books";
 export type { BookSearchQuery, EditionsQuery } from "./books";
+
+export {
+  bookSnapshotSchema,
+  createLogSchema,
+  updateLogSchema,
+  logListQuerySchema,
+} from "./logs";
+export type {
+  BookSnapshotInput,
+  CreateLogInput,
+  UpdateLogInput,
+  LogListQuery,
+} from "./logs";
