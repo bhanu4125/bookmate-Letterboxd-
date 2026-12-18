@@ -86,4 +86,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #053** — List detail page (/list/[slug]) with grid view: editorial header with owner byline/meta/completion progress bar, ranked poster grid, owner Edit link, grid/annotated view tabs, private-list 404s, and a detail data service (rank labels, completion copy, viewer completion from reading logs).
 
+
+- **PR #054** — Annotated editorial list view: numbered rows with poster rail and pull-quote entry notes, annotation coverage stat, owner/visitor missing-note placeholders, wired into the list detail ?view=annotated tab.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
