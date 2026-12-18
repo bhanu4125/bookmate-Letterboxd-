@@ -130,7 +130,7 @@
 | #063 | Notification model and NotificationDrawer | `feat/pr-063-notifications` | ✅ Done |
 | #064 | TasteMatchCalculator service | `feat/pr-064-taste-match` | ✅ Done |
 | #065 | Members page with featured reviewers leaderboard | `feat/pr-065-members-page` | ✅ Done |
-| #066 | Network page (followers, following, compatibility) | `feat/pr-066-network-page` | ⬜ Pending |
+| #066 | Network page (followers, following, compatibility) | `feat/pr-066-network-page` | ✅ Done |
 | #067 | TasteMatchBadge and social proof components | `feat/pr-067-taste-badge` | ⬜ Pending |
 
 ## Phase 8 — Profiles & Settings (#068–#075)
