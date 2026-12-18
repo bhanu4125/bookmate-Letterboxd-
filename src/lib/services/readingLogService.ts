@@ -177,6 +177,49 @@ export async function listUserLogs(
   return [...logs].sort((a, b) => Date.parse(b.readDate) - Date.parse(a.readDate));
 }
 
+/** Filters for the diary list endpoint (`GET /api/logs`). */
+export interface LogListFilters {
+  year?: number;
+  month?: number;
+  workId?: string;
+  limit?: number;
+  /** ISO readDate cursor — return logs strictly before it. */
+  cursor?: string;
+}
+
+/** Pure diary filtering/year-month-workId + cursor pagination. */
+export function filterLogs(
+  logs: readonly PublicReadingLog[],
+  filters: LogListFilters,
+): PublicReadingLog[] {
+  const limit = Math.min(100, Math.max(1, filters.limit ?? 50));
+  return [...logs]
+    .filter((log) => {
+      const date = new Date(log.readDate);
+      if (filters.year !== undefined && date.getUTCFullYear() !== filters.year) return false;
+      if (filters.month !== undefined && date.getUTCMonth() + 1 !== filters.month) return false;
+      if (filters.workId !== undefined && log.workId !== filters.workId) return false;
+      if (filters.cursor !== undefined && log.readDate >= filters.cursor) return false;
+      return true;
+    })
+    .sort((a, b) => Date.parse(b.readDate) - Date.parse(a.readDate))
+    .slice(0, limit);
+}
+
+/**
+ * Lists one member's diary through the store with endpoint filters.
+ * Pulls a bounded window (500) then filters/paginates purely — the
+ * Mongo store keeps the same contract without bespoke query plumbing.
+ */
+export async function listLogsForUser(
+  userId: string,
+  filters: LogListFilters = {},
+  store: ReadingLogStore = mongoReadingLogStore,
+): Promise<PublicReadingLog[]> {
+  const logs = await store.listByUser(userId, 500);
+  return filterLogs(logs, filters);
+}
+
 /** Updates a log the caller owns; 404/403 otherwise. */
 export async function updateReadingLog(
   userId: string,

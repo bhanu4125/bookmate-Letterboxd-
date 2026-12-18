@@ -96,7 +96,7 @@
 | --- | --- | --- | --- |
 | #040 | ReadingLog Mongoose model and log service | `feat/pr-040-reading-log-model` | ⬜ Pending |
 | #041 | LogBookModal (date, re-read, half-stars, heart, tags, spoiler) | `feat/pr-041-log-modal` | ✅ Done |
-| #042 | Log API route with validation and duplicate handling | `feat/pr-042-log-api` | ⬜ Pending |
+| #042 | Log API route with validation and duplicate handling | `feat/pr-042-log-api` | ✅ Done |
 | #043 | Review model and review service (create/edit/delete) | `feat/pr-043-review-service` | ⬜ Pending |
 | #044 | Review editor with spoiler shield | `feat/pr-044-review-editor` | ⬜ Pending |
 | #045 | ReviewCard and SpoilerShield components | `feat/pr-045-review-card` | ⬜ Pending |
@@ -245,3 +245,4 @@
 | 2026-12-14 | PR #039 merged: book OG/social metadata and schema.org JSON-LD for every book page. **Phase 4 complete.** |
 | 2026-12-18 | PR #040 merged: ReadingLog model + log service (diary duplicate rule, monthly grouping, in-memory/Mongo stores). **Phase 5 started.** |
 | 2026-12-18 | PR #041 merged: LogBookModal with pure draft helpers and spoiler-aware payload building. |
+| 2026-12-18 | PR #042 merged: Log API (POST/GET/PATCH/DELETE) with auth, validation, rate limits, and 409 duplicate handling. |

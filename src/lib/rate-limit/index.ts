@@ -3,6 +3,7 @@ export {
   assertWithinLimit,
   booksApiRateLimiter,
   clientKey,
+  logsRateLimiter,
   rateLimitHeaders,
   rateLimitKey,
   searchRateLimiter,

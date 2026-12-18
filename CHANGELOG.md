@@ -62,4 +62,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #041** — LogBookModal: Letterboxd log dialog (poster rail, read date, re-read, half-star RatingStars, heart, review + spoiler flag, comma tags) over pure draft helpers (create/validate/payload) with unit tests.
 
+- **PR #042** — Log API routes: POST/GET /api/logs and PATCH/DELETE /api/logs/[id] with requireApiUser guards, Zod validation, 60/min rate limiting, 409 duplicate mapping, year/month/workId filtering and cursor pagination.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
