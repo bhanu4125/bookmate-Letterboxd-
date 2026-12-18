@@ -84,4 +84,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #052** — Lists browse page (/lists): popular/recent/title/most-cloned sorting, curated picks rail (likes>=5, >=3 books), poster-stack card grid, sort tabs, and an honest empty state; backed by a lists browse service with pure sort/parse helpers.
 
+- **PR #053** — List detail page (/list/[slug]) with grid view: editorial header with owner byline/meta/completion progress bar, ranked poster grid, owner Edit link, grid/annotated view tabs, private-list 404s, and a detail data service (rank labels, completion copy, viewer completion from reading logs).
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
