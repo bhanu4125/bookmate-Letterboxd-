@@ -82,4 +82,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #051** — ListCard and poster-stack previews: 2x2-ish four-cover collage with typographic/dashed fallbacks, ranked/count badges, serif title, owner line, entry + like counts, and collage/meta-line helpers.
 
+- **PR #052** — Lists browse page (/lists): popular/recent/title/most-cloned sorting, curated picks rail (likes>=5, >=3 books), poster-stack card grid, sort tabs, and an honest empty state; backed by a lists browse service with pure sort/parse helpers.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

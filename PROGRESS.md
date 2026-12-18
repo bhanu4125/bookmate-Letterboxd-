@@ -111,7 +111,7 @@
 | --- | --- | --- | --- |
 | #050 | List Mongoose model with ordered entries | `feat/pr-050-list-model` | ✅ Done |
 | #051 | ListCard and poster-stack previews | `feat/pr-051-list-card` | ✅ Done |
-| #052 | Lists browse page (popular & curated) | `feat/pr-052-lists-page` | ⬜ Pending |
+| #052 | Lists browse page (popular & curated) | `feat/pr-052-lists-page` | ✅ Done |
 | #053 | List detail page with grid view | `feat/pr-053-list-detail` | ⬜ Pending |
 | #054 | Annotated editorial list view | `feat/pr-054-annotated-view` | ⬜ Pending |
 | #055 | ListBuilder with drag-and-drop reordering | `feat/pr-055-list-builder` | ⬜ Pending |
@@ -255,3 +255,4 @@
 | 2026-12-18 | PR #049 merged: Profile diary page with year navigation. **Phase 5 complete.** |
 | 2026-12-18 | PR #050 merged: ReadingList model + list service with ordered entries and slug de-collision. |
 | 2026-12-18 | PR #051 merged: ListCard with four-cover collage previews and meta helpers. |
+| 2026-12-18 | PR #052 merged: Lists browse page with sorting and curated picks. |
