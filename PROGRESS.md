@@ -102,7 +102,7 @@
 | #045 | ReviewCard and SpoilerShield components | `feat/pr-045-review-card` | ✅ Done |
 | #046 | Comment thread on reviews | `feat/pr-046-comment-thread` | ✅ Done |
 | #047 | Likes on reviews and activity events | `feat/pr-047-review-likes` | ✅ Done |
-| #048 | Diary table with monthly/yearly grouping | `feat/pr-048-diary-table` | ⬜ Pending |
+| #048 | Diary table with monthly/yearly grouping | `feat/pr-048-diary-table` | ✅ Done |
 | #049 | Profile diary page with chronological navigation | `feat/pr-049-diary-page` | ⬜ Pending |
 
 ## Phase 6 — Lists (#050–#057)
@@ -251,3 +251,4 @@
 | 2026-12-18 | PR #045 merged: ReviewCard + SpoilerShield with blur-reveal, teasers, tags, and counters. |
 | 2026-12-18 | PR #046 merged: Comment model, threaded service + UI, and comments API. |
 | 2026-12-18 | PR #047 merged: Polymorphic likes, activity-event recording, and review like toggle API. |
+| 2026-12-18 | PR #048 merged: DiaryTable with year/month grouping and diary summary stats. |

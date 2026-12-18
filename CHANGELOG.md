@@ -74,4 +74,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #047** — Likes on reviews and activity events: polymorphic Like model (unique member/target), ActivityEvent append-only model + recording service, toggle implementation moving denormalised counters (floored at 0) for reviews/comments, recipient routing for notifications, and POST /api/reviews/[id]/like.
 
+- **PR #048** — DiaryTable with monthly/yearly grouping: year sections with distinct-book/entry counts, month subheads, poster rows with stars/heart/re-read badge/review link/tags, diary summary strip (entries, years, best year), and date/grouping helpers built on groupLogsByMonth.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
