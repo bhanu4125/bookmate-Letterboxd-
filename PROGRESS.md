@@ -110,7 +110,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #050 | List Mongoose model with ordered entries | `feat/pr-050-list-model` | ✅ Done |
-| #051 | ListCard and poster-stack previews | `feat/pr-051-list-card` | ⬜ Pending |
+| #051 | ListCard and poster-stack previews | `feat/pr-051-list-card` | ✅ Done |
 | #052 | Lists browse page (popular & curated) | `feat/pr-052-lists-page` | ⬜ Pending |
 | #053 | List detail page with grid view | `feat/pr-053-list-detail` | ⬜ Pending |
 | #054 | Annotated editorial list view | `feat/pr-054-annotated-view` | ⬜ Pending |
@@ -254,3 +254,4 @@
 | 2026-12-18 | PR #048 merged: DiaryTable with year/month grouping and diary summary stats. |
 | 2026-12-18 | PR #049 merged: Profile diary page with year navigation. **Phase 5 complete.** |
 | 2026-12-18 | PR #050 merged: ReadingList model + list service with ordered entries and slug de-collision. |
+| 2026-12-18 | PR #051 merged: ListCard with four-cover collage previews and meta helpers. |

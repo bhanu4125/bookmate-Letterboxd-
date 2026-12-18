@@ -80,4 +80,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #050** — List model with ordered entries: ReadingList schema (unique slug, visibility, entry snapshots with notes, clone lineage, counters), list service (slug de-collision, owner-gated CRUD, duplicate-entry 409, full-permutation reorder, private-list hiding, completion %), list validators, and slugifyTitle.
 
+- **PR #051** — ListCard and poster-stack previews: 2x2-ish four-cover collage with typographic/dashed fallbacks, ranked/count badges, serif title, owner line, entry + like counts, and collage/meta-line helpers.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
