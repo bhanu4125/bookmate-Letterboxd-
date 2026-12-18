@@ -99,4 +99,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #059** — Activity feed model and aggregation service: feed merges own + followed actors' ActivityEvents newest-first with ISO cursor pagination over the #047 event spine, in-memory/Mongo listByActors support, and opt-in book-logged/review-created/comment-created emission from the log/review/comment services (wired in the logs and comments routes).
 
+- **PR #060** — ActivityFeedItem components: actor/avatar rows with type-specific verb phrases, Letterboxd-accent glyphs (green check, orange heart, blue follow), subject links resolved by type, relative timestamps, self-as-You rendering, and ActivityFeedList with an honest empty state.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

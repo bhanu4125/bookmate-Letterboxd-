@@ -24,14 +24,43 @@ import {
 /** One page of feed events. */
 export interface FeedPage {
   events: PublicActivityEvent[];
-  /** ISO timestamp cursor for the next page, or `null` at the end. */
+  /**
+   * Opaque cursor for the next page (`<iso>|<id>` tuple), or `null`
+   * at the end. The id suffix keeps pagination exact even when two
+   * events share the same millisecond timestamp.
+   */
   nextCursor: string | null;
+}
+
+/** Encodes the pagination cursor pointing just after `event`. */
+export function encodeFeedCursor(event: PublicActivityEvent): string {
+  return `${event.createdAt}|${event.id}`;
+}
+
+/** Decodes a cursor into its `(timestamp, id)` tuple. */
+export function decodeFeedCursor(
+  cursor: string,
+): { timestamp: string; id: string } | null {
+  const sep = cursor.lastIndexOf("|");
+  if (sep <= 0) return null;
+  return { timestamp: cursor.slice(0, sep), id: cursor.slice(sep + 1) };
+}
+
+/** True when `event` sorts strictly after the cursor position. */
+function isAfterCursor(event: PublicActivityEvent, cursor: string): boolean {
+  const decoded = decodeFeedCursor(cursor);
+  if (decoded === null) return event.createdAt < cursor;
+  if (event.createdAt !== decoded.timestamp) {
+    return event.createdAt < decoded.timestamp;
+  }
+  // Same millisecond: ids sort descending, so "after" means smaller id.
+  return event.id < decoded.id;
 }
 
 /** Feed query options. */
 export interface FeedOptions {
   limit?: number;
-  /** ISO timestamp: return events strictly before it. */
+  /** Opaque cursor from a previous page's `nextCursor`. */
   cursor?: string;
   /** Include the viewer's own events (default true). */
   includeSelf?: boolean;
@@ -47,7 +76,11 @@ export function mergeFeedEvents(
       if (!byId.has(event.id)) byId.set(event.id, event);
     }
   }
-  return [...byId.values()].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  return [...byId.values()].sort(
+    (a, b) =>
+      Date.parse(b.createdAt) - Date.parse(a.createdAt) ||
+      (a.id < b.id ? 1 : a.id > b.id ? -1 : 0),
+  );
 }
 
 /** Applies cursor+limit pagination to a merged feed. */
@@ -58,11 +91,12 @@ export function paginateFeed(
   const limit = Math.min(100, Math.max(1, options.limit ?? 30));
   const filtered =
     options.cursor !== undefined
-      ? events.filter((e) => e.createdAt < (options.cursor as string))
+      ? events.filter((e) => isAfterCursor(e, options.cursor as string))
       : [...events];
   const page = filtered.slice(0, limit);
+  const last = page[page.length - 1];
   const nextCursor =
-    filtered.length > limit ? (page[page.length - 1]?.createdAt ?? null) : null;
+    filtered.length > limit && last !== undefined ? encodeFeedCursor(last) : null;
   return { events: page, nextCursor };
 }
 

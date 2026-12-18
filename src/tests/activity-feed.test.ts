@@ -60,11 +60,26 @@ describe("feed merge/pagination helpers", () => {
     ];
     const page1 = paginateFeed(all, { limit: 2 });
     expect(page1.events.map((e) => e.id)).toEqual(["e3", "e2"]);
-    expect(page1.nextCursor).toBe("2026-01-02T12:00:00.000Z");
+    expect(page1.nextCursor).toBe("2026-01-02T12:00:00.000Z|e2");
 
     const page2 = paginateFeed(all, { limit: 2, cursor: page1.nextCursor ?? undefined });
     expect(page2.events.map((e) => e.id)).toEqual(["e1"]);
     expect(page2.nextCursor).toBeNull();
+  });
+
+  it("paginates exactly through same-millisecond events", () => {
+    const stamp = "2026-01-02T12:00:00.000Z";
+    const all = mergeFeedEvents([
+      [event({ id: "b", createdAt: stamp }), event({ id: "a", createdAt: stamp }), event({ id: "c", createdAt: stamp })],
+    ]);
+    expect(all.map((e) => e.id)).toEqual(["c", "b", "a"]);
+    const p1 = paginateFeed(all, { limit: 1 });
+    const p2 = paginateFeed(all, { limit: 1, cursor: p1.nextCursor ?? undefined });
+    const p3 = paginateFeed(all, { limit: 1, cursor: p2.nextCursor ?? undefined });
+    expect(p1.events[0]?.id).toBe("c");
+    expect(p2.events[0]?.id).toBe("b");
+    expect(p3.events[0]?.id).toBe("a");
+    expect(p3.nextCursor).toBeNull();
   });
 
   it("clamps limits and lists distinct types", () => {
