@@ -1,4 +1,8 @@
 import { ApiError } from "@/lib/api";
+import {
+  recordActivity,
+  type ActivityStore,
+} from "@/lib/services/activityService";
 import { connectDatabase } from "@/lib/db/connection";
 import { Comment, toPublicComment } from "@/lib/db/models/comment";
 import type { PublicComment } from "@/lib/db/models/comment";
@@ -109,6 +113,7 @@ export async function createComment(
   input: { body: string; parentId?: string | null },
   store: CommentStore = mongoCommentStore,
   reviewStore?: ReviewStore,
+  activityStore?: ActivityStore,
 ): Promise<PublicComment> {
   const body = validateCommentBody(input.body);
   let parentId: string | null = null;
@@ -133,6 +138,25 @@ export async function createComment(
   });
   if (reviewStore !== undefined) {
     await reviewStore.adjustCounter(review.id, "commentsCount", 1);
+  }
+  if (activityStore !== undefined) {
+    try {
+      await recordActivity(
+        {
+          type: "comment-created",
+          actorId: author.id,
+          actorUsername: author.username,
+          subjectId: comment.id,
+          subjectType: "comment",
+          subjectTitle: review.title,
+          bookWorkId: review.workId,
+          recipientId: review.userId !== author.id ? review.userId : null,
+        },
+        activityStore,
+      );
+    } catch {
+      // Best-effort fan-out (see readingLogService).
+    }
   }
   return comment;
 }

@@ -97,4 +97,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #058** — Follow model, FollowButton, and follow API: directed Follow edges with unique pair guard and self-follow rejection, toggle service emitting user-followed activity events with live counts, optimistic FollowButton with rollback, and POST /api/members/[username]/follow.
 
+- **PR #059** — Activity feed model and aggregation service: feed merges own + followed actors' ActivityEvents newest-first with ISO cursor pagination over the #047 event spine, in-memory/Mongo listByActors support, and opt-in book-logged/review-created/comment-created emission from the log/review/comment services (wired in the logs and comments routes).
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

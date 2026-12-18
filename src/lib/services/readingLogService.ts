@@ -1,4 +1,8 @@
 import { ApiError } from "@/lib/api";
+import {
+  recordActivity,
+  type ActivityStore,
+} from "@/lib/services/activityService";
 import { connectDatabase } from "@/lib/db/connection";
 import { ReadingLog, toPublicReadingLog } from "@/lib/db/models/readingLog";
 import type { PublicReadingLog } from "@/lib/db/models/readingLog";
@@ -151,6 +155,7 @@ export async function createReadingLog(
   user: { id: string; username: string },
   input: CreateLogInput,
   store: ReadingLogStore = mongoReadingLogStore,
+  activityStore?: ActivityStore,
 ): Promise<PublicReadingLog> {
   const record = toNewReadingLog(user, input);
   const duplicate = await store.findDuplicate(
@@ -166,7 +171,28 @@ export async function createReadingLog(
       { existingLogId: duplicate.id },
     );
   }
-  return store.insert(record);
+  const log = await store.insert(record);
+  if (activityStore !== undefined) {
+    try {
+      await recordActivity(
+        {
+          type: "book-logged",
+          actorId: user.id,
+          actorUsername: user.username,
+          subjectId: record.workId,
+          subjectType: "book",
+          subjectTitle: record.title,
+          bookWorkId: record.workId,
+          recipientId: null,
+        },
+        activityStore,
+      );
+    } catch {
+      // Activity fan-out is best-effort: a diary write never fails
+      // because the feed recorder hiccupped.
+    }
+  }
+  return log;
 }
 
 /** Lists a member's diary, newest first. */

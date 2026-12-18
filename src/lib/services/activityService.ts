@@ -33,6 +33,7 @@ export interface NewActivityEvent {
 export interface ActivityStore {
   record(event: NewActivityEvent): Promise<PublicActivityEvent>;
   listByActor(actorId: string, limit: number): Promise<PublicActivityEvent[]>;
+  listByActors(actorIds: readonly string[], limit: number): Promise<PublicActivityEvent[]>;
   listByRecipient(recipientId: string, limit: number): Promise<PublicActivityEvent[]>;
   listRecent(limit: number): Promise<PublicActivityEvent[]>;
 }
@@ -87,6 +88,10 @@ export function createInMemoryActivityStore(
     async listByActor(actorId, limit) {
       return newestFirst([...rows.values()].filter((e) => e.actorId === actorId)).slice(0, limit);
     },
+    async listByActors(actorIds, limit) {
+      const set = new Set(actorIds);
+      return newestFirst([...rows.values()].filter((e) => set.has(e.actorId))).slice(0, limit);
+    },
     async listByRecipient(recipientId, limit) {
       return newestFirst([...rows.values()].filter((e) => e.recipientId === recipientId)).slice(0, limit);
     },
@@ -106,6 +111,13 @@ export const mongoActivityStore: ActivityStore = {
   async listByActor(actorId, limit) {
     await connectDatabase();
     const docs = await ActivityEvent.find({ actorId }).sort({ createdAt: -1 }).limit(limit);
+    return docs.map(toPublicActivityEvent);
+  },
+  async listByActors(actorIds, limit) {
+    await connectDatabase();
+    const docs = await ActivityEvent.find({ actorId: { $in: actorIds } })
+      .sort({ createdAt: -1 })
+      .limit(limit);
     return docs.map(toPublicActivityEvent);
   },
   async listByRecipient(recipientId, limit) {
