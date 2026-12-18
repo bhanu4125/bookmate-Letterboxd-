@@ -117,4 +117,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #068** — Profile page with stats bar and backdrop: /[username] with blurred-cover hero (favorite/recent cover), avatar/bio/genre chips, live-derived stats bar (books/ratings/reviews/lists/followers + average given), recent logs rail, recent activity column, follow button for viewers, and a profile data service computing stats from logs/reviews/follows/lists instead of stored counters.
 
+- **PR #069** — Four Favorites pinned grid: four-slot poster quartet with OL cover resolution, dashed empty slots (owner pin prompts to settings, quiet for visitors), completion counter, and normalize/pad helpers; wired into the profile page under the header.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
