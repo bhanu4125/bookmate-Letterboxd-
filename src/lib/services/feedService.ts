@@ -41,7 +41,9 @@ export function encodeFeedCursor(event: PublicActivityEvent): string {
 export function decodeFeedCursor(
   cursor: string,
 ): { timestamp: string; id: string } | null {
-  const sep = cursor.lastIndexOf("|");
+  // ISO timestamps never contain "|", so the first pipe separates
+  // the timestamp from the (possibly pipe-containing) id.
+  const sep = cursor.indexOf("|");
   if (sep <= 0) return null;
   return { timestamp: cursor.slice(0, sep), id: cursor.slice(sep + 1) };
 }
@@ -146,6 +148,20 @@ export async function getFeedForUser(
 
   const events = await activityStore.listByActors(actorIds, window);
   return paginateFeed(mergeFeedEvents([events]), { ...options, limit });
+}
+
+/** Parses the `?cursor=` search param for the home feed page. */
+export function parseFeedCursorParam(
+  raw: string | string[] | undefined,
+): string | undefined {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (value === undefined || value === "") return undefined;
+  return value.slice(0, 128);
+}
+
+/** Builds the "load more" href for a feed cursor. */
+export function feedCursorHref(cursor: string): string {
+  return `/?cursor=${encodeURIComponent(cursor)}`;
 }
 
 /** Global recent activity (signed-out home rail, PR #062). */
