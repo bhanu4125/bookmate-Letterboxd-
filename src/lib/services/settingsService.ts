@@ -254,3 +254,15 @@ export async function updatePrivacySettings(
   }
   return updated;
 }
+
+export async function updateAvatarUrl(
+  userId: string,
+  imageUrl: string | null,
+  store: SettingsStore = mongoSettingsStore,
+): Promise<SettingsSnapshot> {
+  const updated = await store.updateAvatar(userId, imageUrl);
+  if (!updated) {
+    throw new ApiError("NOT_FOUND", "Member profile not found");
+  }
+  return updated;
+}

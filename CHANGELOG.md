@@ -129,4 +129,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #074** — Privacy settings and CSV export: `PATCH /api/settings/privacy`, RFC-4180 `csvExport` serializer with formula-injection neutralization, `GET /api/export/csv` attachment endpoint, and `PrivacyExportPanel` in `/settings`.
 
+- **PR #075** — Avatar upload and profile media handling: magic-byte image validation (`JPEG`/`PNG`/`WebP`, 2 MB cap), `POST/DELETE /api/settings/avatar`, and `AvatarUploader` wired into `/settings`. **Phase 8 complete.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

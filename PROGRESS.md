@@ -23,7 +23,7 @@
 | 5 | #040–#049 | Logging, Reviews & Diary | ✅ Complete |
 | 6 | #050–#057 | Lists | ✅ Complete |
 | 7 | #058–#067 | Social Graph & Activity | ✅ Complete |
-| 8 | #068–#075 | Profiles & Settings | 🔄 In progress |
+| 8 | #068–#075 | Profiles & Settings | ✅ Complete |
 | 9 | #076–#083 | Stats & Analytics | ⬜ Not started |
 | 10 | #084–#091 | Import & Challenges | ⬜ Not started |
 | 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
@@ -144,7 +144,7 @@
 | #072 | Watchlist (Want-to-Read) shelf | `feat/pr-072-watchlist` | ✅ Done |
 | #073 | Settings page: profile editing and Favorite 4 picker | `feat/pr-073-settings` | ✅ Done |
 | #074 | Privacy settings and CSV export | `feat/pr-074-privacy-export` | ✅ Done |
-| #075 | Avatar upload and profile media handling | `feat/pr-075-avatar-upload` | ⬜ Pending |
+| #075 | Avatar upload and profile media handling | `feat/pr-075-avatar-upload` | ✅ Done |
 
 ## Phase 9 — Stats & Analytics (#076–#083)
 
@@ -264,3 +264,4 @@
 | 2026-12-18 | PR #072 merged: Watchlist model, API (`/api/watchlist`, `/api/watchlist/toggle`), and `/[username]/watchlist` shelf. |
 | 2026-12-18 | PR #073 merged: Settings page (`/settings`), Favorite 4 picker, and `GET/PATCH /api/settings/profile`. |
 | 2026-12-18 | PR #074 merged: Privacy switches (`PATCH /api/settings/privacy`) and RFC-4180 CSV diary export (`GET /api/export/csv`). |
+| 2026-12-18 | PR #075 merged: Avatar magic-byte media validation, `/api/settings/avatar` upload/clear, and `AvatarUploader`. **Phase 8 complete.** |
