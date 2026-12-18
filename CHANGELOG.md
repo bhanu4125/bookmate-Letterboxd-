@@ -66,4 +66,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #043** — Review model and service: one review per ReadingLog (409), book-snapshot + rating inheritance, wordCount/reading-time helpers, owner-checked edit/delete, counter adjustment, and bidirectional log linking via ReadingLogStore.attachReview.
 
+- **PR #044** — ReviewEditor with spoiler flag, live word/reading-time/character counters, and pure draft validation; extracts client-safe text helpers (countWords, readingTimeMinutes, charProgress, truncateAtWord) into lib/utils/text shared by the Review model.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
