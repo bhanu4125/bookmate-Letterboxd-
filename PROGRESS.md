@@ -138,7 +138,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #068 | Profile page with stats bar and backdrop | `feat/pr-068-profile-page` | ✅ Done |
-| #069 | Four Favorites pinned grid | `feat/pr-069-four-favorites` | ⬜ Pending |
+| #069 | Four Favorites pinned grid | `feat/pr-069-four-favorites` | ✅ Done |
 | #070 | Profile books library page with sort/filter | `feat/pr-070-library-page` | ⬜ Pending |
 | #071 | Profile reviews page | `feat/pr-071-profile-reviews` | ⬜ Pending |
 | #072 | Watchlist (Want-to-Read) shelf | `feat/pr-072-watchlist` | ⬜ Pending |

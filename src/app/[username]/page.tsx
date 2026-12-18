@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { BookPosterCard } from "@/components/book/BookPosterCard";
 import { FollowButton } from "@/components/social/FollowButton";
+import { FourFavorites } from "@/components/social/FourFavorites";
 import { ActivityFeedList } from "@/components/social/ActivityFeedItem";
 import { Avatar } from "@/components/ui/Avatar";
 import { getSessionOrNull } from "@/lib/auth/guards";
@@ -191,6 +192,13 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
           );
         })}
       </nav>
+
+      <FourFavorites
+        favorites={user.favoriteBooks}
+        isOwner={data.isSelf}
+        username={username}
+        className="mt-6"
+      />
 
       <StatsBar stats={data.stats} username={username} />
 
