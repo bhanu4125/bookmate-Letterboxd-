@@ -34,3 +34,20 @@ export const updateProfileSettingsSchema = z.object({
 export type UpdateProfileSettingsInput = z.infer<
   typeof updateProfileSettingsSchema
 >;
+
+/** `PATCH /api/settings/privacy` body. */
+export const updatePrivacySettingsSchema = z
+  .object({
+    isPrivate: z.boolean().optional(),
+    showDiary: z.boolean().optional(),
+    showStats: z.boolean().optional(),
+    showReviews: z.boolean().optional(),
+    showNetwork: z.boolean().optional(),
+  })
+  .refine((val) => Object.keys(val).length > 0, {
+    message: "Provide at least one privacy setting to update",
+  });
+
+export type UpdatePrivacySettingsInput = z.infer<
+  typeof updatePrivacySettingsSchema
+>;
