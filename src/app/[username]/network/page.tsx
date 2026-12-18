@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FollowButton } from "@/components/social/FollowButton";
+import { TasteMatchBadge } from "@/components/social/TasteMatchBadge";
 import { Avatar } from "@/components/ui/Avatar";
 import { getSessionOrNull } from "@/lib/auth/guards";
 import { toSessionUser } from "@/lib/auth/sessionUser";
@@ -90,22 +91,10 @@ export default async function NetworkPage({ params, searchParams }: NetworkPageP
           {username}&rsquo;s Network
         </h1>
         {taste !== null ? (
-          <p className="mt-3 inline-flex flex-wrap items-center gap-2 rounded border border-hairline bg-surface px-3 py-2 text-sm text-ink-body">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="micro-label text-ink-muted">Your taste match</span>
-            {taste.score !== null ? (
-              <>
-                <strong className="tabular-nums text-accent-green">{taste.score}%</strong>
-                <span>{taste.tier}</span>
-                <span className="text-ink-muted">
-                  ({taste.commonBooks} books in common)
-                </span>
-              </>
-            ) : (
-              <span className="text-ink-muted">
-                Not enough overlap yet — rate a few more of the same books.
-              </span>
-            )}
-          </p>
+            <TasteMatchBadge match={taste} />
+          </div>
         ) : null}
         <nav aria-label="Network tabs" className="mt-4 flex gap-1">
           <Link
