@@ -114,7 +114,7 @@
 | #052 | Lists browse page (popular & curated) | `feat/pr-052-lists-page` | ✅ Done |
 | #053 | List detail page with grid view | `feat/pr-053-list-detail` | ✅ Done |
 | #054 | Annotated editorial list view | `feat/pr-054-annotated-view` | ✅ Done |
-| #055 | ListBuilder with drag-and-drop reordering | `feat/pr-055-list-builder` | ⬜ Pending |
+| #055 | ListBuilder with drag-and-drop reordering | `feat/pr-055-list-builder` | ✅ Done |
 | #056 | CloneListModal and list cloning | `feat/pr-056-clone-list` | ⬜ Pending |
 | #057 | User lists page (created & liked) | `feat/pr-057-user-lists` | ⬜ Pending |
 
@@ -258,3 +258,4 @@
 | 2026-12-18 | PR #052 merged: Lists browse page with sorting and curated picks. |
 | 2026-12-18 | PR #053 merged: List detail page with ranked grid, completion bar, and detail service. |
 | 2026-12-18 | PR #054 merged: AnnotatedListView editorial rows with pull-quote notes, coverage stats, wired into list detail ?view=annotated. |
+| 2026-12-18 | PR #055 merged: ListBuilder drag-and-drop + keyboard reorder and lists API. |

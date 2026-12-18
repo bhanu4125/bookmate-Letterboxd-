@@ -89,4 +89,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #054** — Annotated editorial list view: numbered rows with poster rail and pull-quote entry notes, annotation coverage stat, owner/visitor missing-note placeholders, wired into the list detail ?view=annotated tab.
 
+- **PR #055** — ListBuilder with drag-and-drop reordering: HTML5 drag rows with drop indicator, keyboard up/down alternatives, inline debounced notes, remove actions, and pure move/permutation helpers; plus the lists API (CRUD, entries append/remove/note, full-permutation reorder) the builder persists through.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
