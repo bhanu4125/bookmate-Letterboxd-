@@ -113,4 +113,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #066** — Network page (followers, following, compatibility): /[username]/network with tabbed follower/following lists, FollowButtons for the viewer, and the viewer's TasteMatch against the profile owner computed from both diaries; backed by a network data service with honest 404/empty handling.
 
+- **PR #067** — TasteMatchBadge and social proof components: tier-colored compatibility pill (emerald/blue/muted, honest not-enough-overlap state, no fake percentages), badge label/detail helpers, mutual-follower computation and Followed-by prose; badge wired into the network page compatibility header. **Phase 7 complete.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
