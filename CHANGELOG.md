@@ -105,4 +105,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #062** — Popular This Week carousel and activity ticker: popularity ranking service (ratings volume weighted by average, seed fallback), ranked snap-scrolling poster rail with position badges and rating counts, latest-activity ticker strip, both wired into the home page.
 
+- **PR #063** — Notification model and NotificationDrawer: inbox schema with unread partial index, notification service minting from activity events (likes/comments/follows wired through their services and routes), owner-checked mark-read/mark-all API at /api/notifications, and a slide-in drawer with unread badge/highlighting.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

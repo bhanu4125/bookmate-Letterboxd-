@@ -127,7 +127,7 @@
 | #060 | ActivityFeedItem components | `feat/pr-060-activity-item` | ✅ Done |
 | #061 | Home feed page with personalized timeline | `feat/pr-061-home-feed` | ✅ Done |
 | #062 | Popular This Week carousel and activity ticker | `feat/pr-062-popular-carousel` | ✅ Done |
-| #063 | Notification model and NotificationDrawer | `feat/pr-063-notifications` | ⬜ Pending |
+| #063 | Notification model and NotificationDrawer | `feat/pr-063-notifications` | ✅ Done |
 | #064 | TasteMatchCalculator service | `feat/pr-064-taste-match` | ⬜ Pending |
 | #065 | Members page with featured reviewers leaderboard | `feat/pr-065-members-page` | ⬜ Pending |
 | #066 | Network page (followers, following, compatibility) | `feat/pr-066-network-page` | ⬜ Pending |

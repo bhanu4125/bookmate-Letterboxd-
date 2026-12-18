@@ -7,6 +7,10 @@ import {
   recordActivity,
   type ActivityStore,
 } from "@/lib/services/activityService";
+import {
+  notifyFromActivityEvent,
+  type NotificationStore,
+} from "@/lib/services/notificationService";
 
 /**
  * Follow service — the social graph's edges.
@@ -53,6 +57,7 @@ export async function toggleFollow(
   target: { id: string; username: string },
   store: FollowStore = mongoFollowStore,
   activityStore: ActivityStore = mongoActivityStore,
+  notificationStore?: NotificationStore,
 ): Promise<FollowToggleResult> {
   if (follower.id === target.id) {
     throw new ApiError("BAD_REQUEST", "You cannot follow yourself");
@@ -71,7 +76,7 @@ export async function toggleFollow(
       followingUsername: target.username,
     });
     following = true;
-    await recordActivity(
+    const event = await recordActivity(
       {
         type: "user-followed",
         actorId: follower.id,
@@ -83,6 +88,13 @@ export async function toggleFollow(
       },
       activityStore,
     );
+    if (notificationStore !== undefined) {
+      try {
+        await notifyFromActivityEvent(event, notificationStore);
+      } catch {
+        // Best-effort inbox fan-out.
+      }
+    }
   }
 
   return {

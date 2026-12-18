@@ -7,6 +7,7 @@ import {
   rateLimitKey,
 } from "@/lib/rate-limit";
 import { mongoActivityStore } from "@/lib/services/activityService";
+import { mongoNotificationStore } from "@/lib/services/notificationService";
 import { createComment, listThread } from "@/lib/services/commentService";
 import { getReview, mongoReviewStore } from "@/lib/services/reviewService";
 import { createCommentSchema } from "@/lib/validators/reviews";
@@ -54,6 +55,7 @@ export const POST = handleApi(async (request: Request, { params }: RouteContext)
     undefined,
     mongoReviewStore,
     mongoActivityStore,
+    mongoNotificationStore,
   );
   return created(comment, { headers: rateLimitHeaders(decision) });
 });

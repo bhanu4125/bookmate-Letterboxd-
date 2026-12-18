@@ -29,3 +29,9 @@ export type {
 } from "./readingList";
 export { Follow, followSchema, toPublicFollow } from "./follow";
 export type { FollowDocument, PublicFollow } from "./follow";
+export { Notification, notificationSchema, toPublicNotification } from "./notification";
+export type {
+  NotificationDocument,
+  NotificationType,
+  PublicNotification,
+} from "./notification";

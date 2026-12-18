@@ -3,6 +3,10 @@ import {
   recordActivity,
   type ActivityStore,
 } from "@/lib/services/activityService";
+import {
+  notifyFromActivityEvent,
+  type NotificationStore,
+} from "@/lib/services/notificationService";
 import { connectDatabase } from "@/lib/db/connection";
 import { Comment, toPublicComment } from "@/lib/db/models/comment";
 import type { PublicComment } from "@/lib/db/models/comment";
@@ -114,6 +118,7 @@ export async function createComment(
   store: CommentStore = mongoCommentStore,
   reviewStore?: ReviewStore,
   activityStore?: ActivityStore,
+  notificationStore?: NotificationStore,
 ): Promise<PublicComment> {
   const body = validateCommentBody(input.body);
   let parentId: string | null = null;
@@ -141,7 +146,7 @@ export async function createComment(
   }
   if (activityStore !== undefined) {
     try {
-      await recordActivity(
+      const event = await recordActivity(
         {
           type: "comment-created",
           actorId: author.id,
@@ -154,6 +159,9 @@ export async function createComment(
         },
         activityStore,
       );
+      if (notificationStore !== undefined) {
+        await notifyFromActivityEvent(event, notificationStore);
+      }
     } catch {
       // Best-effort fan-out (see readingLogService).
     }
