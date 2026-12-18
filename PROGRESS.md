@@ -21,7 +21,7 @@
 | 3 | #020–#029 | Book Data Layer & External APIs | ✅ Complete |
 | 4 | #030–#039 | Book Catalog & Detail UI | ✅ Complete |
 | 5 | #040–#049 | Logging, Reviews & Diary | ✅ Complete |
-| 6 | #050–#057 | Lists | 🔄 In progress |
+| 6 | #050–#057 | Lists | ✅ Complete |
 | 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
 | 8 | #068–#075 | Profiles & Settings | ⬜ Not started |
 | 9 | #076–#083 | Stats & Analytics | ⬜ Not started |
@@ -116,7 +116,7 @@
 | #054 | Annotated editorial list view | `feat/pr-054-annotated-view` | ✅ Done |
 | #055 | ListBuilder with drag-and-drop reordering | `feat/pr-055-list-builder` | ✅ Done |
 | #056 | CloneListModal and list cloning | `feat/pr-056-clone-list` | ✅ Done |
-| #057 | User lists page (created & liked) | `feat/pr-057-user-lists` | ⬜ Pending |
+| #057 | User lists page (created & liked) | `feat/pr-057-user-lists` | ✅ Done |
 
 ## Phase 7 — Social Graph & Activity (#058–#067)
 
