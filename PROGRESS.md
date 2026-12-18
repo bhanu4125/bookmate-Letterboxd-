@@ -125,7 +125,7 @@
 | #058 | Follow model, FollowButton, and follow API | `feat/pr-058-follow-system` | ✅ Done |
 | #059 | Activity feed model and aggregation service | `feat/pr-059-activity-feed` | ✅ Done |
 | #060 | ActivityFeedItem components | `feat/pr-060-activity-item` | ✅ Done |
-| #061 | Home feed page with personalized timeline | `feat/pr-061-home-feed` | ⬜ Pending |
+| #061 | Home feed page with personalized timeline | `feat/pr-061-home-feed` | ✅ Done |
 | #062 | Popular This Week carousel and activity ticker | `feat/pr-062-popular-carousel` | ⬜ Pending |
 | #063 | Notification model and NotificationDrawer | `feat/pr-063-notifications` | ⬜ Pending |
 | #064 | TasteMatchCalculator service | `feat/pr-064-taste-match` | ⬜ Pending |

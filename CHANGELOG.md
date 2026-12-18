@@ -101,4 +101,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #060** — ActivityFeedItem components: actor/avatar rows with type-specific verb phrases, Letterboxd-accent glyphs (green check, orange heart, blue follow), subject links resolved by type, relative timestamps, self-as-You rendering, and ActivityFeedList with an honest empty state.
 
+- **PR #061** — Home feed page with personalized timeline: signed-in members see followed members' activity, anonymous visitors see the global stream, cursor-based Load more via ?cursor= (tuple cursor helpers), Bookmate hero without placeholder stats, and honest empty states; replaces the placeholder home page.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
