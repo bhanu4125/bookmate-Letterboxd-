@@ -35,3 +35,9 @@ export type {
   NotificationType,
   PublicNotification,
 } from "./notification";
+export {
+  WatchlistItem,
+  watchlistItemSchema,
+  toPublicWatchlistItem,
+} from "./watchlistItem";
+export type { PublicWatchlistItem, WatchlistItemDocument } from "./watchlistItem";
