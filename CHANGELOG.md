@@ -70,4 +70,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #045** — ReviewCard and SpoilerShield: blurred spoiler treatment with teaser + Reveal button and aria-hidden hidden text, serif paragraph rendering, author/stars/heart byline, tag chips to /tag/[tag], like/comment counters, and compact rail mode.
 
+- **PR #046** — Comment thread on reviews: Comment model (one nesting level), comment service with thread building/orphan promotion, counter sync on the parent review, CommentThread/CommentComposer UI, and GET/POST /api/reviews/[id]/comments routes.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
