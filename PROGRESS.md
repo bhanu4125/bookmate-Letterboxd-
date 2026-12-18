@@ -23,7 +23,7 @@
 | 5 | #040–#049 | Logging, Reviews & Diary | ✅ Complete |
 | 6 | #050–#057 | Lists | ✅ Complete |
 | 7 | #058–#067 | Social Graph & Activity | ✅ Complete |
-| 8 | #068–#075 | Profiles & Settings | ⬜ Not started |
+| 8 | #068–#075 | Profiles & Settings | 🔄 In progress |
 | 9 | #076–#083 | Stats & Analytics | ⬜ Not started |
 | 10 | #084–#091 | Import & Challenges | ⬜ Not started |
 | 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
@@ -137,7 +137,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #068 | Profile page with stats bar and backdrop | `feat/pr-068-profile-page` | ⬜ Pending |
+| #068 | Profile page with stats bar and backdrop | `feat/pr-068-profile-page` | ✅ Done |
 | #069 | Four Favorites pinned grid | `feat/pr-069-four-favorites` | ⬜ Pending |
 | #070 | Profile books library page with sort/filter | `feat/pr-070-library-page` | ⬜ Pending |
 | #071 | Profile reviews page | `feat/pr-071-profile-reviews` | ⬜ Pending |

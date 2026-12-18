@@ -115,4 +115,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #067** — TasteMatchBadge and social proof components: tier-colored compatibility pill (emerald/blue/muted, honest not-enough-overlap state, no fake percentages), badge label/detail helpers, mutual-follower computation and Followed-by prose; badge wired into the network page compatibility header. **Phase 7 complete.**
 
+- **PR #068** — Profile page with stats bar and backdrop: /[username] with blurred-cover hero (favorite/recent cover), avatar/bio/genre chips, live-derived stats bar (books/ratings/reviews/lists/followers + average given), recent logs rail, recent activity column, follow button for viewers, and a profile data service computing stats from logs/reviews/follows/lists instead of stored counters.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
