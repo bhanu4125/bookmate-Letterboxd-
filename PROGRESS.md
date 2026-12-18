@@ -94,7 +94,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #040 | ReadingLog Mongoose model and log service | `feat/pr-040-reading-log-model` | ⬜ Pending |
+| #040 | ReadingLog Mongoose model and log service | `feat/pr-040-reading-log-model` | ✅ Done |
 | #041 | LogBookModal (date, re-read, half-stars, heart, tags, spoiler) | `feat/pr-041-log-modal` | ✅ Done |
 | #042 | Log API route with validation and duplicate handling | `feat/pr-042-log-api` | ✅ Done |
 | #043 | Review model and review service (create/edit/delete) | `feat/pr-043-review-service` | ✅ Done |
@@ -141,7 +141,7 @@
 | #069 | Four Favorites pinned grid | `feat/pr-069-four-favorites` | ✅ Done |
 | #070 | Profile books library page with sort/filter | `feat/pr-070-library-page` | ✅ Done |
 | #071 | Profile reviews page | `feat/pr-071-profile-reviews` | ✅ Done |
-| #072 | Watchlist (Want-to-Read) shelf | `feat/pr-072-watchlist` | ⬜ Pending |
+| #072 | Watchlist (Want-to-Read) shelf | `feat/pr-072-watchlist` | ✅ Done |
 | #073 | Settings page: profile editing and Favorite 4 picker | `feat/pr-073-settings` | ⬜ Pending |
 | #074 | Privacy settings and CSV export | `feat/pr-074-privacy-export` | ⬜ Pending |
 | #075 | Avatar upload and profile media handling | `feat/pr-075-avatar-upload` | ⬜ Pending |
@@ -261,3 +261,4 @@
 | 2026-12-18 | PR #055 merged: ListBuilder drag-and-drop + keyboard reorder and lists API. |
 | 2026-12-18 | PR #056 merged: CloneListModal, clone service, and clone API wired into list detail. |
 | 2026-12-18 | PR #058 merged: Follow model/service, optimistic FollowButton, and follow toggle API. |
+| 2026-12-18 | PR #072 merged: Watchlist model, API (`/api/watchlist`, `/api/watchlist/toggle`), and `/[username]/watchlist` shelf. |
