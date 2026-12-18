@@ -136,4 +136,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #077** — `ReadingHeatmap` component: Sunday–Saturday UTC calendar matrix utilities (`buildHeatmapGrid`, `computeReadingStreaks`), accessible gridcells, and emerald intensity scale.
 
+- **PR #078** — `GenreBreakdownChart` component: proportional genre/tag distribution bars with `rollupGenres` tail-bucket aggregation and average rating annotations.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
