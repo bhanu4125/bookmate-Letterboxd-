@@ -60,4 +60,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #040** — \ReadingLog\ model and log service: diary entry with book snapshot, half-star rating validation, UTC-noon read dates, same-day duplicate guard (409), owner-checked update/delete, monthly grouping helpers, and injectable in-memory/Mongoose stores.
 
+- **PR #041** — LogBookModal: Letterboxd log dialog (poster rail, read date, re-read, half-star RatingStars, heart, review + spoiler flag, comma tags) over pure draft helpers (create/validate/payload) with unit tests.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
