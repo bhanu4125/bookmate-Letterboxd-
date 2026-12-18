@@ -13,3 +13,11 @@ export { Review, reviewSchema, toPublicReview } from "./review";
 export type { PublicReview, ReviewDocument } from "./review";
 export { Comment, commentSchema, toPublicComment } from "./comment";
 export type { CommentDocument, PublicComment } from "./comment";
+export { Like, likeSchema, toPublicLike } from "./like";
+export type { LikeDocument, LikeTargetType, PublicLike } from "./like";
+export { ActivityEvent, activityEventSchema, toPublicActivityEvent } from "./activityEvent";
+export type {
+  ActivityEventDocument,
+  ActivityEventType,
+  PublicActivityEvent,
+} from "./activityEvent";

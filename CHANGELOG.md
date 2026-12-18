@@ -72,4 +72,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #046** — Comment thread on reviews: Comment model (one nesting level), comment service with thread building/orphan promotion, counter sync on the parent review, CommentThread/CommentComposer UI, and GET/POST /api/reviews/[id]/comments routes.
 
+- **PR #047** — Likes on reviews and activity events: polymorphic Like model (unique member/target), ActivityEvent append-only model + recording service, toggle implementation moving denormalised counters (floored at 0) for reviews/comments, recipient routing for notifications, and POST /api/reviews/[id]/like.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

@@ -37,6 +37,8 @@ export interface CommentStore {
   ): Promise<PublicComment | null>;
   remove(commentId: string): Promise<boolean>;
   removeReplies(parentId: string): Promise<number>;
+  /** Adjusts the denormalised like counter by `delta`, floored at 0. */
+  adjustLikes(commentId: string, delta: number): Promise<PublicComment | null>;
 }
 
 /** A top-level comment with its replies attached. */
@@ -257,6 +259,16 @@ export function createInMemoryCommentStore(
       }
       return removed;
     },
+    async adjustLikes(commentId, delta) {
+      const existing = rows.get(commentId);
+      if (existing === undefined) return null;
+      const updated = {
+        ...existing,
+        likesCount: Math.max(0, existing.likesCount + delta),
+      };
+      rows.set(commentId, updated);
+      return updated;
+    },
   };
 }
 
@@ -293,5 +305,14 @@ export const mongoCommentStore: CommentStore = {
     await connectDatabase();
     const result = await Comment.deleteMany({ parentId });
     return result.deletedCount ?? 0;
+  },
+  async adjustLikes(commentId, delta) {
+    await connectDatabase();
+    const doc = await Comment.findByIdAndUpdate(
+      commentId,
+      { $inc: { likesCount: delta } },
+      { new: true },
+    );
+    return doc ? toPublicComment(doc) : null;
   },
 };
