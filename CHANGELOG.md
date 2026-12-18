@@ -121,4 +121,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #070** — Profile books library page with sort/filter: /[username]/books collapsing diary logs to one row per work (latest rating, best rating, read counts) with recent/title/rating/year sorting, minimum-rating filter tabs, text search filtering, and a library data service.
 
+- **PR #071** — Profile reviews page: /[username]/reviews rendering ReviewCards (spoiler-shielded) with recent/most-liked sorting, honoring the showReviews privacy switch (owner always sees their own), backed by a profile-reviews data service.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
