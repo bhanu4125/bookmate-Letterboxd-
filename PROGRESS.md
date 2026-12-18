@@ -123,7 +123,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #058 | Follow model, FollowButton, and follow API | `feat/pr-058-follow-system` | ✅ Done |
-| #059 | Activity feed model and aggregation service | `feat/pr-059-activity-feed` | ⬜ Pending |
+| #059 | Activity feed model and aggregation service | `feat/pr-059-activity-feed` | ✅ Done |
 | #060 | ActivityFeedItem components | `feat/pr-060-activity-item` | ⬜ Pending |
 | #061 | Home feed page with personalized timeline | `feat/pr-061-home-feed` | ⬜ Pending |
 | #062 | Popular This Week carousel and activity ticker | `feat/pr-062-popular-carousel` | ⬜ Pending |

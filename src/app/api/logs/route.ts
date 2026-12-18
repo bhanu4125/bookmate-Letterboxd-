@@ -6,6 +6,7 @@ import {
   rateLimitHeaders,
   rateLimitKey,
 } from "@/lib/rate-limit";
+import { mongoActivityStore } from "@/lib/services/activityService";
 import {
   createReadingLog,
   listLogsForUser,
@@ -46,7 +47,7 @@ export const POST = handleApi(async (request: Request) => {
     rateLimitKey("logs:write", user.id),
   );
   const input = parseOrThrow(createLogSchema, await parseJsonBody(request));
-  const log = await createReadingLog(user, input);
+  const log = await createReadingLog(user, input, undefined, mongoActivityStore);
   return created(log, { headers: rateLimitHeaders(decision) });
 });
 

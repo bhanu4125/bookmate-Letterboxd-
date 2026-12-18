@@ -1,4 +1,8 @@
 import { ApiError } from "@/lib/api";
+import {
+  recordActivity,
+  type ActivityStore,
+} from "@/lib/services/activityService";
 import { connectDatabase } from "@/lib/db/connection";
 import { Review, toPublicReview } from "@/lib/db/models/review";
 import type { PublicReview } from "@/lib/db/models/review";
@@ -86,6 +90,7 @@ export async function createReviewForLog(
   input: CreateReviewInput,
   reviewStore: ReviewStore = mongoReviewStore,
   logStore?: ReadingLogStore,
+  activityStore?: ActivityStore,
 ): Promise<PublicReview> {
   if (log.userId !== userId) {
     throw new ApiError("FORBIDDEN", "You can only review your own logs");
@@ -102,6 +107,25 @@ export async function createReviewForLog(
   const review = await reviewStore.insert(toNewReview(log, input));
   if (logStore !== undefined) {
     await logStore.attachReview(log.id, review.id);
+  }
+  if (activityStore !== undefined) {
+    try {
+      await recordActivity(
+        {
+          type: "review-created",
+          actorId: log.userId,
+          actorUsername: log.username,
+          subjectId: review.id,
+          subjectType: "review",
+          subjectTitle: log.title,
+          bookWorkId: log.workId,
+          recipientId: null,
+        },
+        activityStore,
+      );
+    } catch {
+      // Best-effort fan-out (see readingLogService).
+    }
   }
   return review;
 }
