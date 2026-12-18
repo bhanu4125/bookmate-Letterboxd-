@@ -151,7 +151,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #076 | Reading statistics service (aggregations) | `feat/pr-076-stats-service` | ✅ Done |
-| #077 | ReadingHeatmap component (calendar heatmap) | `feat/pr-077-heatmap` | ⬜ Pending |
+| #077 | ReadingHeatmap component (calendar heatmap) | `feat/pr-077-heatmap` | ✅ Done |
 | #078 | GenreBreakdownChart component | `feat/pr-078-genre-chart` | ⬜ Pending |
 | #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ⬜ Pending |
 | #080 | YearInReviewCard component | `feat/pr-080-year-in-review` | ⬜ Pending |
@@ -266,3 +266,4 @@
 | 2026-12-18 | PR #074 merged: Privacy switches (`PATCH /api/settings/privacy`) and RFC-4180 CSV diary export (`GET /api/export/csv`). |
 | 2026-12-18 | PR #075 merged: Avatar magic-byte media validation, `/api/settings/avatar` upload/clear, and `AvatarUploader`. **Phase 8 complete.** |
 | 2026-12-18 | PR #076 merged: Reading statistics aggregation service (`statsService`) with pure reducers and `showStats` privacy gating. **Phase 9 started.** |
+| 2026-12-18 | PR #077 merged: `ReadingHeatmap` calendar matrix, streak calculation, and component tests. |

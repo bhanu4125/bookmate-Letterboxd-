@@ -134,4 +134,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 #### Phase 9 — Stats & Analytics (#076–#083)
 - **PR #076** — Reading statistics service (`statsService`): pure reducers for histograms, medians, monthly/daily activity, decade/genre/author breakdowns, year filtering, and `showStats` privacy enforcement. **Phase 9 started.**
 
+- **PR #077** — `ReadingHeatmap` component: Sunday–Saturday UTC calendar matrix utilities (`buildHeatmapGrid`, `computeReadingStreaks`), accessible gridcells, and emerald intensity scale.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
