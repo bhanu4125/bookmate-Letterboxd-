@@ -47,6 +47,8 @@ export interface ReadingLogStore {
   listByWork(workId: string, limit: number): Promise<PublicReadingLog[]>;
   update(logId: string, patch: Partial<NewReadingLog>): Promise<PublicReadingLog | null>;
   remove(logId: string): Promise<boolean>;
+  /** Links (or unlinks, with `null`) the Review owned by this log. */
+  attachReview(logId: string, reviewId: string | null): Promise<void>;
 }
 
 /** Parses `yyyy-mm-dd` at UTC noon so the calendar day is stable everywhere. */
@@ -345,6 +347,16 @@ export function createInMemoryReadingLogStore(
     async remove(logId) {
       return rows.delete(logId);
     },
+    async attachReview(logId, reviewId) {
+      const existing = rows.get(logId);
+      if (existing === undefined) return;
+      rows.set(logId, {
+        ...existing,
+        reviewId,
+        hasReview: reviewId !== null,
+        updatedAt: new Date().toISOString(),
+      });
+    },
   };
 }
 
@@ -396,5 +408,12 @@ export const mongoReadingLogStore: ReadingLogStore = {
     await connectDatabase();
     const result = await ReadingLog.findByIdAndDelete(logId);
     return result !== null;
+  },
+  async attachReview(logId, reviewId) {
+    await connectDatabase();
+    await ReadingLog.findByIdAndUpdate(logId, {
+      reviewId,
+      hasReview: reviewId !== null,
+    });
   },
 };
