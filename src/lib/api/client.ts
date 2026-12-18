@@ -88,11 +88,43 @@ export async function postJson<T>(
   body: unknown,
   init: RequestInit = {},
 ): Promise<T> {
+  return sendJson<T>(path, "POST", body, init);
+}
+
+/** PATCHs a JSON body; see `postJson`. */
+export async function patchJson<T>(
+  path: string,
+  body: unknown,
+  init: RequestInit = {},
+): Promise<T> {
+  return sendJson<T>(path, "PATCH", body, init);
+}
+
+/** PUTs a JSON body; see `postJson`. */
+export async function putJson<T>(
+  path: string,
+  body: unknown,
+  init: RequestInit = {},
+): Promise<T> {
+  return sendJson<T>(path, "PUT", body, init);
+}
+
+/** Sends a body-less request of the given method (e.g. DELETE). */
+export async function deleteJson<T>(path: string, init: RequestInit = {}): Promise<T> {
+  return sendJson<T>(path, "DELETE", undefined, init);
+}
+
+async function sendJson<T>(
+  path: string,
+  method: string,
+  body: unknown,
+  init: RequestInit = {},
+): Promise<T> {
   const { headers, ...rest } = init;
 
   const response = await fetch(path, {
-    method: "POST",
-    body: JSON.stringify(body),
+    method,
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     ...rest,
     headers: { "Content-Type": "application/json", ...headers },
   });

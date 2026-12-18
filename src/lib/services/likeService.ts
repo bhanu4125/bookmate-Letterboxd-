@@ -2,7 +2,9 @@ import { connectDatabase } from "@/lib/db/connection";
 import { Like, toPublicLike } from "@/lib/db/models/like";
 import type { LikeTargetType, PublicLike } from "@/lib/db/models/like";
 import type { PublicComment } from "@/lib/db/models/comment";
+import type { PublicReadingList } from "@/lib/db/models/readingList";
 import type { PublicReview } from "@/lib/db/models/review";
+import type { ReadingListStore } from "@/lib/services/listService";
 import {
   mongoActivityStore,
   recordActivity,
@@ -154,6 +156,28 @@ export async function toggleCommentLike(
       );
       void comment;
     },
+  });
+}
+
+/** Toggles a heart on a reading list; moves its `likesCount`. */
+export async function toggleListLike(
+  user: { id: string; username: string },
+  list: PublicReadingList,
+  likeStore: LikeStore = mongoLikeStore,
+  listStore?: ReadingListStore,
+): Promise<ToggleResult<PublicReadingList>> {
+  return toggleCore({
+    user,
+    targetType: "list",
+    target: list,
+    targetId: list.id,
+    targetAuthorId: list.ownerId,
+    likeStore,
+    adjust: async (delta) =>
+      listStore !== undefined
+        ? listStore.adjustCounter(list.id, "likesCount", delta)
+        : null,
+    onLiked: async () => undefined,
   });
 }
 

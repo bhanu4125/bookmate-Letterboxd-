@@ -93,4 +93,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #056** — CloneListModal and list cloning: clone service (deep copy with notes, source lineage, clones counter, de-collided slugs, private-source rules), clone/retitle/visibility modal with validation, CloneListButton wired to POST /api/lists/[slug]/clone from the list detail page.
 
+- **PR #057** — User lists page (/[username]/lists) with Created/Liked tabs (private lists owner-only), toggleListLike in the like service, patch/put/delete JSON client helpers, ListEditorClient (metadata form, add-by-search with Google-only handling, builder callbacks), and /list/new + /list/[slug]/edit builder pages. **Phase 6 complete.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
