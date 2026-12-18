@@ -107,4 +107,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #063** — Notification model and NotificationDrawer: inbox schema with unread partial index, notification service minting from activity events (likes/comments/follows wired through their services and routes), owner-checked mark-read/mark-all API at /api/notifications, and a slide-in drawer with unread badge/highlighting.
 
+- **PR #064** — TasteMatchCalculator service: pure comparison blending rating agreement (mean absolute difference) with Pearson correlation over common books, minimum-overlap gating (null score, never fake precision), tier labels from Different shelves to Kindred spirits, shared-likes counting, genre Jaccard overlap, and a store-backed calculator over reading logs.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
