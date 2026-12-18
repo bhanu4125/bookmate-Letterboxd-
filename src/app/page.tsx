@@ -1,6 +1,11 @@
 import Link from "next/link";
 
 import { ActivityFeedList } from "@/components/social/ActivityFeedItem";
+import {
+  ActivityTicker,
+  PopularThisWeek,
+} from "@/components/social/PopularThisWeek";
+import { getPopularThisWeek } from "@/lib/services/popularService";
 import { getSessionOrNull } from "@/lib/auth/guards";
 import { toSessionUser } from "@/lib/auth/sessionUser";
 import {
@@ -42,6 +47,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           ...(cursor !== undefined ? { cursor } : {}),
         });
 
+  const popular = await getPopularThisWeek(10);
+  const ticker = cursor === undefined ? await getGlobalFeed({ limit: 8 }) : null;
+
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6">
       <section className="border-b border-hairline pb-6 text-center">
@@ -76,6 +84,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </div>
       </section>
 
+      <PopularThisWeek books={popular} className="mt-8" />
+
       <section aria-labelledby="home-feed-heading" className="mx-auto mt-6 max-w-2xl">
         <h2 id="home-feed-heading" className="micro-label text-ink-muted">
           {viewer !== null ? "From your circle" : "Recent activity"}
@@ -105,6 +115,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </div>
         ) : null}
       </section>
+
+      {ticker !== null && ticker.events.length > 0 ? (
+        <ActivityTicker events={ticker.events} className="mt-10 border-t border-hairline pt-5" />
+      ) : null}
     </main>
   );
 }
