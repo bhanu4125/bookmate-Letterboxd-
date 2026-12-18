@@ -129,7 +129,7 @@
 | #062 | Popular This Week carousel and activity ticker | `feat/pr-062-popular-carousel` | ✅ Done |
 | #063 | Notification model and NotificationDrawer | `feat/pr-063-notifications` | ✅ Done |
 | #064 | TasteMatchCalculator service | `feat/pr-064-taste-match` | ✅ Done |
-| #065 | Members page with featured reviewers leaderboard | `feat/pr-065-members-page` | ⬜ Pending |
+| #065 | Members page with featured reviewers leaderboard | `feat/pr-065-members-page` | ✅ Done |
 | #066 | Network page (followers, following, compatibility) | `feat/pr-066-network-page` | ⬜ Pending |
 | #067 | TasteMatchBadge and social proof components | `feat/pr-067-taste-badge` | ⬜ Pending |
 
