@@ -11,6 +11,7 @@ import type {
   FavoriteBookEntry,
   SettingsSnapshot,
 } from "@/lib/services/settingsService";
+import { AvatarUploader } from "./AvatarUploader";
 import { FavoriteFourPicker } from "./FavoriteFourPicker";
 import { PrivacyExportPanel } from "./PrivacyExportPanel";
 
@@ -81,6 +82,13 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
 
   return (
     <>
+      <div className="mt-6">
+        <AvatarUploader
+          username={initialSettings.username}
+          initialImage={initialSettings.image}
+        />
+      </div>
+
       <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-8">
         <section className="space-y-4 rounded border border-hairline bg-surface p-6">
           <h2 className="font-display text-lg font-semibold text-ink">
