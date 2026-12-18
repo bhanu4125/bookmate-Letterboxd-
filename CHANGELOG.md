@@ -127,4 +127,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #073** — Profile settings and Favorite 4 picker: `GET/PATCH /api/settings/profile`, Zod profile settings validator, `settingsService` with Favorite 4 slot normalization/reordering, and `/settings` UI with bio, genre chips, and live book-search Favorite 4 picker.
 
+- **PR #074** — Privacy settings and CSV export: `PATCH /api/settings/privacy`, RFC-4180 `csvExport` serializer with formula-injection neutralization, `GET /api/export/csv` attachment endpoint, and `PrivacyExportPanel` in `/settings`.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
