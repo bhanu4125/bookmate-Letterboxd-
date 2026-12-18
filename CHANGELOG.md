@@ -78,4 +78,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #049** — Profile diary page (/[username]/diary) with chronological DiaryTable, profile sub-navigation, ?year= filtering and year pills, username validation with honest 404s (empty diary when no database), and a diary data service with year-param/link helpers.
 
+- **PR #050** — List model with ordered entries: ReadingList schema (unique slug, visibility, entry snapshots with notes, clone lineage, counters), list service (slug de-collision, owner-gated CRUD, duplicate-entry 409, full-permutation reorder, private-list hiding, completion %), list validators, and slugifyTitle.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

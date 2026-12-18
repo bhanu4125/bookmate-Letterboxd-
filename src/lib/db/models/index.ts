@@ -21,3 +21,9 @@ export type {
   ActivityEventType,
   PublicActivityEvent,
 } from "./activityEvent";
+export { ReadingList, readingListSchema, toPublicReadingList } from "./readingList";
+export type {
+  PublicListEntry,
+  PublicReadingList,
+  ReadingListDocument,
+} from "./readingList";
