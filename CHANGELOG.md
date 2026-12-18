@@ -111,4 +111,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #065** — Members page with featured reviewers leaderboard: member summaries joining users, review aggregates, and follow counts; pure ranking by likes/reviews/followers/books-read with metric tabs; featured reviewers rail (review authors only); /members page with FollowButtons for signed-in viewers and an honest empty state.
 
+- **PR #066** — Network page (followers, following, compatibility): /[username]/network with tabbed follower/following lists, FollowButtons for the viewer, and the viewer's TasteMatch against the profile owner computed from both diaries; backed by a network data service with honest 404/empty handling.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
