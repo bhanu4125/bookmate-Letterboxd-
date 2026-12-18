@@ -58,3 +58,11 @@ export const updateEntrySchema = z.object({
 });
 
 export type UpdateEntryInput = z.infer<typeof updateEntrySchema>;
+
+/** `POST /api/lists/[slug]/clone` body (all optional). */
+export const cloneListSchema = z.object({
+  title: z.string().trim().min(1).max(200).optional(),
+  visibility: z.enum(["public", "private"]).optional(),
+});
+
+export type CloneListInput = z.infer<typeof cloneListSchema>;
