@@ -95,4 +95,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #057** — User lists page (/[username]/lists) with Created/Liked tabs (private lists owner-only), toggleListLike in the like service, patch/put/delete JSON client helpers, ListEditorClient (metadata form, add-by-search with Google-only handling, builder callbacks), and /list/new + /list/[slug]/edit builder pages. **Phase 6 complete.**
 
+- **PR #058** — Follow model, FollowButton, and follow API: directed Follow edges with unique pair guard and self-follow rejection, toggle service emitting user-followed activity events with live counts, optimistic FollowButton with rollback, and POST /api/members/[username]/follow.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

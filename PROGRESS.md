@@ -22,7 +22,7 @@
 | 4 | #030–#039 | Book Catalog & Detail UI | ✅ Complete |
 | 5 | #040–#049 | Logging, Reviews & Diary | ✅ Complete |
 | 6 | #050–#057 | Lists | ✅ Complete |
-| 7 | #058–#067 | Social Graph & Activity | ⬜ Not started |
+| 7 | #058–#067 | Social Graph & Activity | 🔄 In progress |
 | 8 | #068–#075 | Profiles & Settings | ⬜ Not started |
 | 9 | #076–#083 | Stats & Analytics | ⬜ Not started |
 | 10 | #084–#091 | Import & Challenges | ⬜ Not started |
@@ -122,7 +122,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #058 | Follow model, FollowButton, and follow API | `feat/pr-058-follow-system` | ⬜ Pending |
+| #058 | Follow model, FollowButton, and follow API | `feat/pr-058-follow-system` | ✅ Done |
 | #059 | Activity feed model and aggregation service | `feat/pr-059-activity-feed` | ⬜ Pending |
 | #060 | ActivityFeedItem components | `feat/pr-060-activity-item` | ⬜ Pending |
 | #061 | Home feed page with personalized timeline | `feat/pr-061-home-feed` | ⬜ Pending |
@@ -260,3 +260,4 @@
 | 2026-12-18 | PR #054 merged: AnnotatedListView editorial rows with pull-quote notes, coverage stats, wired into list detail ?view=annotated. |
 | 2026-12-18 | PR #055 merged: ListBuilder drag-and-drop + keyboard reorder and lists API. |
 | 2026-12-18 | PR #056 merged: CloneListModal, clone service, and clone API wired into list detail. |
+| 2026-12-18 | PR #058 merged: Follow model/service, optimistic FollowButton, and follow toggle API. |

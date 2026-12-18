@@ -27,3 +27,5 @@ export type {
   PublicReadingList,
   ReadingListDocument,
 } from "./readingList";
+export { Follow, followSchema, toPublicFollow } from "./follow";
+export type { FollowDocument, PublicFollow } from "./follow";
