@@ -178,3 +178,9 @@ export const booksApiRateLimiter = new InMemoryRateLimiter({
   limit: 120,
   windowMs: 60_000,
 });
+
+/** Diary writes/reads: 60 requests/minute per member. */
+export const logsRateLimiter = new InMemoryRateLimiter({
+  limit: 60,
+  windowMs: 60_000,
+});
