@@ -131,4 +131,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #075** — Avatar upload and profile media handling: magic-byte image validation (`JPEG`/`PNG`/`WebP`, 2 MB cap), `POST/DELETE /api/settings/avatar`, and `AvatarUploader` wired into `/settings`. **Phase 8 complete.**
 
+#### Phase 9 — Stats & Analytics (#076–#083)
+- **PR #076** — Reading statistics service (`statsService`): pure reducers for histograms, medians, monthly/daily activity, decade/genre/author breakdowns, year filtering, and `showStats` privacy enforcement. **Phase 9 started.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

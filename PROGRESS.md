@@ -24,7 +24,7 @@
 | 6 | #050–#057 | Lists | ✅ Complete |
 | 7 | #058–#067 | Social Graph & Activity | ✅ Complete |
 | 8 | #068–#075 | Profiles & Settings | ✅ Complete |
-| 9 | #076–#083 | Stats & Analytics | ⬜ Not started |
+| 9 | #076–#083 | Stats & Analytics | 🔄 In progress |
 | 10 | #084–#091 | Import & Challenges | ⬜ Not started |
 | 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
 | 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
@@ -150,7 +150,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #076 | Reading statistics service (aggregations) | `feat/pr-076-stats-service` | ⬜ Pending |
+| #076 | Reading statistics service (aggregations) | `feat/pr-076-stats-service` | ✅ Done |
 | #077 | ReadingHeatmap component (calendar heatmap) | `feat/pr-077-heatmap` | ⬜ Pending |
 | #078 | GenreBreakdownChart component | `feat/pr-078-genre-chart` | ⬜ Pending |
 | #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ⬜ Pending |
@@ -265,3 +265,4 @@
 | 2026-12-18 | PR #073 merged: Settings page (`/settings`), Favorite 4 picker, and `GET/PATCH /api/settings/profile`. |
 | 2026-12-18 | PR #074 merged: Privacy switches (`PATCH /api/settings/privacy`) and RFC-4180 CSV diary export (`GET /api/export/csv`). |
 | 2026-12-18 | PR #075 merged: Avatar magic-byte media validation, `/api/settings/avatar` upload/clear, and `AvatarUploader`. **Phase 8 complete.** |
+| 2026-12-18 | PR #076 merged: Reading statistics aggregation service (`statsService`) with pure reducers and `showStats` privacy gating. **Phase 9 started.** |
