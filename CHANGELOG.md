@@ -109,4 +109,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #064** — TasteMatchCalculator service: pure comparison blending rating agreement (mean absolute difference) with Pearson correlation over common books, minimum-overlap gating (null score, never fake precision), tier labels from Different shelves to Kindred spirits, shared-likes counting, genre Jaccard overlap, and a store-backed calculator over reading logs.
 
+- **PR #065** — Members page with featured reviewers leaderboard: member summaries joining users, review aggregates, and follow counts; pure ranking by likes/reviews/followers/books-read with metric tabs; featured reviewers rail (review authors only); /members page with FollowButtons for signed-in viewers and an honest empty state.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
