@@ -68,4 +68,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #044** — ReviewEditor with spoiler flag, live word/reading-time/character counters, and pure draft validation; extracts client-safe text helpers (countWords, readingTimeMinutes, charProgress, truncateAtWord) into lib/utils/text shared by the Review model.
 
+- **PR #045** — ReviewCard and SpoilerShield: blurred spoiler treatment with teaser + Reveal button and aria-hidden hidden text, serif paragraph rendering, author/stars/heart byline, tag chips to /tag/[tag], like/comment counters, and compact rail mode.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
