@@ -119,4 +119,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #069** — Four Favorites pinned grid: four-slot poster quartet with OL cover resolution, dashed empty slots (owner pin prompts to settings, quiet for visitors), completion counter, and normalize/pad helpers; wired into the profile page under the header.
 
+- **PR #070** — Profile books library page with sort/filter: /[username]/books collapsing diary logs to one row per work (latest rating, best rating, read counts) with recent/title/rating/year sorting, minimum-rating filter tabs, text search filtering, and a library data service.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
