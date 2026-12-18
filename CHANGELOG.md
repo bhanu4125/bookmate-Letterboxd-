@@ -123,4 +123,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #071** — Profile reviews page: /[username]/reviews rendering ReviewCards (spoiler-shielded) with recent/most-liked sorting, honoring the showReviews privacy switch (owner always sees their own), backed by a profile-reviews data service.
 
+- **PR #072** — Watchlist (Want-to-Read) shelf: `WatchlistItem` Mongoose model and store, Zod validators, `GET/POST/DELETE /api/watchlist` and `POST /api/watchlist/toggle`, and `/[username]/watchlist` sortable/searchable shelf with owner remove actions and privacy gating.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

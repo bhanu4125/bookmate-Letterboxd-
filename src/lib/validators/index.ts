@@ -79,3 +79,16 @@ export type {
   UpdateEntryInput,
   CloneListInput,
 } from "./lists";
+
+export {
+  watchlistPrioritySchema,
+  watchlistAddSchema,
+  watchlistToggleSchema,
+  watchlistRemoveSchema,
+  watchlistQuerySchema,
+} from "./watchlist";
+export type {
+  WatchlistAddInput,
+  WatchlistToggleInput,
+  WatchlistQuery,
+} from "./watchlist";
