@@ -60,3 +60,20 @@ export type {
   CreateCommentInput,
   UpdateCommentInput,
 } from "./reviews";
+
+export {
+  createListSchema,
+  updateListSchema,
+  listEntryInputSchema,
+  addEntrySchema,
+  reorderEntriesSchema,
+  updateEntrySchema,
+} from "./lists";
+export type {
+  CreateListInput,
+  UpdateListInput,
+  ListEntryInput,
+  AddEntryInput,
+  ReorderEntriesInput,
+  UpdateEntryInput,
+} from "./lists";
