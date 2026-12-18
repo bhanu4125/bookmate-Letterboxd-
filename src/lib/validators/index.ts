@@ -50,9 +50,13 @@ export {
   createReviewSchema,
   updateReviewSchema,
   reviewListQuerySchema,
+  createCommentSchema,
+  updateCommentSchema,
 } from "./reviews";
 export type {
   CreateReviewInput,
   UpdateReviewInput,
   ReviewListQuery,
+  CreateCommentInput,
+  UpdateCommentInput,
 } from "./reviews";

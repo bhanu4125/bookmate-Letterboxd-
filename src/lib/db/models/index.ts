@@ -11,3 +11,5 @@ export { ReadingLog, readingLogSchema, toPublicReadingLog } from "./readingLog";
 export type { PublicReadingLog, ReadingLogDocument } from "./readingLog";
 export { Review, reviewSchema, toPublicReview } from "./review";
 export type { PublicReview, ReviewDocument } from "./review";
+export { Comment, commentSchema, toPublicComment } from "./comment";
+export type { CommentDocument, PublicComment } from "./comment";

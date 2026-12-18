@@ -37,3 +37,18 @@ export const reviewListQuerySchema = z.object({
 });
 
 export type ReviewListQuery = z.infer<typeof reviewListQuerySchema>;
+
+/** `POST /api/reviews/[id]/comments` body. */
+export const createCommentSchema = z.object({
+  body: z.string().trim().min(1, "Comment text is required").max(2000),
+  parentId: z.string().min(1).max(64).nullable().default(null),
+});
+
+export type CreateCommentInput = z.infer<typeof createCommentSchema>;
+
+/** `PATCH /api/reviews/[id]/comments/[commentId]` body. */
+export const updateCommentSchema = z.object({
+  body: z.string().trim().min(1, "Comment text is required").max(2000),
+});
+
+export type UpdateCommentInput = z.infer<typeof updateCommentSchema>;
