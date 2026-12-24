@@ -68,6 +68,29 @@ export interface FeedOptions {
   includeSelf?: boolean;
 }
 
+/** Feed filter categories for the home timeline. */
+export type FeedFilterType = "all" | "logs" | "reviews" | "lists";
+
+/** Filters feed events by high-level activity category. */
+export function filterActivityEvents(
+  events: readonly PublicActivityEvent[],
+  filter: FeedFilterType,
+): PublicActivityEvent[] {
+  if (filter === "all") return [...events];
+  if (filter === "logs") {
+    return events.filter((event) => event.type === "book-logged");
+  }
+  if (filter === "reviews") {
+    return events.filter(
+      (event) =>
+        event.type === "review-created" ||
+        event.type === "review-liked" ||
+        event.type === "comment-created",
+    );
+  }
+  return events.filter((event) => event.type === "list-created");
+}
+
 /** Merges event streams: deduped by id, newest first. */
 export function mergeFeedEvents(
   streams: readonly (readonly PublicActivityEvent[])[],

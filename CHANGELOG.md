@@ -23,6 +23,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #114** — User mute & block controls: `blockMuteService` (`UserRelation` persistence, self-action guard, `filterBlockedAuthors`) and `POST/DELETE /api/members/[username]/mute`.
 
+- **PR #115** — Activity feed filters: `FeedFilterType` and `filterActivityEvents` in `feedService`, plus `FeedFilterTabs` UI component.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
