@@ -44,8 +44,9 @@ vi.mock("@/lib/services/statsService", async (importOriginal) => {
   };
 });
 
-import { GET, memberStatsCacheKey } from "@/app/api/members/[username]/stats/route";
+import { GET } from "@/app/api/members/[username]/stats/route";
 import { bookCache } from "@/lib/cache";
+import { memberStatsCacheKey } from "@/lib/services/statsService";
 
 describe("GET /api/members/[username]/stats", () => {
   beforeEach(async () => {

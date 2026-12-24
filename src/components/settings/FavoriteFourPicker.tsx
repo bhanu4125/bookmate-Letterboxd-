@@ -8,7 +8,7 @@ import { MAX_FAVORITE_BOOKS } from "@/lib/catalog/starterShelf";
 import {
   moveFavoriteSlot,
   type FavoriteBookEntry,
-} from "@/lib/services/settingsService";
+} from "@/lib/services/settingsTypes";
 import { coverUrl } from "@/lib/utils/coverUrl";
 
 export interface FavoriteFourPickerProps {

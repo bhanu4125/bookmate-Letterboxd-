@@ -13,6 +13,7 @@ import {
 import { isValidDiaryUsername } from "@/lib/services/diaryService";
 import {
   getMemberReadingStats,
+  memberStatsCacheKey,
   parseStatsYear,
   type MemberStatsResult,
 } from "@/lib/services/statsService";
@@ -21,10 +22,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const STATS_TTL_MS = 5 * 60 * 1000;
-
-export function memberStatsCacheKey(username: string, year: number | null): string {
-  return `member-stats:${username.toLowerCase()}:${year ?? "all"}`;
-}
 
 export const GET = handleApi(
   async (

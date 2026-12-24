@@ -1,43 +1,22 @@
 import { ApiError } from "@/lib/api";
 import { MAX_GENRES } from "@/lib/catalog/genres";
-import { MAX_FAVORITE_BOOKS } from "@/lib/catalog/starterShelf";
 import { isDatabaseConfigured } from "@/lib/db/config";
 import { connectDatabase } from "@/lib/db/connection";
 import { User, toPublicUser, type PublicUser } from "@/lib/db/models/user";
+import {
+  moveFavoriteSlot,
+  normalizeFavoriteBooks,
+  type FavoriteBookEntry,
+  type SettingsSnapshot,
+  type UserPrivacySettings,
+} from "@/lib/services/settingsTypes";
 import type {
   UpdatePrivacySettingsInput,
   UpdateProfileSettingsInput,
 } from "@/lib/validators/settings";
 
-/**
- * Profile & account settings service.
- */
-
-export interface FavoriteBookEntry {
-  workId: string;
-  title: string;
-  author: string;
-  coverId: number | null;
-}
-
-export interface UserPrivacySettings {
-  isPrivate: boolean;
-  showDiary: boolean;
-  showStats: boolean;
-  showReviews: boolean;
-  showNetwork: boolean;
-}
-
-export interface SettingsSnapshot {
-  id: string;
-  username: string;
-  name: string;
-  bio: string;
-  image: string | null;
-  favoriteGenres: string[];
-  favoriteBooks: FavoriteBookEntry[];
-  privacy: UserPrivacySettings;
-}
+export { moveFavoriteSlot, normalizeFavoriteBooks };
+export type { FavoriteBookEntry, SettingsSnapshot, UserPrivacySettings };
 
 export interface SettingsStore {
   getByUserId(userId: string): Promise<SettingsSnapshot | null>;
@@ -53,50 +32,6 @@ export interface SettingsStore {
     userId: string,
     imageUrl: string | null,
   ): Promise<SettingsSnapshot | null>;
-}
-
-/** Deduplicates Favorite 4 entries by `workId` and caps at 4. */
-export function normalizeFavoriteBooks(
-  books: readonly FavoriteBookEntry[],
-): FavoriteBookEntry[] {
-  const seen = new Set<string>();
-  const out: FavoriteBookEntry[] = [];
-  for (const book of books) {
-    const workId = book.workId.trim();
-    if (!workId || seen.has(workId)) continue;
-    seen.add(workId);
-    out.push({
-      workId,
-      title: book.title.trim().slice(0, 300),
-      author: book.author.trim().slice(0, 200),
-      coverId: book.coverId ?? null,
-    });
-    if (out.length >= MAX_FAVORITE_BOOKS) break;
-  }
-  return out;
-}
-
-/** Reorders a Favorite 4 slot cleanly without mutating the source array. */
-export function moveFavoriteSlot<T>(
-  items: readonly T[],
-  fromIndex: number,
-  toIndex: number,
-): T[] {
-  if (
-    fromIndex < 0 ||
-    toIndex < 0 ||
-    fromIndex >= items.length ||
-    toIndex >= items.length ||
-    fromIndex === toIndex
-  ) {
-    return [...items];
-  }
-  const copy = [...items];
-  const [moved] = copy.splice(fromIndex, 1);
-  if (moved !== undefined) {
-    copy.splice(toIndex, 0, moved);
-  }
-  return copy;
 }
 
 function toSnapshot(user: PublicUser): SettingsSnapshot {

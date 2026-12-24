@@ -320,3 +320,11 @@ export function statsYearLinks(
   }
   return links;
 }
+
+/** Deterministic cache key for member reading stats. */
+export function memberStatsCacheKey(
+  username: string,
+  year: number | null,
+): string {
+  return `member-stats:${username.toLowerCase()}:${year ?? "all"}`;
+}
