@@ -25,7 +25,7 @@
 | 7 | #058–#067 | Social Graph & Activity | ✅ Complete |
 | 8 | #068–#075 | Profiles & Settings | ✅ Complete |
 | 9 | #076–#083 | Stats & Analytics | ✅ Complete |
-| 10 | #084–#091 | Import & Challenges | ⬜ Not started |
+| 10 | #084–#091 | Import & Challenges | 🔄 In progress |
 | 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
 | 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
 
@@ -163,7 +163,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #084 | CsvDropzone upload component | `feat/pr-084-csv-dropzone` | ⬜ Pending |
+| #084 | CsvDropzone upload component | `feat/pr-084-csv-dropzone` | ✅ Done |
 | #085 | CSV parser service and ColumnMapper | `feat/pr-085-csv-parser` | ⬜ Pending |
 | #086 | Goodreads CSV import mapping | `feat/pr-086-goodreads-import` | ⬜ Pending |
 | #087 | StoryGraph CSV import mapping | `feat/pr-087-storygraph-import` | ⬜ Pending |
@@ -273,3 +273,4 @@
 | 2026-12-18 | PR #081 merged: `/[username]/stats` analytics page, year-filter links, and loading skeleton. |
 | 2026-12-18 | PR #082 merged: `PersonalRatingStats` and `TopAuthorsWidget` wired into `/[username]/stats`. |
 | 2026-12-18 | PR #083 merged: Cached `GET /api/members/[username]/stats` endpoint with privacy gating. **Phase 9 complete.** |
+| 2026-12-18 | PR #084 merged: `CsvDropzone` upload component with file/size validation. **Phase 10 started.** |
