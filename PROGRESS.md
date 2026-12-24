@@ -181,7 +181,7 @@
 | #094 | Dynamic OG image routes for books and lists | `feat/pr-094-og-images` | ✅ Done |
 | #095 | SEO: sitemap, robots, and structured data | `feat/pr-095-seo` | ✅ Done |
 | #096 | Infinite scroll and pagination hooks | `feat/pr-096-infinite-scroll` | ✅ Done |
-| #097 | Accessibility pass (focus, ARIA, keyboard) | `feat/pr-097-a11y` | ⬜ Pending |
+| #097 | Accessibility pass (focus, ARIA, keyboard) | `feat/pr-097-a11y` | ✅ Done |
 | #098 | Framer Motion micro-interaction polish (150ms) | `feat/pr-098-motion-polish` | ⬜ Pending |
 | #099 | Empty states, error boundaries, and toasts | `feat/pr-099-error-states` | ⬜ Pending |
 
@@ -286,3 +286,4 @@
 | 2026-12-18 | PR #094 merged: Dynamic `ImageResponse` OG card routes for `/api/og/book/[workId]` and `/api/og/list/[slug]`. |
 | 2026-12-18 | PR #095 merged: `sitemap.ts`, `robots.ts`, and script-safe JSON-LD structured data helpers. |
 | 2026-12-18 | PR #096 merged: `useInfiniteCursor` hook and `InfiniteScrollSentinel` component. |
+| 2026-12-18 | PR #097 merged: `SkipLink`, `#main-content` target, and global `:focus-visible` outlines. |
