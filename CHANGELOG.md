@@ -155,4 +155,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #086** — Goodreads CSV import mapping: shared `NormalizedImportRow` types and `mapGoodreadsRows` handling Excel-wrapped ISBNs, `YYYY/MM/DD` dates, zero-ratings, shelves, tags, and re-reads.
 
+- **PR #087** — StoryGraph CSV import mapping: `mapStoryGraphRows` and `roundStoryGraphRating` converting quarter-star ratings, `Contains Spoilers` flags, moods/tags, and `ISBN/UID` fields.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
