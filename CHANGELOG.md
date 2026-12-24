@@ -19,6 +19,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #112** — Buddy read schedules & milestone discussions: `buddyReadService` checkpoint gating and `BuddyReadBoard` spoiler-protected discussion UI.
 
+- **PR #113** — Moderation & content reporting: `ContentReport` model, `reportService` duplicate-report guard and status transitions, `POST /api/reports`, and `ReportContentModal`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
