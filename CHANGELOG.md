@@ -21,6 +21,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #113** — Moderation & content reporting: `ContentReport` model, `reportService` duplicate-report guard and status transitions, `POST /api/reports`, and `ReportContentModal`.
 
+- **PR #114** — User mute & block controls: `blockMuteService` (`UserRelation` persistence, self-action guard, `filterBlockedAuthors`) and `POST/DELETE /api/members/[username]/mute`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
