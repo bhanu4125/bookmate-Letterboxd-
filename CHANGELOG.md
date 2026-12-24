@@ -187,4 +187,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #101** — Service integration tests: added `src/tests/integration/services-flow.test.ts` testing full CSV import → diary/stats/challenges/recommendations and `TasteMatchCalculator` compatibility flows.
 
+- **PR #102** — API route tests: added `src/tests/api/route-envelopes.test.ts` verifying 401 auth guards, malformed JSON 400s, and Zod validation envelopes across protected write endpoints.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
