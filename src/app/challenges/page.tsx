@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 
+import { BingoBoardClient } from "@/components/challenges/BingoBoardClient";
 import { ChallengeGoalClient } from "@/components/challenges/ChallengeGoalClient";
 import { requireSession } from "@/lib/auth/guards";
 import { toSessionUser } from "@/lib/auth/sessionUser";
+import {
+  createDefaultBingoSquares,
+  detectBingoLines,
+  getBingoBoard,
+} from "@/lib/services/bingoService";
 import { getChallengeSummary } from "@/lib/services/challengeService";
 import { parseStatsYear } from "@/lib/services/statsService";
 
@@ -25,9 +31,24 @@ export default async function ChallengesPage({
   const year =
     parseStatsYear(searchParams?.year) ?? new Date().getUTCFullYear();
 
-  const summary = user
-    ? await getChallengeSummary(user.id, year)
-    : { challenge: null, progress: null, completedBooksInYear: 0 };
+  const [summary, bingo] = user
+    ? await Promise.all([
+        getChallengeSummary(user.id, year),
+        getBingoBoard(user.id, year),
+      ])
+    : [
+        { challenge: null, progress: null, completedBooksInYear: 0 },
+        {
+          board: {
+            id: `local-${year}`,
+            userId: "",
+            year,
+            size: 5 as const,
+            squares: createDefaultBingoSquares(5),
+          },
+          status: detectBingoLines([], 5),
+        },
+      ];
 
   return (
     <main className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8">
@@ -46,6 +67,11 @@ export default async function ChallengesPage({
         initialChallenge={summary.challenge}
         initialProgress={summary.progress}
         completedBooksInYear={summary.completedBooksInYear}
+      />
+
+      <BingoBoardClient
+        initialBoard={bingo.board}
+        initialStatus={bingo.status}
       />
     </main>
   );
