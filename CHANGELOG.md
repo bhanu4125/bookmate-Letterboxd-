@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
 - **PR #106** — Author directory & `/author/[slug]` page: `authorService` bibliography grouping, reader completion tracking, and `/author/[slug]` SSR page.
 
 - **PR #107** — Book series reading-order tracker: `seriesService` (`SERIES_CATALOG`, `getSeriesProgress`) and `/series/[slug]` progress page.
@@ -30,6 +32,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #117** — Full reading archive export: `bundleExport` JSON/Markdown archive generator stripping sensitive credentials and `GET /api/export/bundle`.
 
 - **PR #118** — Custom bookshelves: `CustomShelf` Mongoose model, `customShelfService` with slug de-collision and book membership, plus `GET/POST /api/shelves`.
+
+- **PR #119** — Health check, structured logging & CI: redacting JSON `logger`, `GET /api/health` readiness endpoint, and `.github/workflows/ci.yml` pipeline.
 
 ## [1.0.0] - 2026-12-18
 
