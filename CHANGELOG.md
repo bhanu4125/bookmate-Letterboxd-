@@ -9,6 +9,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #107** — Book series reading-order tracker: `seriesService` (`SERIES_CATALOG`, `getSeriesProgress`) and `/series/[slug]` progress page.
 
+- **PR #108** — Tag directory & `/tag/[tag]` browse page: `tagService`, `GET /api/tags/[tag]`, and `/tag/[tag]` SSR page activating `ReviewCard` tag links.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
