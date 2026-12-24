@@ -161,4 +161,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #089** — Import API route with dry-run and commit: Zod import schema, batch `runLibraryImport` deduplicating against logs/watchlist and attaching reviews, and `POST /api/import`.
 
+- **PR #090** — Reading challenges model and goals page: `ReadingChallenge` Mongoose model and store, calendar pacing calculator (`computeChallengeProgress`), `GET/POST /api/challenges`, and protected `/challenges` page.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
