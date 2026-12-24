@@ -13,6 +13,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #109** — Curated editorial collections: `editorialCollections` catalog groupings (`Essential Science Fiction`, `Timeless Classics`, `Page-Turning Mysteries & Thrillers`) and `EditorialCollectionsBanner`.
 
+- **PR #110** — Reading quotes & favorite passages: `BookQuote` Mongoose model, `quoteService`, `GET/POST /api/books/[workId]/quotes`, and `BookQuoteCard` component.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
