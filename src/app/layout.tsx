@@ -8,6 +8,7 @@ import { AppProviders } from "@/components/layout/AppProviders";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SearchShortcut } from "@/components/layout/SearchShortcut";
+import { SkipLink } from "@/components/layout/SkipLink";
 
 export const metadata: Metadata = {
   title: {
@@ -24,10 +25,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables}>
       <body className="flex min-h-screen flex-col bg-canvas antialiased">
+        <SkipLink />
         <ToastProvider>
           <AppProviders>
             <Navbar />
-            <div className="flex flex-1 flex-col">{children}</div>
+            <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+              {children}
+            </div>
             <Footer />
             <SearchShortcut />
           </AppProviders>
