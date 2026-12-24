@@ -17,6 +17,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #111** — Book clubs & directory: `BookClub` model, `clubService` (slug de-collision, membership toggles), `GET/POST /api/clubs`, and `/clubs` directory page.
 
+- **PR #112** — Buddy read schedules & milestone discussions: `buddyReadService` checkpoint gating and `BuddyReadBoard` spoiler-protected discussion UI.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
