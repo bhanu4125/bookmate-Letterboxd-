@@ -15,6 +15,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #110** — Reading quotes & favorite passages: `BookQuote` Mongoose model, `quoteService`, `GET/POST /api/books/[workId]/quotes`, and `BookQuoteCard` component.
 
+- **PR #111** — Book clubs & directory: `BookClub` model, `clubService` (slug de-collision, membership toggles), `GET/POST /api/clubs`, and `/clubs` directory page.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
