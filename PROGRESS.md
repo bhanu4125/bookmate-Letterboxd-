@@ -192,7 +192,7 @@
 | #100 | Unit tests for utils and validators (Vitest) | `feat/pr-100-unit-tests` | ✅ Done |
 | #101 | Integration tests for services (BookAggregator, TasteMatch) | `feat/pr-101-service-tests` | ✅ Done |
 | #102 | API route tests with mocked Mongo | `feat/pr-102-api-tests` | ✅ Done |
-| #103 | Rate limiting, security headers, and env hardening | `feat/pr-103-security` | ⬜ Pending |
+| #103 | Rate limiting, security headers, and env hardening | `feat/pr-103-security` | ✅ Done |
 | #104 | Performance: caching, bundle, and image optimization | `feat/pr-104-performance` | ⬜ Pending |
 | #105 | Final release hardening: CHANGELOG, docs, and build verification | `feat/pr-105-release` | ⬜ Pending |
 
@@ -292,3 +292,4 @@
 | 2026-12-18 | PR #100 merged: Expanded Vitest unit test coverage for common validators and text utilities. **Phase 12 started.** |
 | 2026-12-18 | PR #101 merged: End-to-end cross-service integration tests (Import → Stats → Challenges → Recs → TasteMatch). |
 | 2026-12-18 | PR #102 merged: API route envelope, 401 auth guard, and malformed payload tests. |
+| 2026-12-18 | PR #103 merged: Security headers in `next.config.mjs`, runtime env validator, and secret redaction. |
