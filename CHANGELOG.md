@@ -138,4 +138,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #078** — `GenreBreakdownChart` component: proportional genre/tag distribution bars with `rollupGenres` tail-bucket aggregation and average rating annotations.
 
+- **PR #079** — `DecadeBarChart` and `PageCountChart` components: publication-decade vertical histogram (with orange peak highlight), monthly reading pace sparkbars, and `bucketPageLengths` helper.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
