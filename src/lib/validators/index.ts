@@ -102,3 +102,6 @@ export type {
   UpdateProfileSettingsInput,
   UpdatePrivacySettingsInput,
 } from "./settings";
+
+export { importRowSchema, importRequestSchema } from "./import";
+export type { ImportRequestInput } from "./import";
