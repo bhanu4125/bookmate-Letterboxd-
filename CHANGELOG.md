@@ -182,4 +182,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #099** — Empty states and error boundaries: shared `EmptyState` component, root `error.tsx` (stack-safe recovery UI), and `not-found.tsx`. **Phase 11 complete.**
 
+#### Phase 12 — Testing, Performance & Release (#100–#105)
+- **PR #100** — Unit tests for utils and validators: added `src/tests/unit/validators-and-utils.test.ts` covering Zod common primitives, error formatting, word counting, reading time, and truncation. **Phase 12 started.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

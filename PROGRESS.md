@@ -27,7 +27,7 @@
 | 9 | #076–#083 | Stats & Analytics | ✅ Complete |
 | 10 | #084–#091 | Import & Challenges | ✅ Complete |
 | 11 | #092–#099 | Discovery, SEO & Polish | ✅ Complete |
-| 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
+| 12 | #100–#105 | Testing, Performance & Release | 🔄 In progress |
 
 ---
 
@@ -189,7 +189,7 @@
 
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
-| #100 | Unit tests for utils and validators (Vitest) | `feat/pr-100-unit-tests` | ⬜ Pending |
+| #100 | Unit tests for utils and validators (Vitest) | `feat/pr-100-unit-tests` | ✅ Done |
 | #101 | Integration tests for services (BookAggregator, TasteMatch) | `feat/pr-101-service-tests` | ⬜ Pending |
 | #102 | API route tests with mocked Mongo | `feat/pr-102-api-tests` | ⬜ Pending |
 | #103 | Rate limiting, security headers, and env hardening | `feat/pr-103-security` | ⬜ Pending |
@@ -289,3 +289,4 @@
 | 2026-12-18 | PR #097 merged: `SkipLink`, `#main-content` target, and global `:focus-visible` outlines. |
 | 2026-12-18 | PR #098 merged: Centralized 150ms motion presets and `MotionConfig reducedMotion="user"`. |
 | 2026-12-18 | PR #099 merged: Shared `EmptyState`, root `error.tsx`, and `not-found.tsx` boundaries. **Phase 11 complete.** |
+| 2026-12-18 | PR #100 merged: Expanded Vitest unit test coverage for common validators and text utilities. **Phase 12 started.** |
