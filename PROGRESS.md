@@ -155,7 +155,7 @@
 | #078 | GenreBreakdownChart component | `feat/pr-078-genre-chart` | ✅ Done |
 | #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ✅ Done |
 | #080 | YearInReviewCard component | `feat/pr-080-year-in-review` | ✅ Done |
-| #081 | Stats page: All-Time Reading Analytics | `feat/pr-081-stats-page` | ⬜ Pending |
+| #081 | Stats page: All-Time Reading Analytics | `feat/pr-081-stats-page` | ✅ Done |
 | #082 | Ratings distribution and author stats widgets | `feat/pr-082-author-stats` | ⬜ Pending |
 | #083 | Stats API routes and caching | `feat/pr-083-stats-api` | ⬜ Pending |
 
@@ -270,3 +270,4 @@
 | 2026-12-18 | PR #078 merged: `GenreBreakdownChart` with percentage rollup and empty state. |
 | 2026-12-18 | PR #079 merged: `DecadeBarChart` and `PageCountChart` analytics widgets. |
 | 2026-12-18 | PR #080 merged: `YearInReviewCard` editorial reading summary component. |
+| 2026-12-18 | PR #081 merged: `/[username]/stats` analytics page, year-filter links, and loading skeleton. |
