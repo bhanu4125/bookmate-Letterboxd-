@@ -167,7 +167,7 @@
 | #085 | CSV parser service and ColumnMapper | `feat/pr-085-csv-parser` | ✅ Done |
 | #086 | Goodreads CSV import mapping | `feat/pr-086-goodreads-import` | ✅ Done |
 | #087 | StoryGraph CSV import mapping | `feat/pr-087-storygraph-import` | ✅ Done |
-| #088 | Import wizard UI with progress tracker | `feat/pr-088-import-wizard` | ⬜ Pending |
+| #088 | Import wizard UI with progress tracker | `feat/pr-088-import-wizard` | ✅ Done |
 | #089 | Import API route with dry-run and commit | `feat/pr-089-import-api` | ⬜ Pending |
 | #090 | Reading challenges model and goals page | `feat/pr-090-challenges` | ⬜ Pending |
 | #091 | Bingo challenge builder and progress tracking | `feat/pr-091-bingo` | ⬜ Pending |
@@ -277,3 +277,4 @@
 | 2026-12-18 | PR #085 merged: RFC-4180 `csvParser` service, header auto-mapping, and `ColumnMapper` UI. |
 | 2026-12-18 | PR #086 merged: Goodreads CSV import mapper with Excel ISBN unwrapping and shelf routing. |
 | 2026-12-18 | PR #087 merged: StoryGraph CSV import mapper with quarter-star rounding and spoiler flags. |
+| 2026-12-18 | PR #088 merged: `ImportWizard`, `ImportProgressTracker`, custom CSV mapper, and `/import` page. |
