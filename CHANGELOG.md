@@ -140,4 +140,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #079** — `DecadeBarChart` and `PageCountChart` components: publication-decade vertical histogram (with orange peak highlight), monthly reading pace sparkbars, and `bucketPageLengths` helper.
 
+- **PR #080** — `YearInReviewCard` component: editorial summary card with headline counters, top tag, first/latest reads, and highest-rated poster spotlight.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
