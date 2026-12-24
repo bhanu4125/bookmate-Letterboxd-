@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { DecadeBarChart } from "@/components/stats/DecadeBarChart";
 import { GenreBreakdownChart } from "@/components/stats/GenreBreakdownChart";
 import { PageCountChart } from "@/components/stats/PageCountChart";
+import { PersonalRatingStats } from "@/components/stats/PersonalRatingStats";
 import { ReadingHeatmap } from "@/components/stats/ReadingHeatmap";
+import { TopAuthorsWidget } from "@/components/stats/TopAuthorsWidget";
 import { YearInReviewCard } from "@/components/stats/YearInReviewCard";
 import { getSessionOrNull } from "@/lib/auth/guards";
 import { toSessionUser } from "@/lib/auth/sessionUser";
@@ -108,6 +110,15 @@ export default async function StatsPage({
           <div className="grid gap-6 lg:grid-cols-2">
             <GenreBreakdownChart genres={stats.genres} />
             <DecadeBarChart decades={stats.decades} />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <PersonalRatingStats
+              histogram={stats.ratingHistogram}
+              averageRating={stats.averageRating}
+              medianRating={stats.medianRating}
+              ratingsCount={stats.ratingsCount}
+            />
+            <TopAuthorsWidget authors={stats.topAuthors} />
           </div>
           <PageCountChart
             monthlyCounts={stats.monthlyCounts}
