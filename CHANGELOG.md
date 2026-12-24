@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #106** — Author directory & `/author/[slug]` page: `authorService` bibliography grouping, reader completion tracking, and `/author/[slug]` SSR page.
 
+- **PR #107** — Book series reading-order tracker: `seriesService` (`SERIES_CATALOG`, `getSeriesProgress`) and `/series/[slug]` progress page.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
