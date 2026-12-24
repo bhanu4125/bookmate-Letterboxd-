@@ -25,6 +25,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #115** — Activity feed filters: `FeedFilterType` and `filterActivityEvents` in `feedService`, plus `FeedFilterTabs` UI component.
 
+- **PR #116** — Notification preferences: `notificationPrefsService` per-type toggles and `shouldEmitNotification` guard, plus `GET/PATCH /api/settings/notifications`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
