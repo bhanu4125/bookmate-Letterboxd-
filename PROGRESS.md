@@ -177,7 +177,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #092 | RecommendationEngine service | `feat/pr-092-recommendations` | ✅ Done |
-| #093 | Personalized "Because you read" shelves | `feat/pr-093-because-you-read` | ⬜ Pending |
+| #093 | Personalized "Because you read" shelves | `feat/pr-093-because-you-read` | ✅ Done |
 | #094 | Dynamic OG image routes for books and lists | `feat/pr-094-og-images` | ⬜ Pending |
 | #095 | SEO: sitemap, robots, and structured data | `feat/pr-095-seo` | ⬜ Pending |
 | #096 | Infinite scroll and pagination hooks | `feat/pr-096-infinite-scroll` | ⬜ Pending |
@@ -282,3 +282,4 @@
 | 2026-12-18 | PR #090 merged: `ReadingChallenge` model, pacing service, `/api/challenges`, and `/challenges` page. |
 | 2026-12-18 | PR #091 merged: `BingoBoard` model, line/blackout detector, `/api/challenges/bingo`, and `BingoBoardClient`. **Phase 10 complete.** |
 | 2026-12-18 | PR #092 merged: `RecommendationEngine` affinity + peer scoring and `BecauseYouRead` shelf builder. **Phase 11 started.** |
+| 2026-12-18 | PR #093 merged: `GET /api/recommendations` and `BecauseYouReadShelves` wired into home page. |
