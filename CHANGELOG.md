@@ -159,4 +159,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #088** — Import wizard UI with progress tracker: `detectImportSource`, `mapCustomCsvRows`, `ImportProgressTracker`, multi-step `ImportWizard`, and protected `/import` route.
 
+- **PR #089** — Import API route with dry-run and commit: Zod import schema, batch `runLibraryImport` deduplicating against logs/watchlist and attaching reviews, and `POST /api/import`.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
