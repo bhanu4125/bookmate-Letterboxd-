@@ -185,4 +185,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 #### Phase 12 — Testing, Performance & Release (#100–#105)
 - **PR #100** — Unit tests for utils and validators: added `src/tests/unit/validators-and-utils.test.ts` covering Zod common primitives, error formatting, word counting, reading time, and truncation. **Phase 12 started.**
 
+- **PR #101** — Service integration tests: added `src/tests/integration/services-flow.test.ts` testing full CSV import → diary/stats/challenges/recommendations and `TasteMatchCalculator` compatibility flows.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
