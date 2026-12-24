@@ -163,4 +163,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #090** — Reading challenges model and goals page: `ReadingChallenge` Mongoose model and store, calendar pacing calculator (`computeChallengeProgress`), `GET/POST /api/challenges`, and protected `/challenges` page.
 
+- **PR #091** — Bingo challenge builder and progress tracking: `BingoBoard` model, row/column/diagonal/blackout detector (`detectBingoLines`), `GET/PATCH /api/challenges/bingo`, and interactive `BingoBoardClient` on `/challenges`. **Phase 10 complete.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD

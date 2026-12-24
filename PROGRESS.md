@@ -25,7 +25,7 @@
 | 7 | #058–#067 | Social Graph & Activity | ✅ Complete |
 | 8 | #068–#075 | Profiles & Settings | ✅ Complete |
 | 9 | #076–#083 | Stats & Analytics | ✅ Complete |
-| 10 | #084–#091 | Import & Challenges | 🔄 In progress |
+| 10 | #084–#091 | Import & Challenges | ✅ Complete |
 | 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
 | 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
 
@@ -170,7 +170,7 @@
 | #088 | Import wizard UI with progress tracker | `feat/pr-088-import-wizard` | ✅ Done |
 | #089 | Import API route with dry-run and commit | `feat/pr-089-import-api` | ✅ Done |
 | #090 | Reading challenges model and goals page | `feat/pr-090-challenges` | ✅ Done |
-| #091 | Bingo challenge builder and progress tracking | `feat/pr-091-bingo` | ⬜ Pending |
+| #091 | Bingo challenge builder and progress tracking | `feat/pr-091-bingo` | ✅ Done |
 
 ## Phase 11 — Discovery, SEO & Polish (#092–#099)
 
@@ -280,3 +280,4 @@
 | 2026-12-18 | PR #088 merged: `ImportWizard`, `ImportProgressTracker`, custom CSV mapper, and `/import` page. |
 | 2026-12-18 | PR #089 merged: Batch `importRunner` service and `POST /api/import` with dry-run & idempotent commit. |
 | 2026-12-18 | PR #090 merged: `ReadingChallenge` model, pacing service, `/api/challenges`, and `/challenges` page. |
+| 2026-12-18 | PR #091 merged: `BingoBoard` model, line/blackout detector, `/api/challenges/bingo`, and `BingoBoardClient`. **Phase 10 complete.** |
