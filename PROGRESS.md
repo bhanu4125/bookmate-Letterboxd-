@@ -164,7 +164,7 @@
 | PR | Title | Branch | Status |
 | --- | --- | --- | --- |
 | #084 | CsvDropzone upload component | `feat/pr-084-csv-dropzone` | ✅ Done |
-| #085 | CSV parser service and ColumnMapper | `feat/pr-085-csv-parser` | ⬜ Pending |
+| #085 | CSV parser service and ColumnMapper | `feat/pr-085-csv-parser` | ✅ Done |
 | #086 | Goodreads CSV import mapping | `feat/pr-086-goodreads-import` | ⬜ Pending |
 | #087 | StoryGraph CSV import mapping | `feat/pr-087-storygraph-import` | ⬜ Pending |
 | #088 | Import wizard UI with progress tracker | `feat/pr-088-import-wizard` | ⬜ Pending |
@@ -274,3 +274,4 @@
 | 2026-12-18 | PR #082 merged: `PersonalRatingStats` and `TopAuthorsWidget` wired into `/[username]/stats`. |
 | 2026-12-18 | PR #083 merged: Cached `GET /api/members/[username]/stats` endpoint with privacy gating. **Phase 9 complete.** |
 | 2026-12-18 | PR #084 merged: `CsvDropzone` upload component with file/size validation. **Phase 10 started.** |
+| 2026-12-18 | PR #085 merged: RFC-4180 `csvParser` service, header auto-mapping, and `ColumnMapper` UI. |

@@ -151,4 +151,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 #### Phase 10 — Import & Challenges (#084–#091)
 - **PR #084** — `CsvDropzone` upload component: drag-and-drop and keyboard CSV picker with 5 MB limit, MIME/extension validation, and row-count preview. **Phase 10 started.**
 
+- **PR #085** — CSV parser service and `ColumnMapper`: RFC-4180 `parseCsv` (BOM, quoted commas/newlines, escaped quotes), `autoMapCsvColumns`, and interactive `ColumnMapper` preview table.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
