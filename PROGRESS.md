@@ -26,7 +26,7 @@
 | 8 | #068–#075 | Profiles & Settings | ✅ Complete |
 | 9 | #076–#083 | Stats & Analytics | ✅ Complete |
 | 10 | #084–#091 | Import & Challenges | ✅ Complete |
-| 11 | #092–#099 | Discovery, SEO & Polish | 🔄 In progress |
+| 11 | #092–#099 | Discovery, SEO & Polish | ✅ Complete |
 | 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
 
 ---
@@ -183,7 +183,7 @@
 | #096 | Infinite scroll and pagination hooks | `feat/pr-096-infinite-scroll` | ✅ Done |
 | #097 | Accessibility pass (focus, ARIA, keyboard) | `feat/pr-097-a11y` | ✅ Done |
 | #098 | Framer Motion micro-interaction polish (150ms) | `feat/pr-098-motion-polish` | ✅ Done |
-| #099 | Empty states, error boundaries, and toasts | `feat/pr-099-error-states` | ⬜ Pending |
+| #099 | Empty states, error boundaries, and toasts | `feat/pr-099-error-states` | ✅ Done |
 
 ## Phase 12 — Testing, Performance & Release (#100–#105)
 
@@ -288,3 +288,4 @@
 | 2026-12-18 | PR #096 merged: `useInfiniteCursor` hook and `InfiniteScrollSentinel` component. |
 | 2026-12-18 | PR #097 merged: `SkipLink`, `#main-content` target, and global `:focus-visible` outlines. |
 | 2026-12-18 | PR #098 merged: Centralized 150ms motion presets and `MotionConfig reducedMotion="user"`. |
+| 2026-12-18 | PR #099 merged: Shared `EmptyState`, root `error.tsx`, and `not-found.tsx` boundaries. **Phase 11 complete.** |

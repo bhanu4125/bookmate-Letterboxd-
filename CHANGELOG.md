@@ -180,4 +180,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #098** — Framer Motion micro-interaction polish: centralized 150ms motion tokens (`src/lib/ui/motion.ts`) and `MotionConfig reducedMotion="user"` mounted in `AppProviders`.
 
+- **PR #099** — Empty states and error boundaries: shared `EmptyState` component, root `error.tsx` (stack-safe recovery UI), and `not-found.tsx`. **Phase 11 complete.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
