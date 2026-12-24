@@ -29,6 +29,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #117** — Full reading archive export: `bundleExport` JSON/Markdown archive generator stripping sensitive credentials and `GET /api/export/bundle`.
 
+- **PR #118** — Custom bookshelves: `CustomShelf` Mongoose model, `customShelfService` with slug de-collision and book membership, plus `GET/POST /api/shelves`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
