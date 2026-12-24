@@ -284,3 +284,39 @@ export async function getMemberReadingStats(
   const stats = computeReadingStats(logs, { year: options.year ?? null });
   return { userFound: true, isPrivate: false, isSelf, stats };
 }
+
+/** Parses `?year=` query param (4-digit year 1900..2100, else null for All-Time). */
+export function parseStatsYear(
+  raw: string | string[] | undefined,
+): number | null {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (!value) return null;
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed < 1900 || parsed > 2100) {
+    return null;
+  }
+  return parsed;
+}
+
+/** Builds All-Time + per-year filter pills for `/[username]/stats`. */
+export function statsYearLinks(
+  username: string,
+  availableYears: readonly number[],
+  activeYear: number | null,
+): { label: string; href: string; active: boolean }[] {
+  const links: { label: string; href: string; active: boolean }[] = [
+    {
+      label: "All-Time",
+      href: `/${username}/stats`,
+      active: activeYear === null,
+    },
+  ];
+  for (const year of availableYears) {
+    links.push({
+      label: String(year),
+      href: `/${username}/stats?year=${year}`,
+      active: activeYear === year,
+    });
+  }
+  return links;
+}
