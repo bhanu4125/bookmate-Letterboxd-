@@ -172,4 +172,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #094** — Dynamic OG image routes: `ImageResponse` PNG routes `/api/og/book/[workId]` and `/api/og/list/[slug]`, `ogUrls` helpers, and list detail OG/Twitter metadata wiring.
 
+- **PR #095** — SEO metadata & structured data: `src/app/sitemap.ts`, `src/app/robots.ts`, and script-safe schema.org JSON-LD helpers (`websiteJsonLd`, `personJsonLd`, `listJsonLd`).
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
