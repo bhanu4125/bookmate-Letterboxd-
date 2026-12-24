@@ -189,4 +189,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #102** — API route tests: added `src/tests/api/route-envelopes.test.ts` verifying 401 auth guards, malformed JSON 400s, and Zod validation envelopes across protected write endpoints.
 
+- **PR #103** — Security & env hardening: added HTTP security headers in `next.config.mjs`, `SECURITY_HEADERS` / CSP definitions, `validateServerEnv`, and `redactSecret` helpers.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
