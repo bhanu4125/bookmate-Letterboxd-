@@ -3,6 +3,10 @@
 All notable changes to Bookmate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follows the 105-PR roadmap.
 
+## [Unreleased]
+
+- **PR #106** — Author directory & `/author/[slug]` page: `authorService` bibliography grouping, reader completion tracking, and `/author/[slug]` SSR page.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
