@@ -169,7 +169,7 @@
 | #087 | StoryGraph CSV import mapping | `feat/pr-087-storygraph-import` | ✅ Done |
 | #088 | Import wizard UI with progress tracker | `feat/pr-088-import-wizard` | ✅ Done |
 | #089 | Import API route with dry-run and commit | `feat/pr-089-import-api` | ✅ Done |
-| #090 | Reading challenges model and goals page | `feat/pr-090-challenges` | ⬜ Pending |
+| #090 | Reading challenges model and goals page | `feat/pr-090-challenges` | ✅ Done |
 | #091 | Bingo challenge builder and progress tracking | `feat/pr-091-bingo` | ⬜ Pending |
 
 ## Phase 11 — Discovery, SEO & Polish (#092–#099)
@@ -279,3 +279,4 @@
 | 2026-12-18 | PR #087 merged: StoryGraph CSV import mapper with quarter-star rounding and spoiler flags. |
 | 2026-12-18 | PR #088 merged: `ImportWizard`, `ImportProgressTracker`, custom CSV mapper, and `/import` page. |
 | 2026-12-18 | PR #089 merged: Batch `importRunner` service and `POST /api/import` with dry-run & idempotent commit. |
+| 2026-12-18 | PR #090 merged: `ReadingChallenge` model, pacing service, `/api/challenges`, and `/challenges` page. |

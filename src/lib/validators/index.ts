@@ -105,3 +105,6 @@ export type {
 
 export { importRowSchema, importRequestSchema } from "./import";
 export type { ImportRequestInput } from "./import";
+
+export { upsertChallengeSchema } from "./challenges";
+export type { UpsertChallengeInput } from "./challenges";
