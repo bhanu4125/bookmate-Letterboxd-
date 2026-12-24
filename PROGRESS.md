@@ -24,7 +24,7 @@
 | 6 | #050–#057 | Lists | ✅ Complete |
 | 7 | #058–#067 | Social Graph & Activity | ✅ Complete |
 | 8 | #068–#075 | Profiles & Settings | ✅ Complete |
-| 9 | #076–#083 | Stats & Analytics | 🔄 In progress |
+| 9 | #076–#083 | Stats & Analytics | ✅ Complete |
 | 10 | #084–#091 | Import & Challenges | ⬜ Not started |
 | 11 | #092–#099 | Discovery, SEO & Polish | ⬜ Not started |
 | 12 | #100–#105 | Testing, Performance & Release | ⬜ Not started |
@@ -157,7 +157,7 @@
 | #080 | YearInReviewCard component | `feat/pr-080-year-in-review` | ✅ Done |
 | #081 | Stats page: All-Time Reading Analytics | `feat/pr-081-stats-page` | ✅ Done |
 | #082 | Ratings distribution and author stats widgets | `feat/pr-082-author-stats` | ✅ Done |
-| #083 | Stats API routes and caching | `feat/pr-083-stats-api` | ⬜ Pending |
+| #083 | Stats API routes and caching | `feat/pr-083-stats-api` | ✅ Done |
 
 ## Phase 10 — Import & Challenges (#084–#091)
 
@@ -272,3 +272,4 @@
 | 2026-12-18 | PR #080 merged: `YearInReviewCard` editorial reading summary component. |
 | 2026-12-18 | PR #081 merged: `/[username]/stats` analytics page, year-filter links, and loading skeleton. |
 | 2026-12-18 | PR #082 merged: `PersonalRatingStats` and `TopAuthorsWidget` wired into `/[username]/stats`. |
+| 2026-12-18 | PR #083 merged: Cached `GET /api/members/[username]/stats` endpoint with privacy gating. **Phase 9 complete.** |
