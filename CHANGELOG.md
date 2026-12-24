@@ -148,4 +148,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #083** — Stats API route and caching: `GET /api/members/[username]/stats?year=` with `withCache` (5 min TTL), rate limiting, 400/403/404 handling, and `Cache-Control` headers. **Phase 9 complete.**
 
+#### Phase 10 — Import & Challenges (#084–#091)
+- **PR #084** — `CsvDropzone` upload component: drag-and-drop and keyboard CSV picker with 5 MB limit, MIME/extension validation, and row-count preview. **Phase 10 started.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
