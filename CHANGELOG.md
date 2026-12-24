@@ -174,4 +174,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #095** — SEO metadata & structured data: `src/app/sitemap.ts`, `src/app/robots.ts`, and script-safe schema.org JSON-LD helpers (`websiteJsonLd`, `personJsonLd`, `listJsonLd`).
 
+- **PR #096** — Infinite scroll and pagination hooks: `useInfiniteCursor` (single-flight, abortable, id-deduplicating cursor pager) and `InfiniteScrollSentinel` with `IntersectionObserver` + button fallback.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
