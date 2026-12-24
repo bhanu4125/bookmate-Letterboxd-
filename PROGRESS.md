@@ -153,7 +153,7 @@
 | #076 | Reading statistics service (aggregations) | `feat/pr-076-stats-service` | ✅ Done |
 | #077 | ReadingHeatmap component (calendar heatmap) | `feat/pr-077-heatmap` | ✅ Done |
 | #078 | GenreBreakdownChart component | `feat/pr-078-genre-chart` | ✅ Done |
-| #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ⬜ Pending |
+| #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ✅ Done |
 | #080 | YearInReviewCard component | `feat/pr-080-year-in-review` | ⬜ Pending |
 | #081 | Stats page: All-Time Reading Analytics | `feat/pr-081-stats-page` | ⬜ Pending |
 | #082 | Ratings distribution and author stats widgets | `feat/pr-082-author-stats` | ⬜ Pending |
@@ -268,3 +268,4 @@
 | 2026-12-18 | PR #076 merged: Reading statistics aggregation service (`statsService`) with pure reducers and `showStats` privacy gating. **Phase 9 started.** |
 | 2026-12-18 | PR #077 merged: `ReadingHeatmap` calendar matrix, streak calculation, and component tests. |
 | 2026-12-18 | PR #078 merged: `GenreBreakdownChart` with percentage rollup and empty state. |
+| 2026-12-18 | PR #079 merged: `DecadeBarChart` and `PageCountChart` analytics widgets. |
