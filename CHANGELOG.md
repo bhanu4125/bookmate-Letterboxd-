@@ -142,4 +142,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #080** — `YearInReviewCard` component: editorial summary card with headline counters, top tag, first/latest reads, and highest-rated poster spotlight.
 
+- **PR #081** — Profile stats page (`/[username]/stats`): composes `YearInReviewCard`, `ReadingHeatmap`, `GenreBreakdownChart`, `DecadeBarChart`, and `PageCountChart` with All-Time/year filtering, privacy gate, and `loading.tsx` skeleton.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
