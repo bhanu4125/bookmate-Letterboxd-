@@ -157,4 +157,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #087** — StoryGraph CSV import mapping: `mapStoryGraphRows` and `roundStoryGraphRating` converting quarter-star ratings, `Contains Spoilers` flags, moods/tags, and `ISBN/UID` fields.
 
+- **PR #088** — Import wizard UI with progress tracker: `detectImportSource`, `mapCustomCsvRows`, `ImportProgressTracker`, multi-step `ImportWizard`, and protected `/import` route.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
