@@ -41,3 +41,12 @@ export {
   toPublicWatchlistItem,
 } from "./watchlistItem";
 export type { PublicWatchlistItem, WatchlistItemDocument } from "./watchlistItem";
+export {
+  ReadingChallenge,
+  readingChallengeSchema,
+  toPublicReadingChallenge,
+} from "./readingChallenge";
+export type {
+  PublicReadingChallenge,
+  ReadingChallengeDocument,
+} from "./readingChallenge";
