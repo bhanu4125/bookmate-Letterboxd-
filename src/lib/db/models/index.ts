@@ -60,3 +60,9 @@ export type {
   PublicBingoBoard,
   PublicBingoSquare,
 } from "./bingoBoard";
+export {
+  BookQuote,
+  bookQuoteSchema,
+  toPublicBookQuote,
+} from "./bookQuote";
+export type { BookQuoteDocument, PublicBookQuote } from "./bookQuote";
