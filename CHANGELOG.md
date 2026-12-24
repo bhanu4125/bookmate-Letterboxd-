@@ -168,4 +168,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 #### Phase 11 — Discovery, SEO & Polish (#092–#099)
 - **PR #092** — `RecommendationEngine` service: genre/author/decade affinity weighting, peer signal blending, read/watchlist exclusion, cold-start fallback, and `buildBecauseYouReadShelves`. **Phase 11 started.**
 
+- **PR #093** — Personalized "Because you read" shelves: `GET /api/recommendations` and `RecommendationShelf` / `BecauseYouReadShelves` mounted on `/`.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
