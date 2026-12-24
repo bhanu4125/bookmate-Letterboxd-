@@ -153,4 +153,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #085** — CSV parser service and `ColumnMapper`: RFC-4180 `parseCsv` (BOM, quoted commas/newlines, escaped quotes), `autoMapCsvColumns`, and interactive `ColumnMapper` preview table.
 
+- **PR #086** — Goodreads CSV import mapping: shared `NormalizedImportRow` types and `mapGoodreadsRows` handling Excel-wrapped ISBNs, `YYYY/MM/DD` dates, zero-ratings, shelves, tags, and re-reads.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
