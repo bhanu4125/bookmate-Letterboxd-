@@ -176,4 +176,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #096** — Infinite scroll and pagination hooks: `useInfiniteCursor` (single-flight, abortable, id-deduplicating cursor pager) and `InfiniteScrollSentinel` with `IntersectionObserver` + button fallback.
 
+- **PR #097** — Accessibility pass: `SkipLink` skip-to-content control wired into root layout (`#main-content`) and global keyboard `:focus-visible` outline rings in `globals.css`.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
