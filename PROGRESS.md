@@ -156,7 +156,7 @@
 | #079 | DecadeBarChart and page-count charts | `feat/pr-079-decade-chart` | ✅ Done |
 | #080 | YearInReviewCard component | `feat/pr-080-year-in-review` | ✅ Done |
 | #081 | Stats page: All-Time Reading Analytics | `feat/pr-081-stats-page` | ✅ Done |
-| #082 | Ratings distribution and author stats widgets | `feat/pr-082-author-stats` | ⬜ Pending |
+| #082 | Ratings distribution and author stats widgets | `feat/pr-082-author-stats` | ✅ Done |
 | #083 | Stats API routes and caching | `feat/pr-083-stats-api` | ⬜ Pending |
 
 ## Phase 10 — Import & Challenges (#084–#091)
@@ -271,3 +271,4 @@
 | 2026-12-18 | PR #079 merged: `DecadeBarChart` and `PageCountChart` analytics widgets. |
 | 2026-12-18 | PR #080 merged: `YearInReviewCard` editorial reading summary component. |
 | 2026-12-18 | PR #081 merged: `/[username]/stats` analytics page, year-filter links, and loading skeleton. |
+| 2026-12-18 | PR #082 merged: `PersonalRatingStats` and `TopAuthorsWidget` wired into `/[username]/stats`. |
