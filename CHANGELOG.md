@@ -3,7 +3,7 @@
 All notable changes to Bookmate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follows the 105-PR roadmap.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-18
 
 ### Added
 
@@ -192,5 +192,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 - **PR #103** — Security & env hardening: added HTTP security headers in `next.config.mjs`, `SECURITY_HEADERS` / CSP definitions, `validateServerEnv`, and `redactSecret` helpers.
 
 - **PR #104** — Performance optimization: standardized `CACHE_CONTROL_PRESETS` (`httpCache.ts`) and enabled AVIF/WebP image formats, 1-hour `minimumCacheTTL`, and `poweredByHeader: false` in `next.config.mjs`.
+
+- **PR #105** — Release v1.0.0: finalized `README.md`, promoted `CHANGELOG.md` to `1.0.0`, marked all 105 core roadmap PRs complete in `PROGRESS.md`, and verified production build. **Phase 12 complete.**
 
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
