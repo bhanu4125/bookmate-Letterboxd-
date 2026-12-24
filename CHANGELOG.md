@@ -178,4 +178,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #097** — Accessibility pass: `SkipLink` skip-to-content control wired into root layout (`#main-content`) and global keyboard `:focus-visible` outline rings in `globals.css`.
 
+- **PR #098** — Framer Motion micro-interaction polish: centralized 150ms motion tokens (`src/lib/ui/motion.ts`) and `MotionConfig reducedMotion="user"` mounted in `AppProviders`.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
