@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BecauseYouReadShelves } from "@/components/book/RecommendationShelf";
 import { ActivityFeedList } from "@/components/social/ActivityFeedItem";
 import {
   ActivityTicker,
@@ -14,6 +15,13 @@ import {
   getGlobalFeed,
   parseFeedCursorParam,
 } from "@/lib/services/feedService";
+import { listLogsForUser } from "@/lib/services/readingLogService";
+import {
+  buildBecauseYouReadShelves,
+  computeRecommendations,
+} from "@/lib/services/recommendationEngine";
+import { getSettingsForUser } from "@/lib/services/settingsService";
+import { mongoWatchlistStore } from "@/lib/services/watchlistService";
 
 /**
  * Home page — the personalized timeline.
@@ -50,6 +58,29 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const popular = await getPopularThisWeek(10);
   const ticker = cursor === undefined ? await getGlobalFeed({ limit: 8 }) : null;
 
+  let recommendations = computeRecommendations({ userLogs: [], limit: 6 });
+  let shelves: ReturnType<typeof buildBecauseYouReadShelves> = [];
+  if (viewer !== null) {
+    const [logs, watchlist, settings] = await Promise.all([
+      listLogsForUser(viewer.id, { limit: 200 }),
+      mongoWatchlistStore.listByUser(viewer.id, 200),
+      getSettingsForUser(viewer.id),
+    ]);
+    const watchlistWorkIds = watchlist.map((w) => w.workId);
+    recommendations = computeRecommendations({
+      userLogs: logs,
+      favoriteGenres: settings?.favoriteGenres ?? [],
+      watchlistWorkIds,
+      limit: 6,
+    });
+    shelves = buildBecauseYouReadShelves({
+      userLogs: logs,
+      watchlistWorkIds,
+      maxShelves: 1,
+      perShelf: 6,
+    });
+  }
+
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6">
       <section className="border-b border-hairline pb-6 text-center">
@@ -85,6 +116,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       </section>
 
       <PopularThisWeek books={popular} className="mt-8" />
+
+      <BecauseYouReadShelves
+        recommendations={recommendations}
+        shelves={shelves}
+        signedIn={viewer !== null}
+      />
 
       <section aria-labelledby="home-feed-heading" className="mx-auto mt-6 max-w-2xl">
         <h2 id="home-feed-heading" className="micro-label text-ink-muted">
