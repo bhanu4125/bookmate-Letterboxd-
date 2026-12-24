@@ -170,4 +170,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #093** — Personalized "Because you read" shelves: `GET /api/recommendations` and `RecommendationShelf` / `BecauseYouReadShelves` mounted on `/`.
 
+- **PR #094** — Dynamic OG image routes: `ImageResponse` PNG routes `/api/og/book/[workId]` and `/api/og/list/[slug]`, `ogUrls` helpers, and list detail OG/Twitter metadata wiring.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
