@@ -165,4 +165,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #091** — Bingo challenge builder and progress tracking: `BingoBoard` model, row/column/diagonal/blackout detector (`detectBingoLines`), `GET/PATCH /api/challenges/bingo`, and interactive `BingoBoardClient` on `/challenges`. **Phase 10 complete.**
 
+#### Phase 11 — Discovery, SEO & Polish (#092–#099)
+- **PR #092** — `RecommendationEngine` service: genre/author/decade affinity weighting, peer signal blending, read/watchlist exclusion, cold-start fallback, and `buildBecauseYouReadShelves`. **Phase 11 started.**
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
