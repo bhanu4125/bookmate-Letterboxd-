@@ -144,4 +144,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
 
 - **PR #081** — Profile stats page (`/[username]/stats`): composes `YearInReviewCard`, `ReadingHeatmap`, `GenreBreakdownChart`, `DecadeBarChart`, and `PageCountChart` with All-Time/year filtering, privacy gate, and `loading.tsx` skeleton.
 
+- **PR #082** — Ratings distribution and author stats widgets: `PersonalRatingStats` (histogram + median + tendency label) and `TopAuthorsWidget` wired into `/[username]/stats`.
+
 [Unreleased]: https://github.com/bhanu4125/bookmate-Letterboxd-/compare/main...HEAD
