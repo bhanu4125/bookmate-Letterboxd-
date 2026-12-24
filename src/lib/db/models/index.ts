@@ -50,3 +50,13 @@ export type {
   PublicReadingChallenge,
   ReadingChallengeDocument,
 } from "./readingChallenge";
+export {
+  BingoBoard,
+  bingoBoardSchema,
+  toPublicBingoBoard,
+} from "./bingoBoard";
+export type {
+  BingoBoardDocument,
+  PublicBingoBoard,
+  PublicBingoSquare,
+} from "./bingoBoard";

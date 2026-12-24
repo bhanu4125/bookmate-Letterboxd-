@@ -106,5 +106,8 @@ export type {
 export { importRowSchema, importRequestSchema } from "./import";
 export type { ImportRequestInput } from "./import";
 
-export { upsertChallengeSchema } from "./challenges";
-export type { UpsertChallengeInput } from "./challenges";
+export { upsertChallengeSchema, updateBingoSquareSchema } from "./challenges";
+export type {
+  UpsertChallengeInput,
+  UpdateBingoSquareInput,
+} from "./challenges";
