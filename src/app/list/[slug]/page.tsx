@@ -19,6 +19,7 @@ import {
   rankLabel,
 } from "@/lib/services/listDetailService";
 import { ApiError } from "@/lib/api";
+import { listOgImagePath, resolveOgUrl } from "@/lib/seo/ogUrls";
 
 /**
  * List detail page — `/list/[slug]`, grid view.
@@ -37,9 +38,21 @@ interface ListDetailPageProps {
 }
 
 export async function generateMetadata({ params }: ListDetailPageProps): Promise<Metadata> {
+  const title = params.slug.replace(/-/g, " ");
+  const ogImage = resolveOgUrl(listOgImagePath(params.slug));
   return {
-    title: params.slug.replace(/-/g, " "),
+    title,
     description: "A curated book list on Bookmate.",
+    openGraph: {
+      title,
+      description: "A curated book list on Bookmate.",
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      images: [ogImage],
+    },
   };
 }
 
