@@ -182,7 +182,7 @@
 | #095 | SEO: sitemap, robots, and structured data | `feat/pr-095-seo` | ✅ Done |
 | #096 | Infinite scroll and pagination hooks | `feat/pr-096-infinite-scroll` | ✅ Done |
 | #097 | Accessibility pass (focus, ARIA, keyboard) | `feat/pr-097-a11y` | ✅ Done |
-| #098 | Framer Motion micro-interaction polish (150ms) | `feat/pr-098-motion-polish` | ⬜ Pending |
+| #098 | Framer Motion micro-interaction polish (150ms) | `feat/pr-098-motion-polish` | ✅ Done |
 | #099 | Empty states, error boundaries, and toasts | `feat/pr-099-error-states` | ⬜ Pending |
 
 ## Phase 12 — Testing, Performance & Release (#100–#105)
@@ -287,3 +287,4 @@
 | 2026-12-18 | PR #095 merged: `sitemap.ts`, `robots.ts`, and script-safe JSON-LD structured data helpers. |
 | 2026-12-18 | PR #096 merged: `useInfiniteCursor` hook and `InfiniteScrollSentinel` component. |
 | 2026-12-18 | PR #097 merged: `SkipLink`, `#main-content` target, and global `:focus-visible` outlines. |
+| 2026-12-18 | PR #098 merged: Centralized 150ms motion presets and `MotionConfig reducedMotion="user"`. |
