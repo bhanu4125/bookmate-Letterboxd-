@@ -27,7 +27,7 @@
 | 9 | #076–#083 | Stats & Analytics | ✅ Complete |
 | 10 | #084–#091 | Import & Challenges | ✅ Complete |
 | 11 | #092–#099 | Discovery, SEO & Polish | ✅ Complete |
-| 12 | #100–#105 | Testing, Performance & Release | 🔄 In progress |
+| 12 | #100–#105 | Testing, Performance & Release | ✅ Complete |
 
 ---
 
@@ -194,7 +194,7 @@
 | #102 | API route tests with mocked Mongo | `feat/pr-102-api-tests` | ✅ Done |
 | #103 | Rate limiting, security headers, and env hardening | `feat/pr-103-security` | ✅ Done |
 | #104 | Performance: caching, bundle, and image optimization | `feat/pr-104-performance` | ✅ Done |
-| #105 | Final release hardening: CHANGELOG, docs, and build verification | `feat/pr-105-release` | ⬜ Pending |
+| #105 | Final release hardening: CHANGELOG, docs, and build verification | `feat/pr-105-release` | ✅ Done |
 
 ---
 
@@ -294,3 +294,4 @@
 | 2026-12-18 | PR #102 merged: API route envelope, 401 auth guard, and malformed payload tests. |
 | 2026-12-18 | PR #103 merged: Security headers in `next.config.mjs`, runtime env validator, and secret redaction. |
 | 2026-12-18 | PR #104 merged: HTTP cache presets (`httpCache`) and AVIF/WebP `next/image` configuration. |
+| 2026-12-18 | PR #105 merged: Finalized `README.md`, `CHANGELOG.md` (`1.0.0`), and production build verification. **All 105 roadmap PRs complete.** |
